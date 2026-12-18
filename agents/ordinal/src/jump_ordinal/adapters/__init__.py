@@ -57,7 +57,9 @@ def load_for(participants: list[str], rng: DateRange, tz: str = "America/Los_Ang
     out.calendars.extend(e for e in fx_cal if e.user_id not in from_ics)
     have_wl = {w.user_id for w in out.workloads}
     out.workloads.extend(w for w in fx_wl if w.user_id not in have_wl)
-    out.prefs.extend(fx_prefs)
+    from .. import store
+    learned = store.load()
+    out.prefs.extend(store.apply(p, learned) for p in fx_prefs)
     if from_ics:
         out.notes.append(f"Calendars from ICS for {len(from_ics)} participant(s).")
     missing = [u for u in participants if u not in from_ics and not any(e.user_id == u for e in fx_cal)

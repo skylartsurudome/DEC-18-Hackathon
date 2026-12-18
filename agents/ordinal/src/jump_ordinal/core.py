@@ -113,6 +113,33 @@ def insights_payload(payload: dict) -> dict:
     return out
 
 
+def feedback_payload(payload: dict):
+    """Accept/decline feedback -> learned preference nudges (with consent). Returns OrdinalFeedbackAck."""
+    from jump_shared.contracts import Provenance
+
+    from . import VERSION, store
+    from .models import OrdinalFeedback, OrdinalFeedbackAck
+    fb = OrdinalFeedback.model_validate(payload)
+    learned = store.record(fb)
+    msg = ("Thanks: nothing learned (accepted, no reason, or no consent)." if not learned else
+           "Learned: " + ", ".join(f"{k}={v}" for k, v in learned.items() if k != "feedback_count"))
+    return OrdinalFeedbackAck(user_id=fb.user_id, learned=learned, message=msg,
+                              provenance=Provenance(mode="live", generated_by=f"ordinal@{VERSION}",
+                                                    notes=["Stored locally; contains no calendar data."]))
+
+
+def insights_contract(payload: dict):
+    from jump_shared.contracts import Provenance
+
+    from . import VERSION
+    from .models import OrdinalInsights
+    data = insights_payload(payload)
+    return OrdinalInsights(experience_id=payload.get("experience_id"), insights=data,
+                           provenance=Provenance(mode=data.get("provenance_mode", "mock"),
+                                                 generated_by=f"ordinal@{VERSION}",
+                                                 notes=["Public labels only: no titles, courses or reasons."]))
+
+
 def demo_input() -> OrdinalInput:
     """The shared Tahoe sample input (fictional people, illustrative data)."""
     return OrdinalInput(request=_demo_request(), calendars=fx.calendars(), workloads=fx.workloads(),

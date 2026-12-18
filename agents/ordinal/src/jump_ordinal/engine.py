@@ -95,15 +95,27 @@ async def solve(inp: OrdinalInput, transport: Optional[Transport] = None, *, tz:
                 max_windows: int = MAX_WINDOWS, round_timeout: float = 5.0,
                 extra_notes: list[str] | None = None, exclude: set[str] | None = None,
                 must_include: list[str] | None = None) -> SchedulingResult:
-    transport = transport or LocalTransport(evaluators_for(inp))
+    local = LocalTransport(evaluators_for(inp))
+    transport = transport or local
+    extra_notes = list(extra_notes or [])
     coord = Coordinator(inp.request, transport, tz, round_timeout=round_timeout)
-    outcome = await coord.run()
+    try:
+        outcome = await coord.run()
+        failed = transport is not local and bool(coord.silent)
+    except Exception as exc:  # the live path must never take the answer down with it
+        failed = True
+        extra_notes.append(f"Live negotiation error ({type(exc).__name__}).")
+    if failed:
+        extra_notes.append("Personal agent(s) offline or slow: negotiation simulated in-process with the same "
+                           "logic (fallback).")
+        coord = Coordinator(inp.request, local, tz, round_timeout=round_timeout)
+        outcome = await coord.run()
     pool = [s for s in outcome.scored if s.cand.window_id not in (exclude or set())
             and all(u in s.available for u in (must_include or []))]
     top = pick_top(pool, max_windows)
     if top:
         await coord.announce(top[0])
-    return build_result(inp, outcome, top, extra_notes or [])
+    return build_result(inp, outcome, top, extra_notes)
 
 
 def build_result(inp: OrdinalInput, outcome: Outcome, top: list[Scored], extra_notes: list[str]) -> SchedulingResult:
@@ -145,7 +157,7 @@ def build_result(inp: OrdinalInput, outcome: Outcome, top: list[Scored], extra_n
     mode, sources, notes = data_mode(inp)
     neg_note = (f"Negotiation: {outcome.rounds} round(s) between {n} personal agents "
                 f"({'real uAgent messages' if outcome.mode == 'agents' else 'in-process personal agents (simulated messaging)'}), "
-                f"{outcome.elapsed_s:.1f}s.")
+                f"{outcome.elapsed_s * 1000:.0f} ms.")
     notes = notes + [neg_note] + outcome.notes + extra_notes
     if outcome.mode == "agents":
         sources.append(SourceRef(name="Ordinal personal agents (uAgents)", kind="agent"))
