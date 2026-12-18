@@ -111,6 +111,45 @@ _Data honesty: every response says whether it used live data or sample data (`pr
 - Env: `JUMP_ORDINAL_NEGOTIATE` (default true), `ORDINAL_PERSONAL_PORT` (8110), `ORDINAL_ICS_DIR`
   (`<user_id>.ics` files), `CANVAS_BASE_URL` + `CANVAS_API_TOKEN` + `ORDINAL_CANVAS_USER`, `ORDINAL_STORE`.
 
-## Handoff notes
+## Handoff notes (Ordinal session, 2026-12-18)
 
-_(updated at the end of the session; see below)_
+**Agent address:** `agent1qvk5xumuerpr0dqq2ays5vm762g8uj6ky480k70z5n43sw09lnh92ldxe25` (from the private
+`ORDINAL_SEED`). Personal agents (6, sample people): `agent1qtuj6z…` Maya, `agent1qwrtmf…` Theo, `agent1qdq343…`
+Priya, `agent1qvyckm…` Jordan, `agent1q0a9t0…` Sam, `agent1qtryjz…` Leo (full addresses in the agent log and in the
+insights payload).
+
+**Phase plan:** the submission deadline was not given to this session, so the plan ran by priority instead of clock
+time: engine -> tests -> live agent -> listing -> UI -> publish. Remaining: the human-only publishing steps below.
+
+**What's real**
+- The whole engine (time grid, workload estimator + backward reservations, candidates, scoring, counters,
+  smallest modification, privacy scrubber). Deterministic, 36 tests, no fixture special-casing.
+- Personal agents are real uAgents (own addresses, HMAC-derived seeds) in a Bureau inside the Ordinal process;
+  SchedulingRequests and chat questions are negotiated with them over signed uAgent messages (~100-200 ms).
+  Verified: REST, chat (`chat_test.py`), conductor `run-demo.sh --once` (Ordinal hop ok, 207 ms) and a test that
+  spins up a Bureau with 3 personal agents. Timeout -> in-process fallback, tested.
+- ICS import (tested on a sample file); `AvailabilityRevisionRequest`; feedback-learned preferences; `/ordinal` UI
+  against the live agent (estimate editing recomputes on the server).
+
+**What's mocked / not done**
+- All people and calendars are the fictional Tahoe fixture (`provenance.mode = "mock"`, UI badge "Sample data").
+- Canvas: implemented to the Planner API docs, not verified live (no `CANVAS_API_TOKEN`). Google OAuth: not built.
+- LLM: optional intent parsing only (none configured here, so the regex path runs). No numbers come from an LLM.
+- Publishing: the agent runs with `JUMP_MAILBOX=true` (manifests published, Almanac API registration OK) but the
+  log says "Agent mailbox not found" until a human connects it (see checklist in MARKETPLACE.md). **Not published.**
+
+**How to demo in 30 seconds:** open `/ordinal` (frontend dev server + `bash scripts/run-agent.sh ordinal`): flip
+Jordan's card (8 h -> ~2 h), point at the amber "invisible workload" in the week view, scroll the negotiation log
+(Priya and Leo counter the 2 PM departure, Jordan's agent rejects the long weekend), land on Fri 4 PM -> Sun 3 PM with
+all six. If the agent is down the page shows a labeled recorded run of the same agent. In chat: "hi",
+"How much free time does Jordan really have Sunday?".
+
+**Known issues / notes for integration**
+- `scripts/chat_test.py` prints nothing when piped (it `os._exit`s before stdout flushes): use
+  `PYTHONUNBUFFERED=1`. Proposed one-line fix in `CHANGES_NEEDED.md`.
+- Offline pipeline: the baseline Atlas currently picks the Sat Jan 9 one-night window (cheaper for Sam's cap);
+  that is Atlas's choice, not an Ordinal ranking issue.
+- Ordinal uses ports 8102 and 8110 (personal agents); 8127 is used briefly by `test_negotiation.py`.
+- No shared contract changes. Ordinal-only payloads: `OrdinalInsightsRequest` -> `OrdinalInsights`,
+  `OrdinalFeedback` -> `OrdinalFeedbackAck` (`src/jump_ordinal/models.py`).
+- `docs/PUBLISHING.md` row for Ordinal: add during integration once the live round-trip is verified.
