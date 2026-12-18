@@ -120,7 +120,11 @@ media, and the chat labels sample results._
 Remaining: the Agentverse mailbox connection (human step) and live ASI:One verification; optional Sheep Music.
 
 **What's real.** The whole deterministic engine, the 11 slide types and their eligibility rules, the approvals
-flow, exports, the story UI against the running agent, the local chat round-trip.
+flow, exports, the story UI against the running agent, Runware art (labeled), and the **Agentverse mailbox**:
+connected 2026-12-18 by Jared via the Agent Inspector; live chat round-trips through
+`agentverse.ai/v2/agents/mailbox/submit` verified at 14:17 PT ("hi" → full recap; "who won the awards?" → awards in
+~6 s). The agent must keep running (`JUMP_MAILBOX=true bash scripts/run-agent.sh nostalgia`, laptop awake) to
+stay reachable.
 
 **What's sample / mocked.** All people are fictional; the Tahoe and hackathon media are labeled SVG placeholders
 (the UI draws clean gradient art for them and badges "Sample media"); prices are illustrative sample receipts.
