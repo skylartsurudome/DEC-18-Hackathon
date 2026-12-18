@@ -50,7 +50,7 @@ def main() -> None:
     sched = engine("ordinal").run(ord_in)
     atlas_mod = engine("atlas")
     atlas_in = AtlasInput(brief=brief, schedule=sched)
-    plan = atlas_mod.run(atlas_in, fx.catalog()) if "catalog" in atlas_mod.run.__code__.co_varnames else atlas_mod.run(atlas_in)
+    plan = atlas_mod.run(atlas_in) if atlas_mod.__name__.endswith(".core") else atlas_mod.run(atlas_in, fx.catalog())
     memory = fx.completed_trip()
     recap = engine("nostalgia").run(NostalgiaInput(memory=memory))
 

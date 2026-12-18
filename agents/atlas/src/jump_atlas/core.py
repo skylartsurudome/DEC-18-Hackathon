@@ -14,13 +14,16 @@ from jump_shared.contracts import AtlasInput, AtlasPlan
 from .baseline import run as _baseline_run
 
 
-def run(inp: AtlasInput, *args, **kwargs) -> AtlasPlan:
-    return _baseline_run(inp, *args, **kwargs)
+def run(inp: AtlasInput, catalog: dict | None = None) -> AtlasPlan:
+    """Plan an experience. Catalog precedence: explicit arg > inp.options_catalog > shared sample catalog."""
+    if catalog is None:
+        catalog = inp.options_catalog if inp.options_catalog is not None else fx.catalog()
+    return _baseline_run(inp, catalog)
 
 
 def run_payload(payload: dict) -> AtlasPlan:
     inp = AtlasInput.model_validate(payload)
-    return run(inp, fx.catalog() if inp.options_catalog is None else inp.options_catalog)
+    return run(inp)
 
 
 def demo_input() -> AtlasInput:
@@ -65,6 +68,6 @@ async def handle_chat(text: str) -> str:
         except Exception as exc:  # validation errors become a helpful reply
             return f"I couldn't read that as AtlasInput: {str(exc)[:400]}"
     inp = demo_input()
-    result = run(inp, fx.catalog() if inp.options_catalog is None else inp.options_catalog)
+    result = run(inp)
     return "Here's what I do, on a sample friend group (fictional data):\n\n" + summarize(result) + (
         "\n\nSend me a AtlasInput JSON object to run on your own data.")

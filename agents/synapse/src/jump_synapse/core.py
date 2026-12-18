@@ -14,8 +14,8 @@ from jump_shared.contracts import SynapseInput, ExperienceBrief
 from .baseline import run as _baseline_run
 
 
-def run(inp: SynapseInput, *args, **kwargs) -> ExperienceBrief:
-    return _baseline_run(inp, *args, **kwargs)
+def run(inp: SynapseInput) -> ExperienceBrief:
+    return _baseline_run(inp)
 
 
 def run_payload(payload: dict) -> ExperienceBrief:

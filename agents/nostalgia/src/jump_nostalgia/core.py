@@ -14,8 +14,8 @@ from jump_shared.contracts import NostalgiaInput, ExperienceRecap
 from .baseline import run as _baseline_run
 
 
-def run(inp: NostalgiaInput, *args, **kwargs) -> ExperienceRecap:
-    return _baseline_run(inp, *args, **kwargs)
+def run(inp: NostalgiaInput) -> ExperienceRecap:
+    return _baseline_run(inp)
 
 
 def run_payload(payload: dict) -> ExperienceRecap:
