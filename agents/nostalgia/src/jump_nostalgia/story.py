@@ -140,7 +140,9 @@ def plan(a: Analysis, max_slides: int = 12) -> tuple[list[NostalgiaSlide], list[
     # 1. Opening
     cover = next((m.media.media_id for m in best_moments if m.media.media_id not in reserved
                   and m.media.kind == "photo"), None) or (best_moments[0].media.media_id if best_moments else None)
-    place = mem.destination.region or mem.destination.name
+    dn = mem.destination.name.strip()
+    place = dn if (len(dn.split()) <= 3 and not re.search(r"[,()]", dn)) or not mem.destination.region \
+        else mem.destination.region
     noun = experience_noun(a)
     people = [names[p.user_id] for p in mem.participants if p.user_id in names]
     title = f"Your {place} {noun}, remembered." if noun not in ("day",) else f"Your day at {place}, remembered."

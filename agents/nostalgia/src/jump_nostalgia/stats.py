@@ -72,7 +72,7 @@ def compute(memory: ExperienceMemory, media: list[MediaContribution], messages: 
     if len(places) >= 2:
         add("places", "places", len(places), "count(distinct media/itinerary location names)", 0.5)
     if messages:
-        add("messages", "trip messages", len(messages), "count(approved trip chat messages)", 0.4)
+        add("messages", "trip message" if len(messages) == 1 else "trip messages", len(messages), "count(approved trip chat messages)", 0.4)
         reacts = sum(len(m.reactions) for m in messages) + sum(len(m.reactions) for m in media)
         if reacts:
             add("reactions", "reactions", reacts, "sum(reactions on approved messages and media)", 0.5)

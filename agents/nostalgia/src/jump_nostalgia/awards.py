@@ -53,7 +53,7 @@ def compute(memory: ExperienceMemory, media: list[MediaContribution], messages: 
         c = Counter(m.contributed_by for m in media)
         (top, n), *rest = c.most_common() + [("", 0)]
         runner = rest[0][1] if rest else 0
-        if n > runner and n / len(media) >= 0.25:
+        if n > runner and n >= 3 and n / len(media) >= 0.25:
             add("photographer", "The Designated Photographer", top,
                 f"Shared {n} of the {len(media)} photos and videos. Most of this recap exists because of them.",
                 [Evidence(source_type="media", source_id=m.media_id) for m in media if m.contributed_by == top][:6],

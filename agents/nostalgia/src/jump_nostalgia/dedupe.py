@@ -22,7 +22,7 @@ def dhash(image) -> int:
     from PIL import Image
 
     small = image.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
-    px = list(small.getdata())
+    px = list(small.tobytes())
     bits = 0
     for row in range(8):
         for col in range(8):

@@ -65,7 +65,7 @@ def _slide_line(s, names: dict[str, str]) -> str:
         t = "; ".join(f"{w.title}: {names.get(w.recipient_id, w.recipient_id)}" for w in s.awards)
         return f"{s.order + 1}. **Awards**: {t}"
     if s.kind == "quote" and s.quote:
-        return f"{s.order + 1}. **Quote of the trip**: “{s.quote.text}” ({s.subtitle})"
+        return f"{s.order + 1}. **{s.title}**: “{s.quote.text}” ({s.subtitle})"
     if s.kind == "expectations_vs_reality":
         return f"{s.order + 1}. **Expectations vs reality**: {s.subtitle}"
     if s.kind == "highlight_reel":
