@@ -110,7 +110,9 @@ A stat from the same run: `{"label": "days from the first idea to the real thing
 - [x] Agent runs locally; manifests for `AgentChatProtocol` and `jump-nostalgia` published; Almanac API
       registration reported successful in the log (2026-12-18)
 - [x] Local chat-protocol round-trip verified (`scripts/chat_test.py`, 2026-12-18)
-- [ ] Running with `JUMP_MAILBOX=true`, mailbox connected via the Agent Inspector (human step)
+- [x] Running with `JUMP_MAILBOX=true`, mailbox connected via the Agent Inspector (Jared, 2026-12-18)
 - [ ] Agentverse profile: name "Nostalgia by Jump", avatar, README, keywords
-- [ ] Live chat round-trip verified in Agentverse and ASI:One (date/time + who)
+- [x] Live chat round-trip through the Agentverse mailbox (2026-12-18 14:17 PT, `scripts/chat_test.py` with
+  `JUMP_LOCAL=false`, routed via `agentverse.ai/v2/agents/mailbox/submit`; verified by the Claude Code session)
+- [ ] Found and answered in ASI:One (date/time + who)
 - [ ] Address row added to `docs/PUBLISHING.md` (integration session)

@@ -89,7 +89,8 @@ community platforms, hackathon organizers, creators, corporate retreats.
 | Runware generative art (sponsor): 8 slide backgrounds + 6 award badges | **working**: generated once with the shared `integrations/runware` generator (14 images, $0.0168 total, 2026-12-18), cached in `frontend/public/generated/nostalgia/`; engine attaches `background_art` / `award_badges` (labeled "AI-generated art (Runware)", `provenance` source); UI shows an "AI art · Runware" chip; never replaces a real photo; no people in prompts |
 | Second sample (fictional hackathon team) | working: `fixtures/hackathon.sample.json` |
 | uAgent + chat protocol + structured protocol + REST | working; **local** chat round-trip verified (`scripts/chat_test.py`) |
-| Agentverse mailbox / ASI:One | **not yet verified** (needs the human to connect the mailbox in the Agent Inspector) |
+| Agentverse mailbox | **connected and verified** 2026-12-18 14:17 PT: a chat message sent to `agent1q0htk3…kj7whp` over the Agentverse mailbox route (`https://agentverse.ai/v2/agents/mailbox/submit`, resolved via the Almanac, `JUMP_LOCAL=false`) got the full recap reply (Claude Code session, mailbox connected by Jared) |
+| ASI:One | **not yet verified** (ask a `MARKETPLACE.md` example prompt at asi1.ai) |
 | Tests | 41 passing (Runware mocked, network blocked in `test_art.py`) (`bash scripts/test-all.sh nostalgia`) |
 
 _Data honesty: every response says whether it used live or sample data (`provenance.mode`), the UI badges sample
@@ -135,7 +136,7 @@ evidence). Switch "Whose cut?" to Leo for a personalized version; switch the exp
 it works for anything. If the agent is down, the page falls back to a cached engine output and says so.
 
 **Known issues / next.**
-1. Agentverse mailbox + ASI:One verification (human step, see `MARKETPLACE.md` checklist).
+1. ASI:One verification (human step at asi1.ai; the mailbox round-trip is verified) and the Agentverse profile.
 2. Real, consented demo photos: drop them in a gitignored folder, point `uri`s at them (allowed roots via
    `NOSTALGIA_MEDIA_ROOTS`), and the pixel dHash, EXIF and palette paths take over automatically.
 3. `scripts/chat_test.py` loses the reply when stdout is not a TTY (prints then `os._exit`); run it with

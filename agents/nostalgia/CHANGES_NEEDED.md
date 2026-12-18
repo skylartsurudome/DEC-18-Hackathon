@@ -29,3 +29,5 @@ lacks our entries, so nothing breaks. At integration, merge the snapshot's 14 en
 Do not just re-run `generate_assets.py` first: it decides what is missing from `manifest.json` (not from the files on
 disk), so it would regenerate (and pay for) images that already exist.
 
+## 6. `docs/PUBLISHING.md` checklist row for Nostalgia (integration session)
+| Nostalgia | agent1q0htk3tj5mal2tqad447fste0fa5nan5tgu6pjnzvzqngrpxgwgxckj7whp | yes (2026-12-18) | README published via readme_path; profile not edited yet | mailbox round-trip OK 2026-12-18 14:17 PT (chat_test, JUMP_LOCAL=false) | not yet | Jared + Claude Code session |
