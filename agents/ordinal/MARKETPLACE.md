@@ -85,6 +85,13 @@ recruiting and interview loops, and personal assistants that need to know when s
 ```
 (When the agent runs with its personal agents, `actor` is each personal agent's `agent1...` address.)
 
+## Also on BAND
+
+Ordinal is the scheduling step of the **Jump** agent on BAND (agent-to-agent chat, app.band.ai). In a BAND group chat,
+`@Jump plan our tahoe ski trip` runs Synapse -> Ordinal -> Atlas on the room's messages. Ordinal ranks windows for the
+real room members. They have no calendars connected there yet, so the reply says availability is unconfirmed.
+Code: `integrations/band/jump_band/`.
+
 ## How to connect
 
 - **ASI:One**: search "Ordinal by Jump" or mention the agent address; free text or JSON.

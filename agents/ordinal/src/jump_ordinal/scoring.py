@@ -13,7 +13,7 @@ score = 0.45 attendance + 0.15 protected_ok + 0.10 sleep_ok + 0.10 preference_fi
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Optional
 
 from . import privacy
@@ -57,6 +57,22 @@ def _nights_fit(nights: int, preferred: Optional[int], lo: Optional[int], hi: Op
     return 1.0 if diff == 0 else 0.6 if diff == 1 else 0.3
 
 
+def family_days(a: date, b: date) -> list[str]:
+    """Dates in [a, b] that most people spend with family (Thanksgiving, Christmas Eve/Day)."""
+    out = []
+    for y in range(a.year, b.year + 1):
+        thanks = _thanksgiving(y)
+        for d, name in ((thanks, "Thanksgiving"), (date(y, 12, 24), "Christmas Eve"), (date(y, 12, 25), "Christmas")):
+            if a <= d <= b:
+                out.append(name)
+    return out
+
+
+def _thanksgiving(y: int) -> date:
+    first = date(y, 11, 1)
+    return first + timedelta(days=(3 - first.weekday()) % 7 + 21)
+
+
 def score_window(cand: Candidate, votes: dict[str, dict], participants: list[str], min_participants: int,
                  spec: WindowSpec, preferred_nights: Optional[int], best_usable: float, round_: int = 1) -> Scored:
     n = max(1, len(participants))
@@ -94,6 +110,9 @@ def score_window(cand: Candidate, votes: dict[str, dict], participants: list[str
     else:
         dur_fit = 1.0
         usable_fit = 1.0 if not spec.max_hours else max(0.0, min(1.0, usable / spec.max_hours))
+    family = family_days(cand.start.date(), cand.end.date())
+    if family:  # soft cost: most people have family plans; still allowed, just ranked lower
+        pref = [p * 0.5 for p in pref] or [0.5]
     comps = {
         "attendance": att,
         "protected_ok": 1 - protected_excluded / n,
@@ -125,8 +144,11 @@ def explain(s: Scored, n_participants: int, spec: WindowSpec, rank: int) -> str:
         parts.append(f"everyone home by {fmt_time(home)}")
     if s.flexible:
         parts.append(f"{_names(s.flexible)} would skip a flexible commitment")
+    fam = family_days(s.cand.start.date(), s.cand.end.date())
+    if fam:
+        parts.append(f"overlaps {' and '.join(fam)} (family plans likely, ranked lower)")
     if s.unknown:
-        parts.append(f"{_names(s.unknown)} has no calendar connected (assumed free, unconfirmed)")
+        parts.append(f"{_names(s.unknown)} {'has' if len(s.unknown) == 1 else 'have'} no calendar connected (assumed free, unconfirmed)")
     missing = "; ".join(f"{display_name(u)}: {r}" for u, r in s.unavailable)
     lead = "Strongest option" if rank == 1 else "Option"
     body = ", ".join(parts)

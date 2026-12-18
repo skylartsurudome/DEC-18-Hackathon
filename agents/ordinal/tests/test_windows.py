@@ -86,3 +86,13 @@ def test_unknown_calendar_lowers_confidence_not_free():
     assert "usr_newfriend" in w.participants_available
     assert "no calendar connected" in w.explanation
     assert w.confidence < 0.8
+
+
+def test_family_holidays_rank_lower_but_stay_allowed():
+    from datetime import date
+
+    from jump_ordinal.scoring import family_days
+
+    assert family_days(date(2026, 12, 24), date(2026, 12, 27)) == ["Christmas Eve", "Christmas"]
+    assert family_days(date(2026, 11, 25), date(2026, 11, 27)) == ["Thanksgiving"]
+    assert family_days(date(2027, 1, 1), date(2027, 1, 3)) == []

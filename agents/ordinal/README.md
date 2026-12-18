@@ -95,6 +95,7 @@ and interview loops, personal assistants.
 | Canvas LMS (Planner API) | implemented, **not verified against a live Canvas account** (no token) |
 | Google Calendar OAuth | not built (use the Google "secret address in iCal format" with the ICS importer) |
 | Chat protocol (ASI:One-compatible) | working locally (`chat_test.py` round-trip) |
+| BAND (Jump on BAND, `integrations/band/jump_band/`) | Ordinal is the scheduling hop: `core.run` locally or `SchedulingRequest` over REST with `JUMP_BAND_USE_AGENTS=true`. Real BAND members have no calendars, so availability is "unknown, not confirmed" and Christmas/Thanksgiving trips rank lower. Checked offline against the planner, not in a live BAND room from this session |
 | Agentverse mailbox / ASI:One | see Handoff notes: only "published" after a verified live round-trip |
 
 _Data honesty: every response says whether it used live data or sample data (`provenance.mode`)._
@@ -118,8 +119,12 @@ _Data honesty: every response says whether it used live data or sample data (`pr
 Priya, `agent1qvyckm…` Jordan, `agent1q0a9t0…` Sam, `agent1qtryjz…` Leo (full addresses in the agent log and in the
 insights payload).
 
-**Phase plan:** the submission deadline was not given to this session, so the plan ran by priority instead of clock
-time: engine -> tests -> live agent -> listing -> UI -> publish. Remaining: the human-only publishing steps below.
+**Phase plan (deadline: submit by 6:00 PM PT, Fri Dec 18 2026; code freeze 5:15 PM):**
+- Done before 2:15 PM: engine, tests, live agent with personal-agent negotiation, listing, `/ordinal` UI, merged
+  `origin/main` (sponsor integrations), verified Ordinal inside the Jump on BAND planner.
+- 2:15-3:30 PM: Agentverse mailbox connect (Jared, inspector link), live chat round-trip check, Status update.
+- 3:30-5:00 PM: only demo polish and bug fixes found in the end-to-end run; no new features.
+- 5:15 PM: code freeze; agent keeps running on 8102 for judging (`caffeinate`, log `.logs/ordinal-mailbox.log`).
 
 **What's real**
 - The whole engine (time grid, workload estimator + backward reservations, candidates, scoring, counters,
