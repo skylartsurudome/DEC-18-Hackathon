@@ -17,7 +17,7 @@ from jump_shared.contracts import (
     AvailabilityRevisionRequest, DateRange, DurationSpec, OrdinalInput, SchedulingRequest, SchedulingResult,
 )
 
-from . import adapters, engine
+from . import adapters, engine, nl
 from .chat import ChatIntent, day_index, parse_with_llm
 from .scoring import display_name
 from .timegrid import fmt_dt
@@ -200,6 +200,9 @@ def summarize(result: SchedulingResult, max_chars: int = 3400) -> str:
     return text if len(text) <= max_chars else text[: max_chars - 1] + "…"
 
 
+NL_HOW_TO = ("Send your own group in plain English, e.g. \"4 of us want a 2-night trip in February. I have a final "
+             "Feb 12; Sam works Sundays 10-4; Maya is away Feb 5-7\" (or an `OrdinalInput` JSON with real calendars).")
+
 HOW_TO = ("Send your own data as an `OrdinalInput` JSON object (request + calendars + workloads + prefs; schema: "
           "`shared/contracts/OrdinalInput.schema.json`), or a `SchedulingRequest`.")
 
@@ -265,6 +268,59 @@ def _intent_input(it: ChatIntent) -> OrdinalInput:
     return inp
 
 
+def _nights(w) -> int:
+    return (w.end.date() - w.start.date()).days
+
+
+def nl_reply(built: "nl.Built", result: SchedulingResult, method: str,
+             full_length: Optional[SchedulingResult] = None) -> str:
+    """Reply for a plain-English request: header, a table of windows, protected study time, what was understood."""
+    sc, req = built.scenario, built.inp.request
+    n = len(req.participants)
+    shape = (f"{req.duration.preferred_nights}-night trip" if sc.kind == "trip"
+             else f"{req.duration.max_hours:g}-hour get-together")
+    rng = f"{req.search_range.start:%b %-d} – {req.search_range.end:%b %-d, %Y}"
+    lines = [f"**Your group: {n} people, {shape}, {rng}** (computed from your message, not sample data)", ""]
+    if result.windows:
+        lines += ["| # | When | Who can come | Can't come |", "|---|---|---|---|"]
+        for w in result.windows:
+            miss = ", ".join(f"{display_name(c.user_id)} ({c.public_reason})" for c in w.participants_unavailable)
+            span = f" ({_nights(w)} night{'s' if _nights(w) != 1 else ''})" if sc.kind == "trip" else ""
+            lines.append(f"| {w.rank} | {fmt_dt(w.start)} → {fmt_dt(w.end)}{span} | {len(w.participants_available)}/{n}: "
+                         f"{', '.join(display_name(u) for u in w.participants_available)} | {miss or '–'} |")
+    else:
+        lines.append("No window fits enough people in that range. Try a wider date range or a shorter plan.")
+    if full_length is not None and full_length.windows:
+        w = full_length.windows[0]
+        miss = ", ".join(f"{display_name(c.user_id)} ({c.public_reason})" for c in w.participants_unavailable)
+        lines += ["", f"**For the full {req.duration.preferred_nights} nights:** {fmt_dt(w.start)} → {fmt_dt(w.end)} "
+                      f"with {len(w.participants_available)}/{n}" + (f"; can't come: {miss}" if miss else "")]
+    prot = []
+    for d in sc.deadlines:
+        u = nl.uid(d.person)
+        hrs = result.hidden_workload_hours.get(u)
+        due = d.due.astimezone(nl.ZoneInfo(nl.TZ))
+        txt = f"{d.person}: {d.title} {due:%a %b %-d}"
+        if hrs:
+            txt += f" → ~{hrs:g} h of {'prep' if d.kind == 'exam' else 'work'} reserved before it"
+        if d.kind == "exam":
+            txt += f"; {due - timedelta(days=1):%a %b %-d} kept free (day before the exam)"
+        prot.append(txt)
+    if prot:
+        lines += ["", "**Protected study time:** " + " · ".join(prot)]
+    if result.suggested_modifications:
+        lines += ["", "**Smallest change that adds people:** " + result.suggested_modifications[0]]
+    understood = built.understood + [f"Friend {i}: not named, no info (assumed free, unconfirmed)"
+                                     for i in range(n - built.unnamed + 1, n + 1)]
+    lines += ["", f"**What I understood** ({'rules' if method == 'rules' else 'LLM extraction, checked by code'}): "
+              + " · ".join(understood)]
+    if sc.notes:
+        lines.append("_Notes: " + " ".join(sc.notes) + "_")
+    lines += ["", "Wrong? Reply with a corrected line (e.g. \"Sam works Sat 9-1\"). Times are Pacific. "
+              "For real calendars, send an `OrdinalInput` JSON with each person's events."]
+    return "\n".join(lines)
+
+
 async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str:
     """ASI:One chat entry point.
 
@@ -293,6 +349,20 @@ async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str
             msg = str(exc).splitlines()
             return f"I couldn't use that input: {' '.join(msg[:3])[:400]}\n\n{HOW_TO}"
     try:
+        if stripped:
+            sc, method = nl.extract(stripped)
+            if sc.has_constraints:
+                built = nl.build_input(sc)
+                # caller-described people run in-process on exactly what they said (never the sample agents)
+                result = run(built.inp)
+                full = None
+                pref = built.inp.request.duration.preferred_nights
+                if pref and result.windows and all(_nights(w) < pref for w in result.windows):
+                    r2 = built.inp.request.model_copy(update={
+                        "duration": DurationSpec(min_nights=pref, max_nights=pref, preferred_nights=pref),
+                        "min_participants": min(2, len(built.inp.request.participants))})
+                    full = engine.solve_sync(built.inp.model_copy(update={"request": r2}), max_windows=1)
+                return nl_reply(built, result, method, full)
         it = parse_with_llm(stripped) if stripped else ChatIntent()
         if it.intent == "about":
             return ABOUT
@@ -304,7 +374,8 @@ async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str
             result = await engine.solve(inp, transport)
         else:
             result = run(inp)
-        head = "Here's what I do, on a sample friend group (fictional data):\n\n"
+        head = ("Your message didn't say who is busy when, so here's what I do on a **sample friend group (fictional "
+                "data)**:\n\n")
         reveal = ""
         if it.intent in ("trip", "sample"):
             data = engine.insights(inp, date(2027, 1, 15), date(2027, 1, 18), None, date(2027, 1, 17))
@@ -313,7 +384,7 @@ async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str
                 reveal = (f"\n\n**Empty calendar ≠ free:** {display_name(rv['user_id'])}'s Sunday looks "
                           f"{rv['looked_free_hours']:g} h free but is {rv['genuinely_free_hours']:g} h genuinely free "
                           f"(exam prep + assignments before a Tuesday midterm).")
-        return head + summarize(result) + reveal + "\n\n" + HOW_TO
+        return head + summarize(result) + reveal + "\n\n" + NL_HOW_TO
     except Exception as exc:  # never a stack trace in chat
         log.exception("chat failed")
         return f"Ordinal hit a snag on that one ({type(exc).__name__}). Try \"hi\" for a sample. {HOW_TO}"
