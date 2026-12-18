@@ -1,0 +1,24 @@
+/* Nostalgia story styles (scoped by class names prefixed nst-). */
+.nst-display {
+  font-family: var(--nst-display), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 86%;
+  letter-spacing: -0.02em;
+}
+.nst-quote {
+  font-family: var(--nst-quote), Georgia, "Times New Roman", serif;
+}
+.nst-stage {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(255, 90, 54, 0.18), transparent 70%),
+    radial-gradient(50% 40% at 90% 90%, rgba(120, 100, 255, 0.14), transparent 70%),
+    #07070b;
+}
+.nst-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+}
