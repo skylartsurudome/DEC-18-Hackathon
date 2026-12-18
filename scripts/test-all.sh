@@ -15,6 +15,8 @@ for a in $TARGETS; do
   say "agent: $a"
   (cd "agents/$a" && python -m pytest -q tests) || FAILED="$FAILED $a"
 done
+say "integrations (offline)"
+python -m pytest -q integrations/tests || FAILED="$FAILED integrations"
 say "offline end-to-end pipeline"
 python scripts/pipeline_offline.py || FAILED="$FAILED pipeline"
 [ -z "$FAILED" ] || die "FAILED:$FAILED"
