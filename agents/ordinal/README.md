@@ -96,7 +96,8 @@ and interview loops, personal assistants.
 | Google Calendar OAuth | not built (use the Google "secret address in iCal format" with the ICS importer) |
 | Chat protocol (ASI:One-compatible) | working locally (`chat_test.py` round-trip) |
 | BAND (Jump on BAND, `integrations/band/jump_band/`) | Ordinal is the scheduling hop: `core.run` locally or `SchedulingRequest` over REST with `JUMP_BAND_USE_AGENTS=true`. Real BAND members have no calendars, so availability is "unknown, not confirmed" and Christmas/Thanksgiving trips rank lower. Checked offline against the planner, not in a live BAND room from this session |
-| Agentverse mailbox / ASI:One | see Handoff notes: only "published" after a verified live round-trip |
+| Agentverse mailbox | **live**: mailbox connected (Dec 18 14:17 PT), listed and active in Agentverse search, chat round-trip through the Agentverse mailbox verified (Dec 18 14:17 PT) |
+| ASI:One | not yet tested by a human in ASI:One or the Agentverse web chat |
 
 _Data honesty: every response says whether it used live data or sample data (`provenance.mode`)._
 
@@ -140,8 +141,9 @@ insights payload).
 - All people and calendars are the fictional Tahoe fixture (`provenance.mode = "mock"`, UI badge "Sample data").
 - Canvas: implemented to the Planner API docs, not verified live (no `CANVAS_API_TOKEN`). Google OAuth: not built.
 - LLM: optional intent parsing only (none configured here, so the regex path runs). No numbers come from an LLM.
-- Publishing: the agent runs with `JUMP_MAILBOX=true` (manifests published, Almanac API registration OK) but the
-  log says "Agent mailbox not found" until a human connects it (see checklist in MARKETPLACE.md). **Not published.**
+- Publishing: mailbox connected by Jared at 14:17 PT. Verified at 14:17 PT: a separate uAgent reached Ordinal through
+  the Agentverse mailbox endpoint and got the answer back. Still to do by a human: chat in ASI:One or the Agentverse
+  web UI, and the display name "Ordinal by Jump" (currently `jump-ordinal`). Keep the process running on 8102.
 
 **How to demo in 30 seconds:** open `/ordinal` (frontend dev server + `bash scripts/run-agent.sh ordinal`): flip
 Jordan's card (8 h -> ~2 h), point at the amber "invisible workload" in the week view, scroll the negotiation log

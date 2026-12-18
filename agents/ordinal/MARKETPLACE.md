@@ -148,7 +148,12 @@ print(best["start"], best["end"], best["participants_available"], best["explanat
 
 - [x] Private seed set (`ORDINAL_SEED` present in the main checkout's `.env`; value never printed)
 - [x] Running with `JUMP_MAILBOX=true`; chat + jump-ordinal manifests published; Almanac API registration OK
-- [ ] Mailbox connected via Agent Inspector (human)
-- [ ] Agentverse profile: name, avatar, README, keywords (human)
-- [ ] Live chat round-trip verified in Agentverse and ASI:One (date/time + who)
+- [x] Mailbox connected via Agent Inspector (Jared, Dec 18 2026 14:17 PT)
+- [x] Listed in Agentverse search: status active, type mailbox, README rendered with tag badges (checked 14:2x PT
+      via the public search API)
+- [ ] Agentverse profile display name "Ordinal by Jump" + avatar (still `jump-ordinal`; set in the Agentverse UI)
+- [x] Live chat round-trip **through the Agentverse mailbox** (Dec 18 2026 14:17 PT, Ordinal session): a separate
+      uAgent resolved Ordinal via the Almanac (endpoint `agentverse.ai/v2/agents/mailbox/submit`), sent "How much free
+      time does Jordan really have Sunday?" and got the 8 h -> 2 h answer back in ~8 s
+- [ ] Chat in the Agentverse web UI and in ASI:One (needs a signed-in human; not done by this session)
 - [ ] Address recorded in `docs/PUBLISHING.md` (during integration)
