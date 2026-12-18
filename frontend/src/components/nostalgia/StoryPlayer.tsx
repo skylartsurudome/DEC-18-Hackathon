@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 
-import { SampleBadge, SlideView } from "./slides";
-import { mediaById } from "./media";
+import { AiArtBadge, SampleBadge, SlideView } from "./slides";
+import { mediaById, shownArt, slideUsesAiArt } from "./media";
 import type { Recap, RecapSlide } from "./types";
 
 type Props = {
@@ -102,7 +102,9 @@ export function StoryPlayer({ recap, slides, index, onIndex, externalPause = fal
 
   if (!slide) return null;
   const by = mediaById(recap);
-  const slideHasSample = slide.media_ids.some((id) => by[id]?.is_demo_placeholder);
+  const aiArt = slideUsesAiArt(recap, slide);
+  // When AI art fills in for a placeholder photo, the photo is not on screen: say "Sample data", not "Sample media".
+  const slideHasSample = slide.media_ids.some((id) => by[id]?.is_demo_placeholder) && !shownArt(recap, slide);
 
   return (
     <div
@@ -143,6 +145,7 @@ export function StoryPlayer({ recap, slides, index, onIndex, externalPause = fal
       <div className="absolute inset-x-0 top-6 z-30 flex items-center justify-between px-3">
         <div className="pointer-events-none flex gap-1.5">
           {(slideHasSample || recap.is_sample) && <SampleBadge label={slideHasSample ? "Sample media" : "Sample data"} />}
+          {aiArt && <AiArtBadge />}
         </div>
         <button
           type="button"

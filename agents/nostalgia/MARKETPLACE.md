@@ -28,6 +28,9 @@ What makes it different from prompting an LLM:
 - **Privacy by design.** Only approved media and quotes are used, people are known only by explicit tags (no face
   recognition), recaps are private, and every slide must be approved before export.
 - **Deterministic and fast** (~0.3 s on the sample), with optional Claude vision captions.
+- **Labeled AI art, never fake memories.** Stylized slide backgrounds and award badges were generated once with
+  **Runware** (sponsor) and are cached; they only fill in where there is no real photo, contain no people, and every
+  slide using them says "AI-generated art (Runware)" (in `provenance`, on screen and on exported cards).
 
 For travel and event apps, wedding and family photo products, universities, sports teams, festivals,
 hackathon organizers and creators.
@@ -89,6 +92,8 @@ A stat from the same run: `{"label": "days from the first idea to the real thing
 - Vision captions require an Anthropic key on the host; without it, the group's captions are used.
 - No transcription of voice notes yet (a provided transcript is used if present). English copy only.
 - Nostalgia never identifies people from pixels, never infers sensitive traits and never publishes anything.
+- The Runware art set is pre-generated (14 images, winter/mountain styled); the agent never calls Runware at run time.
+  Winter scenes are only used for experiences that look like one; other slides keep gradient art.
 
 ## 30-second demo script
 1. Send "hi" → the sample recap outline, clearly labeled as sample data.

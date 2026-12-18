@@ -15,3 +15,17 @@ Nostalgia returns `NostalgiaRecap`, a subclass of `ExperienceRecap`, with option
 ## 3. Optional: `ExperienceMemory.planned_itinerary` from Atlas
 Nostalgia reads `ActivitySlot.category` and times to compare plan vs reality. Atlas's confirmed plan should keep
 stable categories (e.g. `skiing`, `travel`, `cozy`) so the comparison aligns. No change needed if it already does.
+
+## 4. `docs/EXTERNAL_AGENTS.md`: add a Runware row (integration session)
+| Service | Used by | How | Verified |
+|---|---|---|---|
+| Runware (sponsor), model `bfl:flux@3-image-klein` via `integrations/runware/runware_client.py` | Nostalgia | 8 slide backgrounds + 6 award badges, generated once by `integrations/runware/generate_assets.py --only nostalgia`, cached in `frontend/public/generated/nostalgia/`; labeled "AI-generated art (Runware)"; no people | 14 images generated live 2026-12-18, $0.0168 total; agent reads the cache only |
+
+## 5. `frontend/public/generated/` on merge
+This branch commits only `frontend/public/generated/nostalgia/*.webp` (our group's folder) and NOT the shared
+`frontend/public/generated/manifest.json`, to avoid JSON merge conflicts with other sessions that also run the
+generator. Nostalgia reads its own snapshot `agents/nostalgia/fixtures/runware_art.json` when the shared manifest
+lacks our entries, so nothing breaks. At integration, merge the snapshot's 14 entries into the shared manifest.
+Do not just re-run `generate_assets.py` first: it decides what is missing from `manifest.json` (not from the files on
+disk), so it would regenerate (and pay for) images that already exist.
+

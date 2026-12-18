@@ -1,4 +1,4 @@
-import type { Approvals, Recap, RecapMedia, RecapSlide } from "./types";
+import type { Approvals, Recap, RecapArt, RecapMedia, RecapSlide } from "./types";
 
 /** Map a media URI from the recap to something the browser can load. */
 export function mediaUrl(uri: string): string | null {
@@ -11,6 +11,37 @@ export function mediaUrl(uri: string): string | null {
 
 export function isVideoFile(uri: string): boolean {
   return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(uri);
+}
+
+/** Fixture placeholders are SVG cards with baked-in labels; the UI draws clean art instead. */
+export function isPlaceholderMedia(m?: RecapMedia | null): boolean {
+  return !!m?.is_demo_placeholder && /\.svg(\?|$)/i.test(m.uri);
+}
+
+/** Only generated art the app itself serves (frontend/public/generated). */
+export function artUrl(art?: RecapArt | null): string | null {
+  return art && /^\/generated\/[\w/-]+\.(webp|png|jpe?g)$/.test(art.uri) ? art.uri : null;
+}
+
+// Slides whose hero is a contributed photo: AI art only fills in when there is no real photo (never replaces one).
+export const PHOTO_SLIDES = new Set(["opening", "how_it_started", "made_it_out", "friendship"]);
+
+/** The background art this slide actually shows (null when a real photo takes the space). */
+export function shownArt(recap: Recap, slide: RecapSlide): RecapArt | null {
+  const art = artUrl(slide.background_art) ? slide.background_art! : null;
+  if (!art || !PHOTO_SLIDES.has(slide.kind)) return art;
+  const m = mediaById(recap)[slide.media_ids[0]];
+  return !m || isPlaceholderMedia(m) ? art : null;
+}
+
+export function badgeFor(recap: Recap, awardId: string): RecapArt | null {
+  const b = recap.award_badges?.[awardId];
+  return artUrl(b) ? b! : null;
+}
+
+/** True when anything on this slide is AI-generated, so the player shows the label. */
+export function slideUsesAiArt(recap: Recap, slide: RecapSlide): boolean {
+  return !!shownArt(recap, slide) || (slide.kind === "awards" && slide.awards.some((a) => badgeFor(recap, a.award_id)));
 }
 
 export function mediaById(recap: Recap): Record<string, RecapMedia> {

@@ -39,7 +39,16 @@
    "kicker": "Tahoe, finally.",
    "caption": null,
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_opening",
+    "uri": "/generated/nostalgia/bg_opening.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "sunrise over snowy mountains and a lake, cinematic, hopeful, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_55d32bba30bd",
@@ -76,7 +85,16 @@
    "kicker": "How it started",
    "caption": "How it's going: Tahoe, finally.",
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_how_it_started",
+    "uri": "/generated/nostalgia/bg_how_it_started.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract chat bubbles floating into a mountain sky, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_222685e5613e",
@@ -133,7 +151,16 @@
    "kicker": "Made it out",
    "caption": "group photo (blurry, everyone laughing)",
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_made_it_out",
+    "uri": "/generated/nostalgia/bg_made_it_out.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "a car driving out of a giant phone screen onto a snowy mountain road, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_0791aa00fb8f",
@@ -240,7 +267,16 @@
    "kicker": "The numbers",
    "caption": null,
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_numbers",
+    "uri": "/generated/nostalgia/bg_numbers.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract geometric snowflakes and mountain contour lines, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_316c8241f227",
@@ -312,7 +348,8 @@
    "kicker": "Funniest moment",
    "caption": "the 6 alarms",
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": null
   },
   {
    "slide_id": "sld_41fc1b54d67d",
@@ -355,7 +392,8 @@
    "kicker": "Quote of the trip",
    "caption": null,
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": null
   },
   {
    "slide_id": "sld_6dec5d84c029",
@@ -629,7 +667,16 @@
    "kicker": "Group awards",
    "caption": null,
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_awards",
+    "uri": "/generated/nostalgia/bg_awards.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract trophy shapes made of snow and pine branches, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_b90126a46e8f",
@@ -741,7 +788,16 @@
      "note": null
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_expectations_vs_reality",
+    "uri": "/generated/nostalgia/bg_expectations_vs_reality.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "split composition, left a tidy plan with sunrise, right a cozy messy cabin morning, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_f5e54efaaca0",
@@ -818,7 +874,8 @@
    "kicker": "Highlights",
    "caption": null,
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": null
   },
   {
    "slide_id": "sld_2e766e928ff0",
@@ -862,7 +919,16 @@
    "kicker": "The friendship",
    "caption": "hot tub in the snow",
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_friendship",
+    "uri": "/generated/nostalgia/bg_friendship.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "six pairs of boots by a fireplace, warm cozy light, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   },
   {
    "slide_id": "sld_04915cb56c7d",
@@ -897,12 +963,21 @@
    "kicker": "The next adventure",
    "caption": null,
    "rows": [],
-   "pinned": false
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_next_adventure",
+    "uri": "/generated/nostalgia/bg_next_adventure.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "a winding road leading to many glowing destinations on a world map, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
   }
  ],
  "visibility": "private",
  "share_url": null,
- "generated_at": "2026-12-18T22:01:04.415127Z",
+ "generated_at": "2026-12-18T22:09:09.621301Z",
  "provenance": {
   "mode": "mock",
   "sources": [
@@ -923,14 +998,23 @@
     "agent_address": null,
     "retrieved_at": null,
     "is_mock": false
+   },
+   {
+    "name": "Runware generative art (AI-generated, stylized, cached; decoration only)",
+    "kind": "api",
+    "url": "https://runware.ai",
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": false
    }
   ],
   "generated_by": "nostalgia@0.2.0",
-  "generated_at": "2026-12-18T22:01:04.415116Z",
+  "generated_at": "2026-12-18T22:09:09.621291Z",
   "contract_version": "1.0.0",
   "notes": [
    "Sample experience: fictional people, illustrative prices, placeholder media.",
-   "Vision captions off (no Anthropic credentials): used the group's own captions.",
+   "Backgrounds and award badges are AI-generated art (Runware): stylized decoration with no people, never a stand-in for a contributed photo.",
    "Every stat carries derived_from; awards and humor lines are generated only from approved evidence."
   ]
  },
@@ -1334,5 +1418,52 @@
    "rule-based awards"
   ]
  },
- "approvals_applied": false
+ "approvals_applied": false,
+ "award_badges": {
+  "award_photographer": {
+   "asset_id": "award_photographer",
+   "uri": "/generated/nostalgia/award_photographer.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a vintage camera, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_made_it_happen": {
+   "asset_id": "award_made_it_happen",
+   "uri": "/generated/nostalgia/award_made_it_happen.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a rocket made of a phone launching into the sky, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_chef": {
+   "asset_id": "award_chef",
+   "uri": "/generated/nostalgia/award_chef.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a steaming pot of chili, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_alarm": {
+   "asset_id": "award_alarm_clock",
+   "uri": "/generated/nostalgia/award_alarm_clock.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a ringing alarm clock in snow, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_plan_b": {
+   "asset_id": "award_planner",
+   "uri": "/generated/nostalgia/award_planner.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a rolled map with a star, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  }
+ }
 }

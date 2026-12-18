@@ -14,6 +14,7 @@ from jump_shared.ids import stable_id
 
 from . import VERSION
 from . import approvals as approvals_mod
+from . import art as art_mod
 from .engine import Analysis, analyze
 from .models import EngineReport, NostalgiaRecap, NostalgiaRequest, RecapMedia, RecapPerson
 from .story import person_colors, plan
@@ -28,6 +29,12 @@ def build(inp: NostalgiaInput) -> tuple[NostalgiaRecap, Analysis]:
     a = analyze(inp.memory, viewer=inp.viewer_user_id, approvals=approvals, use_vision=_use_vision())
     slides, slide_report = plan(a, inp.max_slides)
     m = inp.memory
+    assets = art_mod.load()
+    winter = art_mod.is_winter(m)
+    for s in slides:
+        s.background_art = art_mod.background_for(s.kind, assets, winter)
+    badges = art_mod.badges_for([w.award_id for s in slides for w in s.awards], assets)
+    used_art = any(s.background_art for s in slides) or bool(badges)
     colors = person_colors(a)
     mom = a.moment_by_id
     media_out = []
@@ -50,12 +57,18 @@ def build(inp: NostalgiaInput) -> tuple[NostalgiaRecap, Analysis]:
                SourceRef(name="nostalgia engine (deterministic analysis)", kind="computed")]
     if a.vision:
         sources.append(SourceRef(name="Claude vision captions", kind="llm"))
+    if used_art:
+        sources.append(SourceRef(name="Runware generative art (AI-generated, stylized, cached; decoration only)",
+                                 kind="api", url="https://runware.ai"))
     notes = []
     if m.provenance.mode != "live":
         notes.append("Sample experience: fictional people, illustrative prices, placeholder media.")
     elif placeholders:
         notes.append(f"{placeholders} placeholder media item(s) are labeled as samples.")
     notes += a.notes
+    if used_art:
+        notes.append(f"Backgrounds and award badges are {art_mod.LABEL}: stylized decoration with no people, "
+                     "never a stand-in for a contributed photo.")
     notes.append("Every stat carries derived_from; awards and humor lines are generated only from approved evidence.")
     report = EngineReport(
         approved_media=len(a.media), excluded_media=a.excluded_media,
@@ -76,7 +89,7 @@ def build(inp: NostalgiaInput) -> tuple[NostalgiaRecap, Analysis]:
         media=media_out,
         people=[RecapPerson(user_id=p.user_id, name=a.names[p.user_id], color=colors[p.user_id])
                 for p in m.participants],
-        viewer_user_id=inp.viewer_user_id, is_sample=is_sample, report=report)
+        viewer_user_id=inp.viewer_user_id, is_sample=is_sample, report=report, award_badges=badges)
     recap = approvals_mod.apply(recap, approvals)
     return recap, a
 

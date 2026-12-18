@@ -86,10 +86,11 @@ community platforms, hackathon organizers, creators, corporate retreats.
 | Personalized cut (`viewer_user_id`) | working |
 | Approvals (approve/remove/reorder/pin/reject caption/remove award) | working (engine + UI) |
 | Exports: PNG 1080x1920 cards (Pillow + in-browser), recap JSON, vertical story video (ffmpeg), private link, embed route | working locally |
+| Runware generative art (sponsor): 8 slide backgrounds + 6 award badges | **working**: generated once with the shared `integrations/runware` generator (14 images, $0.0168 total, 2026-12-18), cached in `frontend/public/generated/nostalgia/`; engine attaches `background_art` / `award_badges` (labeled "AI-generated art (Runware)", `provenance` source); UI shows an "AI art · Runware" chip; never replaces a real photo; no people in prompts |
 | Second sample (fictional hackathon team) | working: `fixtures/hackathon.sample.json` |
 | uAgent + chat protocol + structured protocol + REST | working; **local** chat round-trip verified (`scripts/chat_test.py`) |
 | Agentverse mailbox / ASI:One | **not yet verified** (needs the human to connect the mailbox in the Agent Inspector) |
-| Tests | 36 passing (`bash scripts/test-all.sh nostalgia`) |
+| Tests | 41 passing (Runware mocked, network blocked in `test_art.py`) (`bash scripts/test-all.sh nostalgia`) |
 
 _Data honesty: every response says whether it used live or sample data (`provenance.mode`), the UI badges sample
 media, and the chat labels sample results._
@@ -107,20 +108,23 @@ media, and the chat labels sample results._
   `samples.py`. `baseline.py` is kept as the day-one reference.
 - UI: `frontend/src/app/nostalgia/` (`/nostalgia`, `/nostalgia/embed`, `/nostalgia/assets/*`) and
   `frontend/src/components/nostalgia/`.
+- Art: `art.py` reads `frontend/public/generated/manifest.json` (+ the snapshot `fixtures/runware_art.json`);
+  `NOSTALGIA_ART=off` disables it, `NOSTALGIA_ART_MANIFEST=<path>` overrides (tests).
 - Env knobs: `NOSTALGIA_VISION=false`, `NOSTALGIA_VISION_MAX=8`, `NOSTALGIA_FETCH_REMOTE=true` (download http(s)
   media for analysis), `NOSTALGIA_MEDIA_ROOTS=/path/a:/path/b` (extra local folders the agent may read).
 
 ## Handoff notes
 
-**Time plan.** The submission deadline was not given to this session, so phases followed the master prompt's
-order (engine → publish → UI → polish) rather than clock times. Ask Jared for the deadline and re-plan.
+**Time plan.** Deadline 6:00 PM PT, Fri Dec 18 2026. Done by ~14:30 PT: engine, UI, exports, Runware art.
+Remaining: the Agentverse mailbox connection (human step) and live ASI:One verification; optional Sheep Music.
 
 **What's real.** The whole deterministic engine, the 11 slide types and their eligibility rules, the approvals
 flow, exports, the story UI against the running agent, the local chat round-trip.
 
 **What's sample / mocked.** All people are fictional; the Tahoe and hackathon media are labeled SVG placeholders
 (the UI draws clean gradient art for them and badges "Sample media"); prices are illustrative sample receipts.
-Vision captions are code-complete but unverified (no key). No external marketplace agents or Runware art yet.
+Vision captions are code-complete but unverified (no key). No external marketplace agents yet. Runware art is
+real, AI-generated and labeled; it is decoration (no people), shown only where no real photo exists.
 
 **Demo in 30 seconds.** Run the agent (`bash scripts/run-agent.sh nostalgia`) and the frontend, open
 `/nostalgia`. Badge says "Live from the Nostalgia agent". Play: the "Bro are we ever actually going to Tahoe?"
@@ -136,7 +140,10 @@ it works for anything. If the agent is down, the page falls back to a cached eng
    `NOSTALGIA_MEDIA_ROOTS`), and the pixel dHash, EXIF and palette paths take over automatically.
 3. `scripts/chat_test.py` loses the reply when stdout is not a TTY (prints then `os._exit`); run it with
    `PYTHONUNBUFFERED=1`. Proposed fix in `CHANGES_NEEDED.md`.
-4. External agents (captioning/transcription) and Runware art: adapters not built yet.
+4. External agents (captioning/transcription): not built. Runware art: done (see Status). To regenerate or add
+   art: `python integrations/runware/generate_assets.py --only nostalgia` (skips cached images), then copy the
+   nostalgia entries into `agents/nostalgia/fixtures/runware_art.json` and rebuild the UI cache
+   (`python agents/nostalgia/scripts/build_ui_cache.py`). Optional Sheep Music soundtrack: not started.
 5. `bash scripts/run-demo.sh --once` not run from this worktree (it starts all agents on fixed ports that other
    sessions may be using); `python scripts/pipeline_offline.py` passes with this engine.
 

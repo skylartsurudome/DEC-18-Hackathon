@@ -1,6 +1,6 @@
 // Client-side 1080x1920 PNG card for one slide, drawn on a <canvas> from the slide data (no extra dependencies).
 // Mirrors the Python exporter (agents/nostalgia/src/jump_nostalgia/export/cards.py).
-import { mediaById, mediaUrl, nameOf } from "./media";
+import { PHOTO_SLIDES, artUrl, isPlaceholderMedia, mediaById, mediaUrl, nameOf, shownArt, slideUsesAiArt } from "./media";
 import type { Recap, RecapSlide } from "./types";
 
 const W = 1080;
@@ -55,19 +55,31 @@ export async function slideToPng(recap: Recap, slide: RecapSlide): Promise<Blob 
   ctx.fillRect(0, 0, W, H);
 
   const media = mediaById(recap)[slide.media_ids[0]];
+  const art = shownArt(recap, slide);
   let textTop = 360;
   let sample = false;
-  if (media) {
-    const url = mediaUrl(media.uri);
-    const img = url && !/\.(mp4|webm|mov)$/i.test(media.uri) ? await loadImage(url) : null;
+  if (art && !PHOTO_SLIDES.has(slide.kind)) {
+    // Text slides: AI art as a dimmed full-bleed backdrop (same treatment as the player).
+    const img = await loadImage(artUrl(art)!);
+    if (img) {
+      const s = Math.max(W / img.width, H / img.height);
+      ctx.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
+      ctx.fillStyle = `${p.background}E0`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+  if (media || (art && PHOTO_SLIDES.has(slide.kind))) {
+    const useArt = !!art && PHOTO_SLIDES.has(slide.kind) && (!media || isPlaceholderMedia(media));
+    const url = useArt ? artUrl(art) : media ? mediaUrl(media.uri) : null;
+    const img = url && !/\.(mp4|webm|mov)$/i.test(useArt ? url : media!.uri) ? await loadImage(url) : null;
     const ph = slide.kind === "opening" || slide.kind === "friendship" || slide.kind === "highlight_reel" ? H : 1100;
     if (img) {
       const s = Math.max(W / img.width, ph / img.height);
       ctx.drawImage(img, (W - img.width * s) / 2, (ph - img.height * s) / 2, img.width * s, img.height * s);
     } else {
       const g = ctx.createLinearGradient(0, 0, W, ph);
-      g.addColorStop(0, media.colors[0] ?? "#FF5A36");
-      g.addColorStop(1, media.colors[1] ?? "#14123A");
+      g.addColorStop(0, media?.colors[0] ?? "#FF5A36");
+      g.addColorStop(1, media?.colors[1] ?? "#14123A");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, ph);
     }
@@ -77,7 +89,7 @@ export async function slideToPng(recap: Recap, slide: RecapSlide): Promise<Blob 
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, W, ph);
     textTop = ph === H ? 1150 : 900;
-    sample = media.is_demo_placeholder;
+    sample = !useArt && !!media?.is_demo_placeholder;
   }
 
   let y = textTop;
@@ -131,6 +143,17 @@ export async function slideToPng(recap: Recap, slide: RecapSlide): Promise<Blob 
     ctx.fill();
     ctx.fillStyle = "#FFFFFF";
     ctx.fillText(label, W - PAD - tw - 20, 76);
+  }
+  if (slideUsesAiArt(recap, slide)) {
+    const label = "AI ART · RUNWARE";
+    ctx.font = `900 26px ${display}`;
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = "#000000";
+    ctx.beginPath();
+    ctx.roundRect(W - PAD - tw - 40, 132, tw + 40, 58, 29);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(label, W - PAD - tw - 20, 148);
   }
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
 }
