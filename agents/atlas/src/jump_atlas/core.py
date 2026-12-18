@@ -1,7 +1,6 @@
 """Atlas core: the entry points used by agent.py, the REST API and tests.
 
-``run`` is the engine. It currently delegates to ``baseline.run``; replace that
-with the full engine while keeping the signature and the output contract.
+``run`` is the full simulation engine (``planner.run``). ``baseline.py`` is kept only as a reference.
 """
 
 from __future__ import annotations
@@ -11,14 +10,14 @@ import json
 from jump_shared import fixtures as fx
 from jump_shared.contracts import AtlasInput, AtlasPlan
 
-from .baseline import run as _baseline_run
+from . import planner
 
 
 def run(inp: AtlasInput, catalog: dict | None = None) -> AtlasPlan:
     """Plan an experience. Catalog precedence: explicit arg > inp.options_catalog > shared sample catalog."""
     if catalog is None:
         catalog = inp.options_catalog if inp.options_catalog is not None else fx.catalog()
-    return _baseline_run(inp, catalog)
+    return planner.run(inp, catalog)
 
 
 def run_payload(payload: dict) -> AtlasPlan:
