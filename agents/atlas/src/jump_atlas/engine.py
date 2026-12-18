@@ -523,12 +523,13 @@ def evaluate(ctx: RunContext, sk: Skeleton, ski: tuple, meals: str, plan: DayPla
     days = sk.nights + 1
     g = float(ctx.cat.get("groceries_per_person_per_day", 14))
     rest_pp = float(rest["cost_per_person"]) if rest else 0.0
+    # groceries cover 3 meals/day at g per day; a restaurant dinner replaces one cooked dinner (g / 3)
     if meals == "groceries" or not rest:
         food_pp = g * days
     elif meals == "mixed":
-        food_pp = g * days - g / 3 + rest_pp        # one dinner out replaces one cooked dinner
+        food_pp = g * days + (rest_pp - g / 3)                    # one dinner out
     else:
-        food_pp = g * days * 0.5 + rest_pp * sk.nights   # dinners out every night, cook breakfast/lunch
+        food_pp = g * days + (rest_pp - g / 3) * sk.nights        # dinner out every night
     food_pp = round(food_pp, 2)
     lift_pp = (float(resort["lift_ticket"]) + float(resort.get("rental", 0))) * k if k else 0.0
     park_rate = float(ctx.cat["transport"]["parking_per_day"].get(resort["id"], 0)) if k else 0.0
@@ -714,7 +715,7 @@ def _items(ctx, sk, resort, k, skiers, lift_pp, parking_total, acts, plan, membe
         out.append(it("transport", f"{', '.join(rented)} x {sk.nights + 1} days", sk.rental_total, sk.car_riders))
     if sk.transit_riders:
         tr = sk.transport.transit
-        out.append(it("transport", f"{tr['name']} (round trip)", transit_fare * len(sk.transit_riders),
+        out.append(it("transport", f"{tr['name']} (round trip, per rider)", transit_fare * len(sk.transit_riders),
                       sk.transit_riders, transit_fare))
     if k:
         out.append(it("tickets", f"{resort['name']} lift ticket + rental x {k} day{'s' * (k > 1)}",

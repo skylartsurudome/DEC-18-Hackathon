@@ -76,6 +76,9 @@ def _score(r: Record) -> CandidateScore:
 def _risks(res: SearchResult, rec: Record) -> tuple[list[str], list[str]]:
     ctx, sk, d = res.ctx, rec.skeleton, rec.ev.detail
     risks, backups = [], []
+    for u, why in sk.window.unavailable:
+        if u in ctx.names:
+            risks.append(f"{ctx.names[u]} can't make these dates ({why}).")
     storm_days = [day for day in sk.trip_days if ctx.weather.p_storm(day) >= 0.5]
     if sk.chain_risk_travel:
         risks.append("Chain controls possible on a driving day (+45-120 min in the simulation).")

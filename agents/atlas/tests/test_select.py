@@ -1,0 +1,29 @@
+from jump_atlas.select import MIN_DISTANCE, distance, pick
+
+
+def test_three_distinct_picks(demo):
+    _, res, plan = demo
+    labels = [r.label for r in plan.recommendations]
+    assert labels == ["best_overall", "best_value", "most_memorable"]
+    lodgings = [r.candidate.accommodation.listing_id for r in plan.recommendations]
+    assert len(set(lodgings)) == 3
+
+
+def test_best_overall_is_argmax_and_diversity_holds(demo):
+    _, res, plan = demo
+    picks, notes = pick(res)
+    best = max(res.feasible, key=lambda r: (r.total, r.cid))
+    assert picks[0][1].total == best.total
+    recs = [r for _, r in picks]
+    for i in range(len(recs)):
+        for j in range(i):
+            d = distance(recs[i], recs[j])
+            assert d >= MIN_DISTANCE or any("relaxed" in n for n in notes), d
+
+
+def test_value_pick_is_cheaper_per_satisfaction(demo):
+    _, res, _ = demo
+    picks = dict(pick(res)[0])
+    b, v = picks["best_overall"], picks["best_value"]
+    assert v.ev.components["value_raw"] >= b.ev.components["value_raw"]
+    assert v.mean_sat >= 0.7 * b.mean_sat
