@@ -131,8 +131,12 @@ def score_window(cand: Candidate, votes: dict[str, dict], participants: list[str
 
 def explain(s: Scored, n_participants: int, spec: WindowSpec, rank: int) -> str:
     when = f"{fmt_dt(s.cand.start)} to {fmt_dt(s.cand.end)}"
-    who = ("all " + str(n_participants) + " are free" if not s.unavailable
-           else f"{len(s.available)} of {n_participants} can come")
+    if s.unavailable:
+        who = f"{len(s.available)} of {n_participants} can come"
+    elif s.unknown:
+        who = f"no known conflicts for all {n_participants}"
+    else:
+        who = f"all {n_participants} are free"
     parts = [who]
     if not s.unavailable or all(r != privacy.PROTECTED_STUDY for _, r in s.unavailable):
         parts.append("no one's protected study time is touched")
