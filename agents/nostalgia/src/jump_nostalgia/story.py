@@ -132,7 +132,9 @@ def plan(a: Analysis, max_slides: int = 12) -> tuple[list[NostalgiaSlide], list[
 
     # Funniest: computed early so the opening/cover does not steal its media.
     funny = a.funny[0] if a.funny else None
-    funny_ok = funny is not None and len(funny.message.reactions) >= 3 and funny.score >= 0.4
+    # Small groups can't pile up reactions: 2 is enough with 4 or fewer people.
+    min_reacts = 3 if len(mem.participants) >= 5 else 2
+    funny_ok = funny is not None and len(funny.message.reactions) >= min_reacts and funny.score >= 0.4
     funny_media = [mid for mid in (funny.linked_media if funny_ok else []) if mid in mom]
     funny_media.sort(key=lambda mid: -mom[mid].score)
     reserved = {x for x in [arrival, finale, friendship_pick] if x} | set(funny_media[:1])
@@ -219,7 +221,7 @@ def plan(a: Analysis, max_slides: int = 12) -> tuple[list[NostalgiaSlide], list[
         if main:
             used_main.add(main)
     else:
-        dropped.append("funniest_moment: dropped (no message with >= 3 reactions and humor signals)")
+        dropped.append(f"funniest_moment: dropped (no message with >= {min_reacts} reactions and humor signals)")
 
     # 6. Quote of the trip (distinct from the funniest message)
     msg_by_id = {m.message_id: m for m in a.messages}
@@ -309,7 +311,7 @@ def plan(a: Analysis, max_slides: int = 12) -> tuple[list[NostalgiaSlide], list[
 
     # 10. Friendship
     trip_msgs = sorted([m for m in a.messages if m.sent_at >= mem.start], key=lambda m: m.sent_at)
-    closer = next((m for m in reversed(trip_msgs) if len(m.reactions) >= 3 and POSITIVE.search(m.text)), None)
+    closer = next((m for m in reversed(trip_msgs) if len(m.reactions) >= min_reacts and POSITIVE.search(m.text)), None)
     if friendship_pick or closer:
         title = f"“{closer.text}”" if closer else "Same group chat. Brand new memories."
         body = None

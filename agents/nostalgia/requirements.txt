@@ -2,3 +2,4 @@
 # The shared foundation (uagents, pydantic, anthropic, ...) is installed by scripts/setup.sh
 # from shared/pyproject.toml. Add only what THIS agent needs, pinned with a range.
 pillow>=10.0
+python-dateutil>=2.8
