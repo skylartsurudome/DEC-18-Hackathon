@@ -1,0 +1,76 @@
+{
+  "description": "Privacy rule: ``public_reason`` is the only text other people may see.",
+  "properties": {
+    "constraint_id": {
+      "title": "Constraint Id",
+      "type": "string"
+    },
+    "user_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "User Id"
+    },
+    "kind": {
+      "enum": [
+        "busy",
+        "protected",
+        "preference",
+        "deadline",
+        "travel_buffer",
+        "sleep",
+        "blackout"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "start": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start"
+    },
+    "end": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End"
+    },
+    "hard": {
+      "default": true,
+      "title": "Hard",
+      "type": "boolean"
+    },
+    "public_reason": {
+      "default": "prior commitment",
+      "title": "Public Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "constraint_id",
+    "kind"
+  ],
+  "title": "SchedulingConstraint",
+  "type": "object"
+}

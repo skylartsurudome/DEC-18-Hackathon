@@ -1,0 +1,500 @@
+{
+  "$defs": {
+    "AcademicWorkload": {
+      "properties": {
+        "workload_id": {
+          "title": "Workload Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "course": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "exam",
+            "assignment",
+            "project",
+            "reading",
+            "study",
+            "work_shift",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "due_at": {
+          "format": "date-time",
+          "title": "Due At",
+          "type": "string"
+        },
+        "estimated_hours": {
+          "minimum": 0,
+          "title": "Estimated Hours",
+          "type": "number"
+        },
+        "estimate_source": {
+          "default": "heuristic",
+          "enum": [
+            "user",
+            "history",
+            "heuristic",
+            "llm"
+          ],
+          "title": "Estimate Source",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "remaining_fraction": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Remaining Fraction",
+          "type": "number"
+        },
+        "confirmed": {
+          "default": false,
+          "description": "True = user confirmed; False = Ordinal's estimate.",
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "workload_id",
+        "user_id",
+        "title",
+        "kind",
+        "due_at",
+        "estimated_hours"
+      ],
+      "title": "AcademicWorkload",
+      "type": "object"
+    },
+    "CalendarEvent": {
+      "description": "Private to the owner's Ordinal agent. Titles never leave it.",
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "kind": {
+          "default": "other",
+          "enum": [
+            "class",
+            "work",
+            "social",
+            "exercise",
+            "appointment",
+            "travel",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "flexible": {
+          "default": false,
+          "title": "Flexible",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "manual",
+          "enum": [
+            "google",
+            "outlook",
+            "apple",
+            "canvas",
+            "manual",
+            "fixture"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "user_id",
+        "title",
+        "start",
+        "end"
+      ],
+      "title": "CalendarEvent",
+      "type": "object"
+    },
+    "DateRange": {
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "DateRange",
+      "type": "object"
+    },
+    "DurationSpec": {
+      "description": "How long the experience lasts. Use hours for short events, nights for trips.",
+      "properties": {
+        "min_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Hours"
+        },
+        "max_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Hours"
+        },
+        "min_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Nights"
+        },
+        "max_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Nights"
+        },
+        "preferred_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Nights"
+        }
+      },
+      "title": "DurationSpec",
+      "type": "object"
+    },
+    "PersonalSchedulingPrefs": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "sleep_start": {
+          "default": "00:00",
+          "title": "Sleep Start",
+          "type": "string"
+        },
+        "sleep_end": {
+          "default": "08:00",
+          "title": "Sleep End",
+          "type": "string"
+        },
+        "earliest_social_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Earliest Social Start"
+        },
+        "protect_day_before_exam": {
+          "default": true,
+          "title": "Protect Day Before Exam",
+          "type": "boolean"
+        },
+        "prefers_weekend_trips": {
+          "default": true,
+          "title": "Prefers Weekend Trips",
+          "type": "boolean"
+        },
+        "extra_travel_buffer_minutes": {
+          "default": 0,
+          "title": "Extra Travel Buffer Minutes",
+          "type": "integer"
+        },
+        "study_blocks": {
+          "description": "Recurring, e.g. 'sun 18:00-22:00'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Study Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "user_id"
+      ],
+      "title": "PersonalSchedulingPrefs",
+      "type": "object"
+    },
+    "SchedulingConstraint": {
+      "description": "Privacy rule: ``public_reason`` is the only text other people may see.",
+      "properties": {
+        "constraint_id": {
+          "title": "Constraint Id",
+          "type": "string"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Id"
+        },
+        "kind": {
+          "enum": [
+            "busy",
+            "protected",
+            "preference",
+            "deadline",
+            "travel_buffer",
+            "sleep",
+            "blackout"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "hard": {
+          "default": true,
+          "title": "Hard",
+          "type": "boolean"
+        },
+        "public_reason": {
+          "default": "prior commitment",
+          "title": "Public Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "constraint_id",
+        "kind"
+      ],
+      "title": "SchedulingConstraint",
+      "type": "object"
+    },
+    "SchedulingRequest": {
+      "description": "SYNAPSE -> ORDINAL.",
+      "properties": {
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "activity_type": {
+          "title": "Activity Type",
+          "type": "string"
+        },
+        "location_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Hint"
+        },
+        "duration": {
+          "$ref": "#/$defs/DurationSpec"
+        },
+        "search_range": {
+          "$ref": "#/$defs/DateRange"
+        },
+        "min_participants": {
+          "default": 1,
+          "title": "Min Participants",
+          "type": "integer"
+        },
+        "travel_minutes_each_way": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Travel Minutes Each Way"
+        },
+        "constraints": {
+          "items": {
+            "$ref": "#/$defs/SchedulingConstraint"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "preferred_days": {
+          "description": "e.g. ['fri','sat','sun'].",
+          "items": {
+            "type": "string"
+          },
+          "title": "Preferred Days",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experience_id",
+        "group_id",
+        "participants",
+        "activity_type",
+        "duration",
+        "search_range"
+      ],
+      "title": "SchedulingRequest",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/SchedulingRequest"
+    },
+    "calendars": {
+      "items": {
+        "$ref": "#/$defs/CalendarEvent"
+      },
+      "title": "Calendars",
+      "type": "array"
+    },
+    "workloads": {
+      "items": {
+        "$ref": "#/$defs/AcademicWorkload"
+      },
+      "title": "Workloads",
+      "type": "array"
+    },
+    "prefs": {
+      "items": {
+        "$ref": "#/$defs/PersonalSchedulingPrefs"
+      },
+      "title": "Prefs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request"
+  ],
+  "title": "OrdinalInput",
+  "type": "object"
+}

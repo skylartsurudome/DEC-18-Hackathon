@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "Reaction": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "emoji": {
+          "title": "Emoji",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "emoji"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    }
+  },
+  "description": "A voluntarily shared link / screenshot / export. Never scraped private data.",
+  "properties": {
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "shared_by": {
+      "title": "Shared By",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "tiktok",
+        "instagram",
+        "youtube",
+        "pinterest",
+        "web",
+        "screenshot",
+        "other"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    },
+    "caption": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Caption"
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transcript"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "location_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Hint"
+    },
+    "shared_at": {
+      "format": "date-time",
+      "title": "Shared At",
+      "type": "string"
+    },
+    "reactions": {
+      "items": {
+        "$ref": "#/$defs/Reaction"
+      },
+      "title": "Reactions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "item_id",
+    "shared_by",
+    "platform",
+    "shared_at"
+  ],
+  "title": "InspirationItem",
+  "type": "object"
+}

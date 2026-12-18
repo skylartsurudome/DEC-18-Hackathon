@@ -1,0 +1,848 @@
+{
+  "$defs": {
+    "ActivitySlot": {
+      "properties": {
+        "activity_id": {
+          "title": "Activity Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cost_per_person": {
+          "default": 0,
+          "title": "Cost Per Person",
+          "type": "number"
+        },
+        "optional": {
+          "default": false,
+          "title": "Optional",
+          "type": "boolean"
+        },
+        "weather_sensitive": {
+          "default": false,
+          "title": "Weather Sensitive",
+          "type": "boolean"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Participants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "activity_id",
+        "name",
+        "category",
+        "start",
+        "end"
+      ],
+      "title": "ActivitySlot",
+      "type": "object"
+    },
+    "ApprovedQuote": {
+      "properties": {
+        "quote_id": {
+          "title": "Quote Id",
+          "type": "string"
+        },
+        "speaker_id": {
+          "title": "Speaker Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "said_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Said At"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context"
+        },
+        "source_message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Message Id"
+        },
+        "approved": {
+          "default": true,
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "quote_id",
+        "speaker_id",
+        "text"
+      ],
+      "title": "ApprovedQuote",
+      "type": "object"
+    },
+    "ExpenseBreakdown": {
+      "properties": {
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ExpenseItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "per_person": {
+          "title": "Per Person",
+          "type": "number"
+        },
+        "per_member": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Per Member",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "per_person"
+      ],
+      "title": "ExpenseBreakdown",
+      "type": "object"
+    },
+    "ExpenseItem": {
+      "properties": {
+        "category": {
+          "enum": [
+            "lodging",
+            "transport",
+            "fuel",
+            "tickets",
+            "rentals",
+            "food",
+            "activities",
+            "parking",
+            "fees",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "split_among": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Split Among",
+          "type": "array"
+        },
+        "per_person": {
+          "title": "Per Person",
+          "type": "number"
+        },
+        "estimated": {
+          "default": true,
+          "title": "Estimated",
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "category",
+        "label",
+        "total",
+        "split_among",
+        "per_person"
+      ],
+      "title": "ExpenseItem",
+      "type": "object"
+    },
+    "ExperienceMemory": {
+      "description": "ATLAS/Jump -> NOSTALGIA: everything about a completed experience that participants approved.",
+      "properties": {
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "destination": {
+          "$ref": "#/$defs/Location"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "participants": {
+          "items": {
+            "$ref": "#/$defs/GroupMember"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "origin_message": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GroupChatMessage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "planning_started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Started At"
+        },
+        "confirmed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmed At"
+        },
+        "planned_itinerary": {
+          "items": {
+            "$ref": "#/$defs/ActivitySlot"
+          },
+          "title": "Planned Itinerary",
+          "type": "array"
+        },
+        "actual_itinerary": {
+          "items": {
+            "$ref": "#/$defs/ActivitySlot"
+          },
+          "title": "Actual Itinerary",
+          "type": "array"
+        },
+        "chat_messages": {
+          "items": {
+            "$ref": "#/$defs/GroupChatMessage"
+          },
+          "title": "Chat Messages",
+          "type": "array"
+        },
+        "media": {
+          "items": {
+            "$ref": "#/$defs/MediaContribution"
+          },
+          "title": "Media",
+          "type": "array"
+        },
+        "quotes": {
+          "items": {
+            "$ref": "#/$defs/ApprovedQuote"
+          },
+          "title": "Quotes",
+          "type": "array"
+        },
+        "expenses": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExpenseBreakdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "miles_traveled": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Miles Traveled"
+        },
+        "user_memories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "User Memories",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "required": [
+        "experience_id",
+        "group_id",
+        "title",
+        "destination",
+        "start",
+        "end",
+        "participants",
+        "provenance"
+      ],
+      "title": "ExperienceMemory",
+      "type": "object"
+    },
+    "GroupChatMessage": {
+      "properties": {
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "sender_id": {
+          "title": "Sender Id",
+          "type": "string"
+        },
+        "sent_at": {
+          "format": "date-time",
+          "title": "Sent At",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "title": "Reactions",
+          "type": "array"
+        },
+        "inspiration_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inspiration Ids",
+          "type": "array"
+        },
+        "reply_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reply To"
+        }
+      },
+      "required": [
+        "message_id",
+        "group_id",
+        "sender_id",
+        "sent_at",
+        "text"
+      ],
+      "title": "GroupChatMessage",
+      "type": "object"
+    },
+    "GroupMember": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "member",
+          "enum": [
+            "organizer",
+            "member"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "joined_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Joined At"
+        }
+      },
+      "required": [
+        "user_id",
+        "display_name"
+      ],
+      "title": "GroupMember",
+      "type": "object"
+    },
+    "Location": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "MediaContribution": {
+      "properties": {
+        "media_id": {
+          "title": "Media Id",
+          "type": "string"
+        },
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "contributed_by": {
+          "title": "Contributed By",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "photo",
+            "video",
+            "voice_note",
+            "screenshot"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured At"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration S"
+        },
+        "tagged_user_ids": {
+          "description": "Explicit tags only. No face recognition.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tagged User Ids",
+          "type": "array"
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "title": "Reactions",
+          "type": "array"
+        },
+        "is_favorite": {
+          "default": false,
+          "title": "Is Favorite",
+          "type": "boolean"
+        },
+        "approved_for_recap": {
+          "default": true,
+          "title": "Approved For Recap",
+          "type": "boolean"
+        },
+        "is_demo_placeholder": {
+          "default": false,
+          "title": "Is Demo Placeholder",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "media_id",
+        "experience_id",
+        "contributed_by",
+        "kind",
+        "uri"
+      ],
+      "title": "MediaContribution",
+      "type": "object"
+    },
+    "Provenance": {
+      "description": "Attached to every agent output. Be honest: mock data must say mock.",
+      "properties": {
+        "mode": {
+          "enum": [
+            "live",
+            "mock",
+            "mixed"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "generated_by": {
+          "description": "Agent name + version, e.g. 'synapse@0.1.0'.",
+          "title": "Generated By",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "generated_by"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Reaction": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "emoji": {
+          "title": "Emoji",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "emoji"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "name": {
+          "description": "Human-readable source name, e.g. 'tahoe fixture', 'Open-Meteo', 'weather agent'.",
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "fixture",
+            "api",
+            "agent",
+            "llm",
+            "user",
+            "computed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For external marketplace agents: the creator/team name.",
+          "title": "Creator"
+        },
+        "agent_address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Address"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "is_mock": {
+          "default": false,
+          "title": "Is Mock",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "memory": {
+      "$ref": "#/$defs/ExperienceMemory"
+    },
+    "style": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Style"
+    },
+    "max_slides": {
+      "default": 12,
+      "title": "Max Slides",
+      "type": "integer"
+    },
+    "viewer_user_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Viewer User Id"
+    }
+  },
+  "required": [
+    "memory"
+  ],
+  "title": "NostalgiaInput",
+  "type": "object"
+}

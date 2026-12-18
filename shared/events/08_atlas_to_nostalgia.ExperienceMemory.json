@@ -1,0 +1,1244 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "group_id": "grp_the_group_chat",
+  "title": "Tahoe, finally.",
+  "destination": {
+    "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+    "region": "Lake Tahoe",
+    "lat": 38.9332,
+    "lon": -119.9844
+  },
+  "start": "2027-01-15T16:00:00-08:00",
+  "end": "2027-01-17T18:30:00-08:00",
+  "participants": [
+    {
+      "user_id": "usr_maya",
+      "display_name": "Maya Chen",
+      "role": "organizer",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_theo",
+      "display_name": "Theo Ramirez",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_priya",
+      "display_name": "Priya Nair",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_jordan",
+      "display_name": "Jordan Okafor",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_sam",
+      "display_name": "Sam Patel",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_leo",
+      "display_name": "Leo Kim",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    }
+  ],
+  "origin_message": {
+    "message_id": "msg_025",
+    "group_id": "grp_the_group_chat",
+    "sender_id": "usr_theo",
+    "sent_at": "2026-12-18T13:02:00-08:00",
+    "text": "Bro are we ever actually going to Tahoe?",
+    "reactions": [
+      {
+        "user_id": "usr_maya",
+        "emoji": "😭"
+      },
+      {
+        "user_id": "usr_jordan",
+        "emoji": "💀"
+      }
+    ],
+    "inspiration_ids": [],
+    "reply_to": null
+  },
+  "planning_started_at": "2026-08-14T22:05:00-07:00",
+  "confirmed_at": "2026-12-18T14:02:00-08:00",
+  "planned_itinerary": [
+    {
+      "activity_id": "plan_1",
+      "name": "Drive up (two cars)",
+      "category": "travel",
+      "start": "2027-01-15T16:00:00-08:00",
+      "end": "2027-01-15T19:45:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "plan_2",
+      "name": "Emerald Bay sunrise photo walk",
+      "category": "photography",
+      "start": "2027-01-16T06:15:00-08:00",
+      "end": "2027-01-16T08:45:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": true,
+      "participants": []
+    },
+    {
+      "activity_id": "plan_3",
+      "name": "Ski / snowboard day at Heavenly",
+      "category": "skiing",
+      "start": "2027-01-16T09:30:00-08:00",
+      "end": "2027-01-16T15:30:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": true,
+      "participants": []
+    },
+    {
+      "activity_id": "plan_4",
+      "name": "Cabin night: hot tub, cooking, board games",
+      "category": "cozy",
+      "start": "2027-01-16T18:00:00-08:00",
+      "end": "2027-01-16T23:00:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "plan_5",
+      "name": "Sledding + brunch",
+      "category": "sledding",
+      "start": "2027-01-17T09:00:00-08:00",
+      "end": "2027-01-17T12:00:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "plan_6",
+      "name": "Drive home",
+      "category": "travel",
+      "start": "2027-01-17T15:00:00-08:00",
+      "end": "2027-01-17T18:45:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    }
+  ],
+  "actual_itinerary": [
+    {
+      "activity_id": "act_1",
+      "name": "Drive up (took 5 hours, chain control)",
+      "category": "travel",
+      "start": "2027-01-15T16:00:00-08:00",
+      "end": "2027-01-15T21:05:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "act_2",
+      "name": "Emerald Bay sunrise (everyone overslept)",
+      "category": "photography",
+      "start": "2027-01-16T06:15:00-08:00",
+      "end": "2027-01-16T06:15:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "act_3",
+      "name": "Storm day: sledding behind the cabin",
+      "category": "sledding",
+      "start": "2027-01-16T11:00:00-08:00",
+      "end": "2027-01-16T14:00:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "act_4",
+      "name": "Sam's chili + 4-hour board game marathon",
+      "category": "cozy",
+      "start": "2027-01-16T17:00:00-08:00",
+      "end": "2027-01-16T23:30:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    },
+    {
+      "activity_id": "act_5",
+      "name": "Bluebird powder morning at Heavenly (Theo, Jordan, Maya)",
+      "category": "skiing",
+      "start": "2027-01-17T08:30:00-08:00",
+      "end": "2027-01-17T13:00:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": [
+        "usr_theo",
+        "usr_jordan",
+        "usr_maya"
+      ]
+    },
+    {
+      "activity_id": "act_6",
+      "name": "Snowshoe to the Emerald Bay overlook (Leo, Priya, Sam)",
+      "category": "snowshoeing",
+      "start": "2027-01-17T09:00:00-08:00",
+      "end": "2027-01-17T12:00:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": [
+        "usr_leo",
+        "usr_priya",
+        "usr_sam"
+      ]
+    },
+    {
+      "activity_id": "act_7",
+      "name": "Drive home",
+      "category": "travel",
+      "start": "2027-01-17T14:45:00-08:00",
+      "end": "2027-01-17T18:30:00-08:00",
+      "location": null,
+      "cost_per_person": 0.0,
+      "optional": false,
+      "weather_sensitive": false,
+      "participants": []
+    }
+  ],
+  "chat_messages": [
+    {
+      "message_id": "tmsg_01",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2027-01-15T17:30:00-08:00",
+      "text": "ETA 3 hours trust",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "🤞"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_02",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2027-01-15T20:10:00-08:00",
+      "text": "it has been 4 hours theo",
+      "reactions": [
+        {
+          "user_id": "usr_sam",
+          "emoji": "💀"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "💀"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "💀"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "💀"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_03",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_jordan",
+      "sent_at": "2027-01-15T21:06:00-08:00",
+      "text": "WE MADE IT OUT OF THE GROUP CHAT",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "🎉"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "🎉"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "🎉"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "🎉"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "🎉"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_04",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2027-01-16T05:40:00-08:00",
+      "text": "alarm 1. who's up",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_05",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2027-01-16T09:02:00-08:00",
+      "text": "6 alarms. zero survivors. including me",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "😂"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_06",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_priya",
+      "sent_at": "2027-01-16T12:15:00-08:00",
+      "text": "storm day = sled day. best plan change ever",
+      "reactions": [
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_07",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_sam",
+      "sent_at": "2027-01-16T19:30:00-08:00",
+      "text": "chili is served. michelin who?",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "🔥"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "🔥"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "🔥"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "🔥"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "🔥"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_08",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2027-01-16T23:10:00-08:00",
+      "text": "catan has ended friendships tonight",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "😂"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_09",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_jordan",
+      "sent_at": "2027-01-17T10:00:00-08:00",
+      "text": "first chair on a powder day. I understand the tiktok now",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "🔥"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_10",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2027-01-17T11:20:00-08:00",
+      "text": "got the emerald bay shot. at 11am. it counts",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "😍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "😍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "tmsg_11",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2027-01-17T19:00:00-08:00",
+      "text": "best weekend of the year. where are we going next",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "❤️"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    }
+  ],
+  "media": [
+    {
+      "media_id": "med_01",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_maya",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_01.svg",
+      "captured_at": "2027-01-15T21:10:00-08:00",
+      "caption": "We made it (5 hours later)",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_maya",
+        "usr_theo",
+        "usr_priya",
+        "usr_jordan",
+        "usr_sam",
+        "usr_leo"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_02",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_theo",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_02.svg",
+      "captured_at": "2027-01-15T18:40:00-08:00",
+      "caption": "chain control at Echo Summit",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_theo"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_03",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_leo",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_03.svg",
+      "captured_at": "2027-01-16T09:05:00-08:00",
+      "caption": "the 6 alarms",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_04",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_priya",
+      "kind": "video",
+      "uri": "/fixtures/tahoe/media/med_04.svg",
+      "captured_at": "2027-01-16T12:20:00-08:00",
+      "caption": "Sam vs the sled hill (sled won)",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": 12.0,
+      "tagged_user_ids": [
+        "usr_sam"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_05",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_sam",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_05.svg",
+      "captured_at": "2027-01-16T19:31:00-08:00",
+      "caption": "chili night",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_sam",
+        "usr_priya"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_06",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_jordan",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_06.svg",
+      "captured_at": "2027-01-16T23:00:00-08:00",
+      "caption": "Catan war room",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_theo",
+        "usr_jordan",
+        "usr_maya"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_07",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_priya",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_07.svg",
+      "captured_at": "2027-01-16T21:40:00-08:00",
+      "caption": "hot tub in the snow",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_priya",
+        "usr_maya",
+        "usr_sam"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_08",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_theo",
+      "kind": "video",
+      "uri": "/fixtures/tahoe/media/med_08.svg",
+      "captured_at": "2027-01-17T09:45:00-08:00",
+      "caption": "first chair powder run",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": 12.0,
+      "tagged_user_ids": [
+        "usr_theo",
+        "usr_jordan"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_09",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_leo",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_09.svg",
+      "captured_at": "2027-01-17T11:20:00-08:00",
+      "caption": "Emerald Bay. 11am sunrise.",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_10",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_leo",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_10.svg",
+      "captured_at": "2027-01-17T11:25:00-08:00",
+      "caption": "snowshoe crew",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_leo",
+        "usr_priya",
+        "usr_sam"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_11",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_maya",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_11.svg",
+      "captured_at": "2027-01-17T12:50:00-08:00",
+      "caption": "goggle tan",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_maya"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_12",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_jordan",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_12.svg",
+      "captured_at": "2027-01-17T14:30:00-08:00",
+      "caption": "group photo before the drive home",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_maya",
+        "usr_theo",
+        "usr_priya",
+        "usr_jordan",
+        "usr_sam",
+        "usr_leo"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_13",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_leo",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_13.svg",
+      "captured_at": "2027-01-17T14:32:00-08:00",
+      "caption": "group photo (blurry, everyone laughing)",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_maya",
+        "usr_theo",
+        "usr_priya",
+        "usr_jordan",
+        "usr_sam",
+        "usr_leo"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "med_14",
+      "experience_id": "exp_tahoe_winter_2027",
+      "contributed_by": "usr_sam",
+      "kind": "photo",
+      "uri": "/fixtures/tahoe/media/med_14.svg",
+      "captured_at": "2027-01-16T14:00:00-08:00",
+      "caption": "the snow fort",
+      "location": {
+        "name": "Pinecrest 3BR Cabin, South Lake Tahoe",
+        "region": "Lake Tahoe",
+        "lat": 38.9332,
+        "lon": -119.9844
+      },
+      "duration_s": null,
+      "tagged_user_ids": [
+        "usr_jordan",
+        "usr_sam"
+      ],
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_theo",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    }
+  ],
+  "quotes": [
+    {
+      "quote_id": "q_01",
+      "speaker_id": "usr_theo",
+      "text": "ETA 3 hours trust",
+      "said_at": "2027-01-15T17:30:00-08:00",
+      "context": "The drive took 5 hours.",
+      "source_message_id": "tmsg_01",
+      "approved": true
+    },
+    {
+      "quote_id": "q_02",
+      "speaker_id": "usr_leo",
+      "text": "6 alarms. zero survivors. including me",
+      "said_at": "2027-01-16T09:02:00-08:00",
+      "context": null,
+      "source_message_id": "tmsg_05",
+      "approved": true
+    },
+    {
+      "quote_id": "q_03",
+      "speaker_id": "usr_sam",
+      "text": "chili is served. michelin who?",
+      "said_at": "2027-01-16T19:30:00-08:00",
+      "context": null,
+      "source_message_id": "tmsg_07",
+      "approved": true
+    },
+    {
+      "quote_id": "q_04",
+      "speaker_id": "usr_theo",
+      "text": "catan has ended friendships tonight",
+      "said_at": "2027-01-16T23:10:00-08:00",
+      "context": null,
+      "source_message_id": "tmsg_08",
+      "approved": true
+    }
+  ],
+  "expenses": {
+    "currency": "USD",
+    "items": [
+      {
+        "category": "lodging",
+        "label": "Pinecrest 3BR Cabin, 2 nights + fees",
+        "total": 723.0,
+        "split_among": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "per_person": 120.5,
+        "estimated": false,
+        "source": "sample receipt"
+      },
+      {
+        "category": "fuel",
+        "label": "Gas, two cars round trip",
+        "total": 112.4,
+        "split_among": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "per_person": 18.73,
+        "estimated": false,
+        "source": "sample receipt"
+      },
+      {
+        "category": "transport",
+        "label": "Compact AWD rental, 3 days",
+        "total": 267.0,
+        "split_among": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "per_person": 44.5,
+        "estimated": false,
+        "source": "sample receipt"
+      },
+      {
+        "category": "food",
+        "label": "Groceries (chili night + breakfasts)",
+        "total": 138.6,
+        "split_among": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "per_person": 23.1,
+        "estimated": false,
+        "source": "sample receipt"
+      },
+      {
+        "category": "food",
+        "label": "Base Camp Pizza",
+        "total": 131.0,
+        "split_among": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "per_person": 21.83,
+        "estimated": false,
+        "source": "sample receipt"
+      },
+      {
+        "category": "tickets",
+        "label": "Heavenly lift tickets x3",
+        "total": 567.0,
+        "split_among": [
+          "usr_theo",
+          "usr_jordan",
+          "usr_maya"
+        ],
+        "per_person": 189.0,
+        "estimated": false,
+        "source": "sample receipt"
+      },
+      {
+        "category": "rentals",
+        "label": "Snowshoe rentals x3",
+        "total": 75.0,
+        "split_among": [
+          "usr_leo",
+          "usr_priya",
+          "usr_sam"
+        ],
+        "per_person": 25.0,
+        "estimated": false,
+        "source": "sample receipt"
+      }
+    ],
+    "total": 2014.0,
+    "per_person": 335.66,
+    "per_member": {
+      "usr_maya": 417.66,
+      "usr_theo": 417.66,
+      "usr_priya": 253.66,
+      "usr_jordan": 417.66,
+      "usr_sam": 253.66,
+      "usr_leo": 253.66
+    }
+  },
+  "miles_traveled": 380.0,
+  "user_memories": [
+    "Priya taught everyone a card game nobody understood",
+    "Jordan studied chem in the car on the way home"
+  ],
+  "provenance": {
+    "mode": "mock",
+    "sources": [
+      {
+        "name": "tahoe sample fixture",
+        "kind": "fixture",
+        "url": null,
+        "creator": null,
+        "agent_address": null,
+        "retrieved_at": null,
+        "is_mock": true
+      }
+    ],
+    "generated_by": "fixture-builder",
+    "generated_at": "2026-12-18T21:11:47.104664Z",
+    "contract_version": "1.0.0",
+    "notes": [
+      "SAMPLE completed trip for the Nostalgia demo. Media are placeholders: replace with real, voluntarily contributed photos before demo day."
+    ]
+  }
+}

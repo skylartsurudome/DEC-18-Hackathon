@@ -1,0 +1,1059 @@
+{
+  "$defs": {
+    "BudgetBounds": {
+      "properties": {
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "per_person_soft_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Per Person Soft Max"
+        },
+        "per_person_hard_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Strictest member hard cap (the default cap for anyone not in per_member_hard_max).",
+          "title": "Per Person Hard Max"
+        },
+        "per_member_hard_max": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "user_id -> hard cap. Atlas must never make a member pay more than their cap.",
+          "title": "Per Member Hard Max",
+          "type": "object"
+        }
+      },
+      "title": "BudgetBounds",
+      "type": "object"
+    },
+    "DateRange": {
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "DateRange",
+      "type": "object"
+    },
+    "DestinationCandidate": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "score",
+        "why"
+      ],
+      "title": "DestinationCandidate",
+      "type": "object"
+    },
+    "DurationSpec": {
+      "description": "How long the experience lasts. Use hours for short events, nights for trips.",
+      "properties": {
+        "min_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Hours"
+        },
+        "max_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Hours"
+        },
+        "min_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Nights"
+        },
+        "max_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Nights"
+        },
+        "preferred_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Nights"
+        }
+      },
+      "title": "DurationSpec",
+      "type": "object"
+    },
+    "Evidence": {
+      "properties": {
+        "source_type": {
+          "enum": [
+            "chat_message",
+            "inspiration",
+            "profile",
+            "feedback",
+            "calendar",
+            "workload",
+            "media",
+            "itinerary",
+            "computed",
+            "external_agent"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact text excerpt; only from content the user authorized.",
+          "title": "Quote"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExperienceIntent": {
+      "properties": {
+        "intent_id": {
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "trigger_message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Message Id"
+        },
+        "raw_text": {
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "detected_at": {
+          "format": "date-time",
+          "title": "Detected At",
+          "type": "string"
+        },
+        "activity_type": {
+          "description": "e.g. 'ski_trip', 'dinner', 'road_trip', 'international_trip'.",
+          "title": "Activity Type",
+          "type": "string"
+        },
+        "destination_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Hint"
+        },
+        "intent_strength": {
+          "enum": [
+            "joke",
+            "casual",
+            "tentative",
+            "strong",
+            "committed"
+          ],
+          "title": "Intent Strength",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "is_actionable": {
+          "description": "True when Jump should start planning.",
+          "title": "Is Actionable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "intent_id",
+        "experience_id",
+        "group_id",
+        "raw_text",
+        "activity_type",
+        "intent_strength",
+        "confidence",
+        "is_actionable"
+      ],
+      "title": "ExperienceIntent",
+      "type": "object"
+    },
+    "GroupConsensus": {
+      "properties": {
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "method": {
+          "description": "Aggregation method, e.g. 'weighted-utilitarian+maximin'.",
+          "title": "Method",
+          "type": "string"
+        },
+        "recommended_categories": {
+          "items": {
+            "$ref": "#/$defs/ScoredOption"
+          },
+          "title": "Recommended Categories",
+          "type": "array"
+        },
+        "ranked_destinations": {
+          "items": {
+            "$ref": "#/$defs/ScoredOption"
+          },
+          "title": "Ranked Destinations",
+          "type": "array"
+        },
+        "member_stances": {
+          "items": {
+            "$ref": "#/$defs/MemberStance"
+          },
+          "title": "Member Stances",
+          "type": "array"
+        },
+        "inclusion": {
+          "items": {
+            "$ref": "#/$defs/MemberInclusion"
+          },
+          "title": "Inclusion",
+          "type": "array"
+        },
+        "mean_satisfaction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Mean Satisfaction",
+          "type": "number"
+        },
+        "min_satisfaction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Satisfaction",
+          "type": "number"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "priorities": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Adjustable aggregation weights.",
+          "title": "Priorities",
+          "type": "object"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "experience_id",
+        "method",
+        "recommended_categories",
+        "ranked_destinations",
+        "mean_satisfaction",
+        "min_satisfaction",
+        "explanation",
+        "confidence"
+      ],
+      "title": "GroupConsensus",
+      "type": "object"
+    },
+    "HardConstraint": {
+      "properties": {
+        "constraint_id": {
+          "title": "Constraint Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "max_budget_per_person",
+            "max_travel_hours",
+            "min_participants",
+            "accessibility",
+            "dietary",
+            "required_participant",
+            "date_blackout",
+            "lodging_capacity",
+            "other"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "applies_to": {
+          "description": "user_ids; empty = whole group.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Applies To",
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "constraint_id",
+        "type",
+        "value"
+      ],
+      "title": "HardConstraint",
+      "type": "object"
+    },
+    "MemberInclusion": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "satisfaction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Satisfaction",
+          "type": "number"
+        },
+        "how_included": {
+          "description": "One sentence: how the recommendation reflects this person.",
+          "title": "How Included",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "satisfaction",
+        "how_included"
+      ],
+      "title": "MemberInclusion",
+      "type": "object"
+    },
+    "MemberPreferenceSummary": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "top_likes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Top Likes",
+          "type": "array"
+        },
+        "dislikes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dislikes",
+          "type": "array"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Preference value -> utility weight (-1..1).",
+          "title": "Weights",
+          "type": "object"
+        },
+        "budget_hard_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Hard Max"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "user_id"
+      ],
+      "title": "MemberPreferenceSummary",
+      "type": "object"
+    },
+    "MemberStance": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "stance": {
+          "enum": [
+            "enthusiastic",
+            "interested",
+            "tentative",
+            "neutral",
+            "unlikely",
+            "declined",
+            "unknown"
+          ],
+          "title": "Stance",
+          "type": "string"
+        },
+        "conditions": {
+          "description": "e.g. 'if under $200', 'after finals'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "user_id",
+        "stance"
+      ],
+      "title": "MemberStance",
+      "type": "object"
+    },
+    "Provenance": {
+      "description": "Attached to every agent output. Be honest: mock data must say mock.",
+      "properties": {
+        "mode": {
+          "enum": [
+            "live",
+            "mock",
+            "mixed"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "generated_by": {
+          "description": "Agent name + version, e.g. 'synapse@0.1.0'.",
+          "title": "Generated By",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "generated_by"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SchedulingConstraint": {
+      "description": "Privacy rule: ``public_reason`` is the only text other people may see.",
+      "properties": {
+        "constraint_id": {
+          "title": "Constraint Id",
+          "type": "string"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Id"
+        },
+        "kind": {
+          "enum": [
+            "busy",
+            "protected",
+            "preference",
+            "deadline",
+            "travel_buffer",
+            "sleep",
+            "blackout"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "hard": {
+          "default": true,
+          "title": "Hard",
+          "type": "boolean"
+        },
+        "public_reason": {
+          "default": "prior commitment",
+          "title": "Public Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "constraint_id",
+        "kind"
+      ],
+      "title": "SchedulingConstraint",
+      "type": "object"
+    },
+    "SchedulingRequest": {
+      "description": "SYNAPSE -> ORDINAL.",
+      "properties": {
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "activity_type": {
+          "title": "Activity Type",
+          "type": "string"
+        },
+        "location_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Hint"
+        },
+        "duration": {
+          "$ref": "#/$defs/DurationSpec"
+        },
+        "search_range": {
+          "$ref": "#/$defs/DateRange"
+        },
+        "min_participants": {
+          "default": 1,
+          "title": "Min Participants",
+          "type": "integer"
+        },
+        "travel_minutes_each_way": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Travel Minutes Each Way"
+        },
+        "constraints": {
+          "items": {
+            "$ref": "#/$defs/SchedulingConstraint"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "preferred_days": {
+          "description": "e.g. ['fri','sat','sun'].",
+          "items": {
+            "type": "string"
+          },
+          "title": "Preferred Days",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experience_id",
+        "group_id",
+        "participants",
+        "activity_type",
+        "duration",
+        "search_range"
+      ],
+      "title": "SchedulingRequest",
+      "type": "object"
+    },
+    "ScoredOption": {
+      "properties": {
+        "option_id": {
+          "title": "Option Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "supporters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporters",
+          "type": "array"
+        },
+        "detractors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detractors",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why"
+        }
+      },
+      "required": [
+        "option_id",
+        "label",
+        "score"
+      ],
+      "title": "ScoredOption",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "name": {
+          "description": "Human-readable source name, e.g. 'tahoe fixture', 'Open-Meteo', 'weather agent'.",
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "fixture",
+            "api",
+            "agent",
+            "llm",
+            "user",
+            "computed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For external marketplace agents: the creator/team name.",
+          "title": "Creator"
+        },
+        "agent_address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Address"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "is_mock": {
+          "default": false,
+          "title": "Is Mock",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "description": "SYNAPSE -> ATLAS (and the main Synapse output for external developers).",
+  "properties": {
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "intent": {
+      "$ref": "#/$defs/ExperienceIntent"
+    },
+    "participants": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Participants",
+      "type": "array"
+    },
+    "activity_categories": {
+      "items": {
+        "$ref": "#/$defs/ScoredOption"
+      },
+      "title": "Activity Categories",
+      "type": "array"
+    },
+    "destination_candidates": {
+      "items": {
+        "$ref": "#/$defs/DestinationCandidate"
+      },
+      "title": "Destination Candidates",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/BudgetBounds"
+    },
+    "preferred_dates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DateRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "duration": {
+      "$ref": "#/$defs/DurationSpec"
+    },
+    "hard_constraints": {
+      "items": {
+        "$ref": "#/$defs/HardConstraint"
+      },
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "member_preferences": {
+      "items": {
+        "$ref": "#/$defs/MemberPreferenceSummary"
+      },
+      "title": "Member Preferences",
+      "type": "array"
+    },
+    "consensus": {
+      "$ref": "#/$defs/GroupConsensus"
+    },
+    "scheduling_request": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SchedulingRequest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unresolved_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved Questions",
+      "type": "array"
+    },
+    "forgotten_plans": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forgotten Plans",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    }
+  },
+  "required": [
+    "experience_id",
+    "group_id",
+    "title",
+    "intent",
+    "participants",
+    "activity_categories",
+    "destination_candidates",
+    "budget",
+    "duration",
+    "consensus",
+    "confidence",
+    "provenance"
+  ],
+  "title": "ExperienceBrief",
+  "type": "object"
+}

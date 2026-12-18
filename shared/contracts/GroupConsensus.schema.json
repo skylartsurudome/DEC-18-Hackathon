@@ -1,0 +1,273 @@
+{
+  "$defs": {
+    "Evidence": {
+      "properties": {
+        "source_type": {
+          "enum": [
+            "chat_message",
+            "inspiration",
+            "profile",
+            "feedback",
+            "calendar",
+            "workload",
+            "media",
+            "itinerary",
+            "computed",
+            "external_agent"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact text excerpt; only from content the user authorized.",
+          "title": "Quote"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "MemberInclusion": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "satisfaction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Satisfaction",
+          "type": "number"
+        },
+        "how_included": {
+          "description": "One sentence: how the recommendation reflects this person.",
+          "title": "How Included",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "satisfaction",
+        "how_included"
+      ],
+      "title": "MemberInclusion",
+      "type": "object"
+    },
+    "MemberStance": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "stance": {
+          "enum": [
+            "enthusiastic",
+            "interested",
+            "tentative",
+            "neutral",
+            "unlikely",
+            "declined",
+            "unknown"
+          ],
+          "title": "Stance",
+          "type": "string"
+        },
+        "conditions": {
+          "description": "e.g. 'if under $200', 'after finals'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "user_id",
+        "stance"
+      ],
+      "title": "MemberStance",
+      "type": "object"
+    },
+    "ScoredOption": {
+      "properties": {
+        "option_id": {
+          "title": "Option Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "supporters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporters",
+          "type": "array"
+        },
+        "detractors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detractors",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why"
+        }
+      },
+      "required": [
+        "option_id",
+        "label",
+        "score"
+      ],
+      "title": "ScoredOption",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "method": {
+      "description": "Aggregation method, e.g. 'weighted-utilitarian+maximin'.",
+      "title": "Method",
+      "type": "string"
+    },
+    "recommended_categories": {
+      "items": {
+        "$ref": "#/$defs/ScoredOption"
+      },
+      "title": "Recommended Categories",
+      "type": "array"
+    },
+    "ranked_destinations": {
+      "items": {
+        "$ref": "#/$defs/ScoredOption"
+      },
+      "title": "Ranked Destinations",
+      "type": "array"
+    },
+    "member_stances": {
+      "items": {
+        "$ref": "#/$defs/MemberStance"
+      },
+      "title": "Member Stances",
+      "type": "array"
+    },
+    "inclusion": {
+      "items": {
+        "$ref": "#/$defs/MemberInclusion"
+      },
+      "title": "Inclusion",
+      "type": "array"
+    },
+    "mean_satisfaction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Mean Satisfaction",
+      "type": "number"
+    },
+    "min_satisfaction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Min Satisfaction",
+      "type": "number"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    },
+    "priorities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Adjustable aggregation weights.",
+      "title": "Priorities",
+      "type": "object"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "experience_id",
+    "method",
+    "recommended_categories",
+    "ranked_destinations",
+    "mean_satisfaction",
+    "min_satisfaction",
+    "explanation",
+    "confidence"
+  ],
+  "title": "GroupConsensus",
+  "type": "object"
+}

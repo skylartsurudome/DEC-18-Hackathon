@@ -1,0 +1,64 @@
+[
+  {
+    "user_id": "usr_maya",
+    "sleep_start": "00:30",
+    "sleep_end": "08:30",
+    "earliest_social_start": null,
+    "protect_day_before_exam": true,
+    "prefers_weekend_trips": true,
+    "extra_travel_buffer_minutes": 0,
+    "study_blocks": []
+  },
+  {
+    "user_id": "usr_theo",
+    "sleep_start": "01:30",
+    "sleep_end": "09:30",
+    "earliest_social_start": "10:00",
+    "protect_day_before_exam": true,
+    "prefers_weekend_trips": true,
+    "extra_travel_buffer_minutes": 0,
+    "study_blocks": []
+  },
+  {
+    "user_id": "usr_priya",
+    "sleep_start": "23:30",
+    "sleep_end": "07:30",
+    "earliest_social_start": null,
+    "protect_day_before_exam": true,
+    "prefers_weekend_trips": true,
+    "extra_travel_buffer_minutes": 0,
+    "study_blocks": []
+  },
+  {
+    "user_id": "usr_jordan",
+    "sleep_start": "01:00",
+    "sleep_end": "09:00",
+    "earliest_social_start": null,
+    "protect_day_before_exam": true,
+    "prefers_weekend_trips": true,
+    "extra_travel_buffer_minutes": 0,
+    "study_blocks": [
+      "sun 19:00-23:00"
+    ]
+  },
+  {
+    "user_id": "usr_sam",
+    "sleep_start": "23:00",
+    "sleep_end": "06:30",
+    "earliest_social_start": null,
+    "protect_day_before_exam": true,
+    "prefers_weekend_trips": true,
+    "extra_travel_buffer_minutes": 0,
+    "study_blocks": []
+  },
+  {
+    "user_id": "usr_leo",
+    "sleep_start": "00:00",
+    "sleep_end": "05:30",
+    "earliest_social_start": null,
+    "protect_day_before_exam": true,
+    "prefers_weekend_trips": true,
+    "extra_travel_buffer_minutes": 15,
+    "study_blocks": []
+  }
+]

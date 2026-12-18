@@ -1,0 +1,88 @@
+{
+  "properties": {
+    "intent_id": {
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "trigger_message_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trigger Message Id"
+    },
+    "raw_text": {
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "detected_at": {
+      "format": "date-time",
+      "title": "Detected At",
+      "type": "string"
+    },
+    "activity_type": {
+      "description": "e.g. 'ski_trip', 'dinner', 'road_trip', 'international_trip'.",
+      "title": "Activity Type",
+      "type": "string"
+    },
+    "destination_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Destination Hint"
+    },
+    "intent_strength": {
+      "enum": [
+        "joke",
+        "casual",
+        "tentative",
+        "strong",
+        "committed"
+      ],
+      "title": "Intent Strength",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "is_actionable": {
+      "description": "True when Jump should start planning.",
+      "title": "Is Actionable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "intent_id",
+    "experience_id",
+    "group_id",
+    "raw_text",
+    "activity_type",
+    "intent_strength",
+    "confidence",
+    "is_actionable"
+  ],
+  "title": "ExperienceIntent",
+  "type": "object"
+}

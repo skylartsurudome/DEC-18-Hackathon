@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Location": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Reaction": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "emoji": {
+          "title": "Emoji",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "emoji"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "media_id": {
+      "title": "Media Id",
+      "type": "string"
+    },
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "contributed_by": {
+      "title": "Contributed By",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "photo",
+        "video",
+        "voice_note",
+        "screenshot"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "uri": {
+      "title": "Uri",
+      "type": "string"
+    },
+    "captured_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Captured At"
+    },
+    "caption": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Caption"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Location"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "duration_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration S"
+    },
+    "tagged_user_ids": {
+      "description": "Explicit tags only. No face recognition.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tagged User Ids",
+      "type": "array"
+    },
+    "reactions": {
+      "items": {
+        "$ref": "#/$defs/Reaction"
+      },
+      "title": "Reactions",
+      "type": "array"
+    },
+    "is_favorite": {
+      "default": false,
+      "title": "Is Favorite",
+      "type": "boolean"
+    },
+    "approved_for_recap": {
+      "default": true,
+      "title": "Approved For Recap",
+      "type": "boolean"
+    },
+    "is_demo_placeholder": {
+      "default": false,
+      "title": "Is Demo Placeholder",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "media_id",
+    "experience_id",
+    "contributed_by",
+    "kind",
+    "uri"
+  ],
+  "title": "MediaContribution",
+  "type": "object"
+}

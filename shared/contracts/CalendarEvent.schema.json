@@ -1,0 +1,68 @@
+{
+  "description": "Private to the owner's Ordinal agent. Titles never leave it.",
+  "properties": {
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date-time",
+      "title": "End",
+      "type": "string"
+    },
+    "kind": {
+      "default": "other",
+      "enum": [
+        "class",
+        "work",
+        "social",
+        "exercise",
+        "appointment",
+        "travel",
+        "other"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "flexible": {
+      "default": false,
+      "title": "Flexible",
+      "type": "boolean"
+    },
+    "source": {
+      "default": "manual",
+      "enum": [
+        "google",
+        "outlook",
+        "apple",
+        "canvas",
+        "manual",
+        "fixture"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "user_id",
+    "title",
+    "start",
+    "end"
+  ],
+  "title": "CalendarEvent",
+  "type": "object"
+}

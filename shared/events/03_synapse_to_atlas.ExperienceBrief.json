@@ -1,0 +1,464 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "group_id": "grp_the_group_chat",
+  "title": "Lake Tahoe trip",
+  "intent": {
+    "intent_id": "int_ba20517a363b",
+    "experience_id": "exp_tahoe_winter_2027",
+    "group_id": "grp_the_group_chat",
+    "trigger_message_id": "msg_025",
+    "raw_text": "Bro are we ever actually going to Tahoe?",
+    "detected_at": "2026-12-18T21:11:54.718898Z",
+    "activity_type": "ski_trip",
+    "destination_hint": "Lake Tahoe",
+    "intent_strength": "strong",
+    "confidence": 0.7,
+    "is_actionable": true
+  },
+  "participants": [
+    "usr_maya",
+    "usr_theo",
+    "usr_priya",
+    "usr_jordan",
+    "usr_sam",
+    "usr_leo"
+  ],
+  "activity_categories": [
+    {
+      "option_id": "cat_cozy_cabin",
+      "label": "cozy_cabin",
+      "score": 0.75,
+      "supporters": [
+        "usr_maya",
+        "usr_priya",
+        "usr_sam"
+      ],
+      "detractors": [],
+      "evidence": [],
+      "why": null
+    },
+    {
+      "option_id": "cat_skiing",
+      "label": "skiing",
+      "score": 0.707,
+      "supporters": [
+        "usr_maya",
+        "usr_theo",
+        "usr_jordan"
+      ],
+      "detractors": [],
+      "evidence": [],
+      "why": null
+    },
+    {
+      "option_id": "cat_photography",
+      "label": "photography",
+      "score": 0.635,
+      "supporters": [
+        "usr_maya",
+        "usr_theo",
+        "usr_leo"
+      ],
+      "detractors": [],
+      "evidence": [],
+      "why": null
+    }
+  ],
+  "destination_candidates": [
+    {
+      "name": "Lake Tahoe",
+      "region": "California",
+      "score": 1.0,
+      "why": "Mentioned 12 times in chat and shared inspiration.",
+      "evidence": [
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_015",
+          "quote": "if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_011",
+          "quote": "tahoe in november?? before it gets crazy",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_018",
+          "quote": "for the record tahoe can be cheap",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_020",
+          "quote": "if we do tahoe we're eating here",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_025",
+          "quote": "Bro are we ever actually going to Tahoe?",
+          "timestamp": null,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Yosemite",
+      "region": "California",
+      "score": 0.583,
+      "why": "Mentioned 7 times in chat and shared inspiration.",
+      "evidence": [
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_008",
+          "quote": "or yosemite?? look at this",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_009",
+          "quote": "yosemite would be insane for photos ngl",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_016",
+          "quote": "yosemite for thanksgiving break?",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_019",
+          "quote": "yosemite in spring maybe",
+          "timestamp": null,
+          "weight": 1.0
+        },
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_021",
+          "quote": "we've said yosemite like 5 times now",
+          "timestamp": null,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "currency": "USD",
+    "per_person_soft_max": null,
+    "per_person_hard_max": 240.0,
+    "per_member_hard_max": {
+      "usr_maya": 350.0,
+      "usr_theo": 375.0,
+      "usr_priya": 260.0,
+      "usr_jordan": 350.0,
+      "usr_sam": 240.0,
+      "usr_leo": 280.0
+    }
+  },
+  "preferred_dates": {
+    "start": "2027-01-08",
+    "end": "2027-01-24"
+  },
+  "duration": {
+    "min_hours": null,
+    "max_hours": null,
+    "min_nights": 1,
+    "max_nights": 3,
+    "preferred_nights": 2
+  },
+  "hard_constraints": [
+    {
+      "constraint_id": "con_budget",
+      "type": "max_budget_per_person",
+      "value": "240",
+      "applies_to": [
+        "usr_sam"
+      ],
+      "source": null
+    },
+    {
+      "constraint_id": "con_capacity",
+      "type": "lodging_capacity",
+      "value": "6",
+      "applies_to": [],
+      "source": null
+    }
+  ],
+  "member_preferences": [
+    {
+      "user_id": "usr_maya",
+      "top_likes": [
+        "skiing",
+        "cozy_cabin",
+        "photography"
+      ],
+      "dislikes": [],
+      "weights": {
+        "skiing": 0.8099999999999999,
+        "cozy_cabin": 1.0,
+        "photography": 0.37,
+        "sledding": 0.0,
+        "food": 0.0
+      },
+      "budget_hard_max": 350.0,
+      "notes": []
+    },
+    {
+      "user_id": "usr_theo",
+      "top_likes": [
+        "skiing",
+        "photography"
+      ],
+      "dislikes": [],
+      "weights": {
+        "skiing": 1.0,
+        "cozy_cabin": 0.0,
+        "photography": 0.25,
+        "sledding": 0.0,
+        "food": 0.0
+      },
+      "budget_hard_max": 375.0,
+      "notes": []
+    },
+    {
+      "user_id": "usr_priya",
+      "top_likes": [
+        "cozy_cabin",
+        "sledding"
+      ],
+      "dislikes": [],
+      "weights": {
+        "skiing": -0.04999999999999999,
+        "cozy_cabin": 1.0,
+        "photography": 0.0,
+        "sledding": 0.6,
+        "food": 0.0
+      },
+      "budget_hard_max": 260.0,
+      "notes": []
+    },
+    {
+      "user_id": "usr_jordan",
+      "top_likes": [
+        "skiing",
+        "food"
+      ],
+      "dislikes": [],
+      "weights": {
+        "skiing": 0.7200000000000001,
+        "cozy_cabin": 0.0,
+        "photography": 0.0,
+        "sledding": 0.0,
+        "food": 0.5
+      },
+      "budget_hard_max": 350.0,
+      "notes": []
+    },
+    {
+      "user_id": "usr_sam",
+      "top_likes": [
+        "cozy_cabin",
+        "food"
+      ],
+      "dislikes": [],
+      "weights": {
+        "skiing": 0.0,
+        "cozy_cabin": 1.0,
+        "photography": 0.0,
+        "sledding": 0.0,
+        "food": 0.65
+      },
+      "budget_hard_max": 240.0,
+      "notes": []
+    },
+    {
+      "user_id": "usr_leo",
+      "top_likes": [
+        "photography"
+      ],
+      "dislikes": [],
+      "weights": {
+        "skiing": 0.0,
+        "cozy_cabin": 0.0,
+        "photography": 1.0,
+        "sledding": 0.0,
+        "food": 0.0
+      },
+      "budget_hard_max": 280.0,
+      "notes": []
+    }
+  ],
+  "consensus": {
+    "experience_id": "exp_tahoe_winter_2027",
+    "method": "baseline: mean utility over keyword+profile signals",
+    "recommended_categories": [
+      {
+        "option_id": "cat_cozy_cabin",
+        "label": "cozy_cabin",
+        "score": 0.75,
+        "supporters": [
+          "usr_maya",
+          "usr_priya",
+          "usr_sam"
+        ],
+        "detractors": [],
+        "evidence": [],
+        "why": null
+      },
+      {
+        "option_id": "cat_skiing",
+        "label": "skiing",
+        "score": 0.707,
+        "supporters": [
+          "usr_maya",
+          "usr_theo",
+          "usr_jordan"
+        ],
+        "detractors": [],
+        "evidence": [],
+        "why": null
+      },
+      {
+        "option_id": "cat_photography",
+        "label": "photography",
+        "score": 0.635,
+        "supporters": [
+          "usr_maya",
+          "usr_theo",
+          "usr_leo"
+        ],
+        "detractors": [],
+        "evidence": [],
+        "why": null
+      }
+    ],
+    "ranked_destinations": [
+      {
+        "option_id": "dest_0",
+        "label": "Lake Tahoe",
+        "score": 1.0,
+        "supporters": [],
+        "detractors": [],
+        "evidence": [],
+        "why": "Mentioned 12 times in chat and shared inspiration."
+      },
+      {
+        "option_id": "dest_1",
+        "label": "Yosemite",
+        "score": 0.583,
+        "supporters": [],
+        "detractors": [],
+        "evidence": [],
+        "why": "Mentioned 7 times in chat and shared inspiration."
+      }
+    ],
+    "member_stances": [],
+    "inclusion": [
+      {
+        "user_id": "usr_maya",
+        "satisfaction": 1.0,
+        "how_included": "Maya: Includes cozy_cabin, skiing, photography."
+      },
+      {
+        "user_id": "usr_theo",
+        "satisfaction": 0.767,
+        "how_included": "Theo: Includes skiing, photography."
+      },
+      {
+        "user_id": "usr_priya",
+        "satisfaction": 0.683,
+        "how_included": "Priya: Includes cozy_cabin."
+      },
+      {
+        "user_id": "usr_jordan",
+        "satisfaction": 0.59,
+        "how_included": "Jordan: Includes skiing."
+      },
+      {
+        "user_id": "usr_sam",
+        "satisfaction": 0.683,
+        "how_included": "Sam: Includes cozy_cabin."
+      },
+      {
+        "user_id": "usr_leo",
+        "satisfaction": 0.683,
+        "how_included": "Leo: Includes photography."
+      }
+    ],
+    "mean_satisfaction": 0.734,
+    "min_satisfaction": 0.59,
+    "explanation": "Baseline consensus: combines chat keywords, shared inspiration and profile preferences.",
+    "priorities": {},
+    "confidence": 0.5
+  },
+  "scheduling_request": {
+    "experience_id": "exp_tahoe_winter_2027",
+    "group_id": "grp_the_group_chat",
+    "participants": [
+      "usr_maya",
+      "usr_theo",
+      "usr_priya",
+      "usr_jordan",
+      "usr_sam",
+      "usr_leo"
+    ],
+    "activity_type": "ski_trip",
+    "location_hint": "Lake Tahoe",
+    "duration": {
+      "min_hours": null,
+      "max_hours": null,
+      "min_nights": 1,
+      "max_nights": 3,
+      "preferred_nights": 2
+    },
+    "search_range": {
+      "start": "2027-01-08",
+      "end": "2027-01-24"
+    },
+    "min_participants": 5,
+    "travel_minutes_each_way": 210,
+    "constraints": [],
+    "preferred_days": [
+      "fri",
+      "sat",
+      "sun"
+    ]
+  },
+  "unresolved_questions": [
+    "Who can drive a second car?"
+  ],
+  "forgotten_plans": [
+    "Yosemite: discussed 7 times, never booked"
+  ],
+  "confidence": 0.5,
+  "provenance": {
+    "mode": "mock",
+    "sources": [
+      {
+        "name": "input payload",
+        "kind": "user",
+        "url": null,
+        "creator": null,
+        "agent_address": null,
+        "retrieved_at": null,
+        "is_mock": false
+      }
+    ],
+    "generated_by": "synapse-baseline@0.1.0",
+    "generated_at": "2026-12-18T21:11:54.718967Z",
+    "contract_version": "1.0.0",
+    "notes": [
+      "Baseline heuristic engine; replace with the full Synapse engine."
+    ]
+  }
+}

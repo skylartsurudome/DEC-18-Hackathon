@@ -1,0 +1,533 @@
+{
+  "_notice": "SAMPLE DATA. Prices, listings and weather are illustrative, not live quotes.",
+  "origin": {
+    "name": "Berkeley, CA",
+    "region": "Bay Area",
+    "lat": 37.8715,
+    "lon": -122.273
+  },
+  "destination": "Lake Tahoe",
+  "accommodations": [
+    {
+      "listing_id": "acc_pinecrest_3br",
+      "name": "Pinecrest 3BR Cabin",
+      "area": "south",
+      "location": "South Lake Tahoe, CA",
+      "lat": 38.9332,
+      "lon": -119.9844,
+      "capacity": 8,
+      "bedrooms": 3,
+      "price_per_night": 249,
+      "fees": 120,
+      "drive_minutes_from_origin": 210,
+      "features": [
+        "hot_tub",
+        "fireplace",
+        "full_kitchen",
+        "near_heavenly"
+      ],
+      "memorability": 0.55,
+      "image": "/media/catalog/pinecrest.jpg"
+    },
+    {
+      "listing_id": "acc_glasshouse_aframe",
+      "name": "Glasshouse A-Frame",
+      "area": "north",
+      "location": "Kings Beach, CA",
+      "lat": 39.2377,
+      "lon": -120.0266,
+      "capacity": 6,
+      "bedrooms": 2,
+      "price_per_night": 395,
+      "fees": 170,
+      "drive_minutes_from_origin": 200,
+      "features": [
+        "glass_wall",
+        "lake_view",
+        "hot_tub",
+        "fireplace",
+        "full_kitchen"
+      ],
+      "memorability": 0.95,
+      "inspiration_ids": [
+        "insp_01"
+      ],
+      "image": "/media/catalog/glasshouse.jpg"
+    },
+    {
+      "listing_id": "acc_lakeview_condo",
+      "name": "Tahoe City Lakeview Condo",
+      "area": "north",
+      "location": "Tahoe City, CA",
+      "lat": 39.1677,
+      "lon": -120.1452,
+      "capacity": 6,
+      "bedrooms": 3,
+      "price_per_night": 335,
+      "fees": 160,
+      "drive_minutes_from_origin": 195,
+      "features": [
+        "lake_view",
+        "full_kitchen",
+        "near_palisades"
+      ],
+      "memorability": 0.6,
+      "image": "/media/catalog/lakeview.jpg"
+    },
+    {
+      "listing_id": "acc_donner_condo",
+      "name": "Donner Lake Condo",
+      "area": "north",
+      "location": "Truckee, CA",
+      "lat": 39.3239,
+      "lon": -120.2346,
+      "capacity": 6,
+      "bedrooms": 2,
+      "price_per_night": 210,
+      "fees": 120,
+      "drive_minutes_from_origin": 185,
+      "features": [
+        "full_kitchen",
+        "near_northstar"
+      ],
+      "memorability": 0.4,
+      "image": "/media/catalog/donner.jpg"
+    },
+    {
+      "listing_id": "acc_meyers_cabin",
+      "name": "Meyers Budget Cabin",
+      "area": "south",
+      "location": "Meyers, CA",
+      "lat": 38.8563,
+      "lon": -120.0124,
+      "capacity": 6,
+      "bedrooms": 2,
+      "price_per_night": 189,
+      "fees": 95,
+      "drive_minutes_from_origin": 200,
+      "features": [
+        "fireplace",
+        "full_kitchen",
+        "near_sierra_at_tahoe"
+      ],
+      "memorability": 0.45,
+      "image": "/media/catalog/meyers.jpg"
+    },
+    {
+      "listing_id": "acc_zephyr_lakefront",
+      "name": "Zephyr Cove Lakefront Cabin",
+      "area": "south",
+      "location": "Zephyr Cove, NV",
+      "lat": 39.0063,
+      "lon": -119.9474,
+      "capacity": 8,
+      "bedrooms": 4,
+      "price_per_night": 610,
+      "fees": 250,
+      "drive_minutes_from_origin": 215,
+      "features": [
+        "lakefront",
+        "sauna",
+        "hot_tub",
+        "private_dock",
+        "full_kitchen"
+      ],
+      "memorability": 0.9,
+      "image": "/media/catalog/zephyr.jpg"
+    },
+    {
+      "listing_id": "acc_hostel_bunks",
+      "name": "South Lake Hostel (private 6-bunk room)",
+      "area": "south",
+      "location": "South Lake Tahoe, CA",
+      "lat": 38.9446,
+      "lon": -119.9686,
+      "capacity": 6,
+      "bedrooms": 1,
+      "price_per_night": 168,
+      "fees": 0,
+      "drive_minutes_from_origin": 210,
+      "features": [
+        "shared_kitchen",
+        "shared_bath"
+      ],
+      "memorability": 0.3,
+      "image": "/media/catalog/hostel.jpg"
+    },
+    {
+      "listing_id": "acc_incline_chalet",
+      "name": "Incline Village Chalet",
+      "area": "north",
+      "location": "Incline Village, NV",
+      "lat": 39.2513,
+      "lon": -119.9724,
+      "capacity": 7,
+      "bedrooms": 3,
+      "price_per_night": 398,
+      "fees": 180,
+      "drive_minutes_from_origin": 205,
+      "features": [
+        "hot_tub",
+        "fireplace",
+        "lake_view",
+        "full_kitchen"
+      ],
+      "memorability": 0.75,
+      "image": "/media/catalog/incline.jpg"
+    }
+  ],
+  "resorts": [
+    {
+      "id": "heavenly",
+      "name": "Heavenly",
+      "area": "south",
+      "lift_ticket": 159,
+      "rental": 50,
+      "memorability": 0.8
+    },
+    {
+      "id": "palisades",
+      "name": "Palisades Tahoe",
+      "area": "north",
+      "lift_ticket": 179,
+      "rental": 55,
+      "memorability": 0.85
+    },
+    {
+      "id": "northstar",
+      "name": "Northstar",
+      "area": "north",
+      "lift_ticket": 169,
+      "rental": 55,
+      "memorability": 0.7
+    },
+    {
+      "id": "sierra",
+      "name": "Sierra-at-Tahoe",
+      "area": "south",
+      "lift_ticket": 89,
+      "rental": 45,
+      "memorability": 0.55
+    },
+    {
+      "id": "kirkwood",
+      "name": "Kirkwood",
+      "area": "south",
+      "lift_ticket": 109,
+      "rental": 45,
+      "memorability": 0.65
+    },
+    {
+      "id": "homewood",
+      "name": "Homewood",
+      "area": "north",
+      "lift_ticket": 79,
+      "rental": 45,
+      "memorability": 0.6
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_ski_day",
+      "name": "Ski / snowboard day",
+      "category": "skiing",
+      "uses_resort": true,
+      "hours": 6,
+      "cost_per_person": 0,
+      "weather_sensitive": true,
+      "tags": [
+        "skiing",
+        "snowboarding"
+      ]
+    },
+    {
+      "id": "act_emerald_sunrise",
+      "name": "Emerald Bay sunrise photo walk",
+      "category": "photography",
+      "area": "south",
+      "hours": 2.5,
+      "cost_per_person": 10,
+      "weather_sensitive": true,
+      "starts": "06:15",
+      "tags": [
+        "photography",
+        "sunrise",
+        "emerald_bay",
+        "snowshoeing"
+      ],
+      "memorability": 0.9
+    },
+    {
+      "id": "act_snowshoe",
+      "name": "Snowshoe trail + rentals",
+      "category": "snowshoeing",
+      "hours": 3,
+      "cost_per_person": 25,
+      "weather_sensitive": true,
+      "tags": [
+        "snowshoeing",
+        "photography"
+      ],
+      "memorability": 0.6
+    },
+    {
+      "id": "act_sledding",
+      "name": "Sledding hill (bring sleds)",
+      "category": "sledding",
+      "hours": 2,
+      "cost_per_person": 5,
+      "weather_sensitive": false,
+      "tags": [
+        "sledding"
+      ],
+      "memorability": 0.6
+    },
+    {
+      "id": "act_gondola",
+      "name": "Heavenly scenic gondola",
+      "category": "sightseeing",
+      "area": "south",
+      "hours": 2,
+      "cost_per_person": 79,
+      "weather_sensitive": true,
+      "tags": [
+        "photography",
+        "views"
+      ],
+      "memorability": 0.7
+    },
+    {
+      "id": "act_ice_skating",
+      "name": "Ice skating at the village",
+      "category": "skating",
+      "hours": 1.5,
+      "cost_per_person": 25,
+      "weather_sensitive": false,
+      "tags": [
+        "skating"
+      ],
+      "memorability": 0.5
+    },
+    {
+      "id": "act_sand_harbor_sunset",
+      "name": "Sand Harbor sunset",
+      "category": "photography",
+      "area": "north",
+      "hours": 1.5,
+      "cost_per_person": 10,
+      "weather_sensitive": true,
+      "tags": [
+        "photography",
+        "sunset"
+      ],
+      "memorability": 0.8
+    },
+    {
+      "id": "act_snowmobile",
+      "name": "Guided snowmobile tour",
+      "category": "adventure",
+      "hours": 2,
+      "cost_per_person": 189,
+      "weather_sensitive": true,
+      "tags": [
+        "adventure"
+      ],
+      "memorability": 0.95
+    },
+    {
+      "id": "act_cabin_night",
+      "name": "Cabin night: hot tub, cooking, board games",
+      "category": "cozy",
+      "hours": 4,
+      "cost_per_person": 0,
+      "weather_sensitive": false,
+      "tags": [
+        "cozy_cabin",
+        "board_games",
+        "hot_tub",
+        "cook_together"
+      ],
+      "memorability": 0.65
+    },
+    {
+      "id": "act_stargazing",
+      "name": "Stargazing at the lake",
+      "category": "outdoors",
+      "hours": 1,
+      "cost_per_person": 0,
+      "weather_sensitive": true,
+      "tags": [
+        "photography",
+        "outdoors"
+      ],
+      "memorability": 0.6
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "rest_base_camp",
+      "name": "Base Camp Pizza",
+      "area": "south",
+      "cost_per_person": 22,
+      "vegetarian": true,
+      "inspiration_ids": [
+        "insp_06"
+      ]
+    },
+    {
+      "id": "rest_sprouts",
+      "name": "Sprouts Cafe",
+      "area": "south",
+      "cost_per_person": 18,
+      "vegetarian": true
+    },
+    {
+      "id": "rest_fire_sign",
+      "name": "Fire Sign Cafe",
+      "area": "north",
+      "cost_per_person": 24,
+      "vegetarian": true
+    },
+    {
+      "id": "rest_gar_woods",
+      "name": "Gar Woods Grill & Pier (lakeside)",
+      "area": "north",
+      "cost_per_person": 55,
+      "vegetarian": true,
+      "memorability": 0.85
+    }
+  ],
+  "groceries_per_person_per_day": 14,
+  "lift_ticket_note": "advance-purchase single-day prices, illustrative",
+  "transport": {
+    "owned_vehicles": [
+      {
+        "owner": "usr_theo",
+        "name": "Theo's Outback",
+        "seats": 5,
+        "mpg": 28
+      }
+    ],
+    "rentals": [
+      {
+        "id": "rent_suv7",
+        "name": "7-seat SUV rental",
+        "seats": 7,
+        "price_per_day": 142,
+        "mpg": 22
+      },
+      {
+        "id": "rent_minivan",
+        "name": "Minivan rental",
+        "seats": 7,
+        "price_per_day": 129,
+        "mpg": 24
+      },
+      {
+        "id": "rent_compact",
+        "name": "Compact AWD rental",
+        "seats": 5,
+        "price_per_day": 89,
+        "mpg": 30
+      }
+    ],
+    "transit": [
+      {
+        "id": "transit_amtrak_truckee",
+        "name": "Capitol Corridor + bus to Truckee",
+        "price_per_person_round_trip": 68,
+        "minutes_each_way": 300,
+        "area": "north"
+      }
+    ],
+    "gas_price_per_gallon": 4.89,
+    "one_way_miles": {
+      "south": 190,
+      "north": 185
+    },
+    "chain_control_risk_days": [
+      "2027-01-16"
+    ],
+    "parking_per_day": {
+      "heavenly": 0,
+      "palisades": 30,
+      "northstar": 25,
+      "sierra": 0,
+      "kirkwood": 0,
+      "homewood": 0
+    }
+  },
+  "weather": [
+    {
+      "date": "2027-01-15",
+      "summary": "Clear, cold evening",
+      "high_f": 38,
+      "low_f": 18,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-16",
+      "summary": "Snow storm through mid-day",
+      "high_f": 30,
+      "low_f": 20,
+      "snow_in": 9
+    },
+    {
+      "date": "2027-01-17",
+      "summary": "Bluebird powder day",
+      "high_f": 35,
+      "low_f": 15,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-18",
+      "summary": "Sunny",
+      "high_f": 40,
+      "low_f": 19,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-22",
+      "summary": "Partly cloudy",
+      "high_f": 41,
+      "low_f": 22,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-23",
+      "summary": "Light snow",
+      "high_f": 33,
+      "low_f": 21,
+      "snow_in": 3
+    },
+    {
+      "date": "2027-01-24",
+      "summary": "Sunny",
+      "high_f": 39,
+      "low_f": 17,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-08",
+      "summary": "Sunny",
+      "high_f": 42,
+      "low_f": 20,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-09",
+      "summary": "Sunny",
+      "high_f": 44,
+      "low_f": 21,
+      "snow_in": 0
+    },
+    {
+      "date": "2027-01-10",
+      "summary": "Cloudy",
+      "high_f": 40,
+      "low_f": 23,
+      "snow_in": 0
+    }
+  ],
+  "weather_source": "mock (sample fixture)"
+}

@@ -1,0 +1,58 @@
+{
+  "properties": {
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "sleep_start": {
+      "default": "00:00",
+      "title": "Sleep Start",
+      "type": "string"
+    },
+    "sleep_end": {
+      "default": "08:00",
+      "title": "Sleep End",
+      "type": "string"
+    },
+    "earliest_social_start": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Earliest Social Start"
+    },
+    "protect_day_before_exam": {
+      "default": true,
+      "title": "Protect Day Before Exam",
+      "type": "boolean"
+    },
+    "prefers_weekend_trips": {
+      "default": true,
+      "title": "Prefers Weekend Trips",
+      "type": "boolean"
+    },
+    "extra_travel_buffer_minutes": {
+      "default": 0,
+      "title": "Extra Travel Buffer Minutes",
+      "type": "integer"
+    },
+    "study_blocks": {
+      "description": "Recurring, e.g. 'sun 18:00-22:00'.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Study Blocks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "title": "PersonalSchedulingPrefs",
+  "type": "object"
+}

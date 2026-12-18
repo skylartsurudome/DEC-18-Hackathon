@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "ExpenseItem": {
+      "properties": {
+        "category": {
+          "enum": [
+            "lodging",
+            "transport",
+            "fuel",
+            "tickets",
+            "rentals",
+            "food",
+            "activities",
+            "parking",
+            "fees",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "split_among": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Split Among",
+          "type": "array"
+        },
+        "per_person": {
+          "title": "Per Person",
+          "type": "number"
+        },
+        "estimated": {
+          "default": true,
+          "title": "Estimated",
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "category",
+        "label",
+        "total",
+        "split_among",
+        "per_person"
+      ],
+      "title": "ExpenseItem",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ExpenseItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "title": "Total",
+      "type": "number"
+    },
+    "per_person": {
+      "title": "Per Person",
+      "type": "number"
+    },
+    "per_member": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Per Member",
+      "type": "object"
+    }
+  },
+  "required": [
+    "items",
+    "total",
+    "per_person"
+  ],
+  "title": "ExpenseBreakdown",
+  "type": "object"
+}

@@ -1,0 +1,540 @@
+[
+  {
+    "user_id": "usr_maya",
+    "display_name": "Maya Chen",
+    "handle": "@mayac",
+    "avatar_url": null,
+    "initials": "MC",
+    "timezone": "America/Los_Angeles",
+    "home_location": {
+      "name": "Berkeley, CA",
+      "region": "Bay Area",
+      "lat": 37.8715,
+      "lon": -122.273
+    },
+    "preferences": [
+      {
+        "preference_id": "pref_maya_1",
+        "user_id": "usr_maya",
+        "category": "activity",
+        "value": "skiing",
+        "sentiment": 0.8,
+        "strength": 0.7,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_004",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_maya_2",
+        "user_id": "usr_maya",
+        "category": "lodging",
+        "value": "unique_cabin",
+        "sentiment": 0.9,
+        "strength": 0.8,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_002",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_maya_3",
+        "user_id": "usr_maya",
+        "category": "activity",
+        "value": "photography",
+        "sentiment": 0.4,
+        "strength": 0.3,
+        "kind": "inferred",
+        "confidence": 0.5,
+        "evidence": [],
+        "user_confirmed": false
+      }
+    ],
+    "budget_soft_max_usd": 260.0,
+    "budget_hard_max_usd": 350.0,
+    "dietary": [],
+    "accessibility": [],
+    "has_car": false,
+    "car_seats": null,
+    "willing_to_drive": false,
+    "consent": {
+      "analyze_group_chat": true,
+      "use_calendar": true,
+      "use_academic_data": false,
+      "use_media_for_recaps": true,
+      "friendship_nudges": false
+    }
+  },
+  {
+    "user_id": "usr_theo",
+    "display_name": "Theo Ramirez",
+    "handle": "@theo.r",
+    "avatar_url": null,
+    "initials": "TR",
+    "timezone": "America/Los_Angeles",
+    "home_location": {
+      "name": "Berkeley, CA",
+      "region": "Bay Area",
+      "lat": 37.8715,
+      "lon": -122.273
+    },
+    "preferences": [
+      {
+        "preference_id": "pref_theo_1",
+        "user_id": "usr_theo",
+        "category": "activity",
+        "value": "snowboarding",
+        "sentiment": 1.0,
+        "strength": 0.95,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_006",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_theo_2",
+        "user_id": "usr_theo",
+        "category": "activity",
+        "value": "skiing",
+        "sentiment": 0.8,
+        "strength": 0.6,
+        "kind": "inferred",
+        "confidence": 0.6,
+        "evidence": [],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_theo_3",
+        "user_id": "usr_theo",
+        "category": "travel",
+        "value": "early_departure",
+        "sentiment": -0.4,
+        "strength": 0.3,
+        "kind": "inferred",
+        "confidence": 0.5,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_031",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      }
+    ],
+    "budget_soft_max_usd": 280.0,
+    "budget_hard_max_usd": 375.0,
+    "dietary": [],
+    "accessibility": [],
+    "has_car": true,
+    "car_seats": 5,
+    "willing_to_drive": true,
+    "consent": {
+      "analyze_group_chat": true,
+      "use_calendar": true,
+      "use_academic_data": false,
+      "use_media_for_recaps": true,
+      "friendship_nudges": false
+    }
+  },
+  {
+    "user_id": "usr_priya",
+    "display_name": "Priya Nair",
+    "handle": "@priyanair",
+    "avatar_url": null,
+    "initials": "PN",
+    "timezone": "America/Los_Angeles",
+    "home_location": {
+      "name": "Berkeley, CA",
+      "region": "Bay Area",
+      "lat": 37.8715,
+      "lon": -122.273
+    },
+    "preferences": [
+      {
+        "preference_id": "pref_priya_1",
+        "user_id": "usr_priya",
+        "category": "vibe",
+        "value": "cozy_cabin",
+        "sentiment": 1.0,
+        "strength": 0.9,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_029",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_priya_2",
+        "user_id": "usr_priya",
+        "category": "activity",
+        "value": "hot_tub",
+        "sentiment": 0.8,
+        "strength": 0.6,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_029",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_priya_3",
+        "user_id": "usr_priya",
+        "category": "activity",
+        "value": "skiing",
+        "sentiment": -0.5,
+        "strength": 0.6,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_029",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_priya_4",
+        "user_id": "usr_priya",
+        "category": "activity",
+        "value": "sledding",
+        "sentiment": 0.7,
+        "strength": 0.5,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_010",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      }
+    ],
+    "budget_soft_max_usd": 220.0,
+    "budget_hard_max_usd": 260.0,
+    "dietary": [
+      "vegetarian"
+    ],
+    "accessibility": [],
+    "has_car": false,
+    "car_seats": null,
+    "willing_to_drive": false,
+    "consent": {
+      "analyze_group_chat": true,
+      "use_calendar": true,
+      "use_academic_data": false,
+      "use_media_for_recaps": true,
+      "friendship_nudges": false
+    }
+  },
+  {
+    "user_id": "usr_jordan",
+    "display_name": "Jordan Okafor",
+    "handle": "@jordanok",
+    "avatar_url": null,
+    "initials": "JO",
+    "timezone": "America/Los_Angeles",
+    "home_location": {
+      "name": "Berkeley, CA",
+      "region": "Bay Area",
+      "lat": 37.8715,
+      "lon": -122.273
+    },
+    "preferences": [
+      {
+        "preference_id": "pref_jordan_1",
+        "user_id": "usr_jordan",
+        "category": "activity",
+        "value": "snowboarding",
+        "sentiment": 0.9,
+        "strength": 0.8,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_007",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_jordan_2",
+        "user_id": "usr_jordan",
+        "category": "food",
+        "value": "pizza",
+        "sentiment": 0.6,
+        "strength": 0.3,
+        "kind": "inferred",
+        "confidence": 0.5,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_012",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      }
+    ],
+    "budget_soft_max_usd": 250.0,
+    "budget_hard_max_usd": 350.0,
+    "dietary": [],
+    "accessibility": [],
+    "has_car": false,
+    "car_seats": null,
+    "willing_to_drive": false,
+    "consent": {
+      "analyze_group_chat": true,
+      "use_calendar": true,
+      "use_academic_data": true,
+      "use_media_for_recaps": true,
+      "friendship_nudges": false
+    }
+  },
+  {
+    "user_id": "usr_sam",
+    "display_name": "Sam Patel",
+    "handle": "@sampatel",
+    "avatar_url": null,
+    "initials": "SP",
+    "timezone": "America/Los_Angeles",
+    "home_location": {
+      "name": "Berkeley, CA",
+      "region": "Bay Area",
+      "lat": 37.8715,
+      "lon": -122.273
+    },
+    "preferences": [
+      {
+        "preference_id": "pref_sam_1",
+        "user_id": "usr_sam",
+        "category": "budget",
+        "value": "low_cost",
+        "sentiment": 1.0,
+        "strength": 1.0,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_027",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_sam_2",
+        "user_id": "usr_sam",
+        "category": "vibe",
+        "value": "cozy_cabin",
+        "sentiment": 0.8,
+        "strength": 0.7,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_034",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_sam_3",
+        "user_id": "usr_sam",
+        "category": "activity",
+        "value": "board_games",
+        "sentiment": 0.7,
+        "strength": 0.5,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_034",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_sam_4",
+        "user_id": "usr_sam",
+        "category": "food",
+        "value": "cook_together",
+        "sentiment": 0.8,
+        "strength": 0.5,
+        "kind": "inferred",
+        "confidence": 0.6,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_034",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      }
+    ],
+    "budget_soft_max_usd": 200.0,
+    "budget_hard_max_usd": 240.0,
+    "dietary": [],
+    "accessibility": [],
+    "has_car": false,
+    "car_seats": null,
+    "willing_to_drive": false,
+    "consent": {
+      "analyze_group_chat": true,
+      "use_calendar": true,
+      "use_academic_data": false,
+      "use_media_for_recaps": true,
+      "friendship_nudges": false
+    }
+  },
+  {
+    "user_id": "usr_leo",
+    "display_name": "Leo Kim",
+    "handle": "@leokim.jpg",
+    "avatar_url": null,
+    "initials": "LK",
+    "timezone": "America/Los_Angeles",
+    "home_location": {
+      "name": "Berkeley, CA",
+      "region": "Bay Area",
+      "lat": 37.8715,
+      "lon": -122.273
+    },
+    "preferences": [
+      {
+        "preference_id": "pref_leo_1",
+        "user_id": "usr_leo",
+        "category": "activity",
+        "value": "photography",
+        "sentiment": 1.0,
+        "strength": 0.9,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_030",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_leo_2",
+        "user_id": "usr_leo",
+        "category": "destination",
+        "value": "emerald_bay",
+        "sentiment": 0.9,
+        "strength": 0.8,
+        "kind": "explicit",
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_type": "chat_message",
+            "source_id": "msg_015",
+            "quote": null,
+            "timestamp": null,
+            "weight": 1.0
+          }
+        ],
+        "user_confirmed": false
+      },
+      {
+        "preference_id": "pref_leo_3",
+        "user_id": "usr_leo",
+        "category": "activity",
+        "value": "snowshoeing",
+        "sentiment": 0.6,
+        "strength": 0.5,
+        "kind": "inferred",
+        "confidence": 0.6,
+        "evidence": [],
+        "user_confirmed": false
+      }
+    ],
+    "budget_soft_max_usd": 230.0,
+    "budget_hard_max_usd": 280.0,
+    "dietary": [],
+    "accessibility": [],
+    "has_car": false,
+    "car_seats": null,
+    "willing_to_drive": false,
+    "consent": {
+      "analyze_group_chat": true,
+      "use_calendar": true,
+      "use_academic_data": false,
+      "use_media_for_recaps": true,
+      "friendship_nudges": false
+    }
+  }
+]

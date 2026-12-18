@@ -1,0 +1,780 @@
+{
+  "$defs": {
+    "ConsentSettings": {
+      "properties": {
+        "analyze_group_chat": {
+          "default": true,
+          "title": "Analyze Group Chat",
+          "type": "boolean"
+        },
+        "use_calendar": {
+          "default": false,
+          "title": "Use Calendar",
+          "type": "boolean"
+        },
+        "use_academic_data": {
+          "default": false,
+          "title": "Use Academic Data",
+          "type": "boolean"
+        },
+        "use_media_for_recaps": {
+          "default": false,
+          "title": "Use Media For Recaps",
+          "type": "boolean"
+        },
+        "friendship_nudges": {
+          "default": false,
+          "title": "Friendship Nudges",
+          "type": "boolean"
+        }
+      },
+      "title": "ConsentSettings",
+      "type": "object"
+    },
+    "DateRange": {
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "DateRange",
+      "type": "object"
+    },
+    "Evidence": {
+      "properties": {
+        "source_type": {
+          "enum": [
+            "chat_message",
+            "inspiration",
+            "profile",
+            "feedback",
+            "calendar",
+            "workload",
+            "media",
+            "itinerary",
+            "computed",
+            "external_agent"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact text excerpt; only from content the user authorized.",
+          "title": "Quote"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GroupChatMessage": {
+      "properties": {
+        "message_id": {
+          "title": "Message Id",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "sender_id": {
+          "title": "Sender Id",
+          "type": "string"
+        },
+        "sent_at": {
+          "format": "date-time",
+          "title": "Sent At",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "title": "Reactions",
+          "type": "array"
+        },
+        "inspiration_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inspiration Ids",
+          "type": "array"
+        },
+        "reply_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reply To"
+        }
+      },
+      "required": [
+        "message_id",
+        "group_id",
+        "sender_id",
+        "sent_at",
+        "text"
+      ],
+      "title": "GroupChatMessage",
+      "type": "object"
+    },
+    "GroupMember": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "member",
+          "enum": [
+            "organizer",
+            "member"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "joined_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Joined At"
+        }
+      },
+      "required": [
+        "user_id",
+        "display_name"
+      ],
+      "title": "GroupMember",
+      "type": "object"
+    },
+    "GroupProfile": {
+      "properties": {
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/GroupMember"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/PastExperienceRef"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "group_id",
+        "name",
+        "members"
+      ],
+      "title": "GroupProfile",
+      "type": "object"
+    },
+    "InspirationItem": {
+      "description": "A voluntarily shared link / screenshot / export. Never scraped private data.",
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "shared_by": {
+          "title": "Shared By",
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "tiktok",
+            "instagram",
+            "youtube",
+            "pinterest",
+            "web",
+            "screenshot",
+            "other"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "transcript": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transcript"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "location_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Hint"
+        },
+        "shared_at": {
+          "format": "date-time",
+          "title": "Shared At",
+          "type": "string"
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "title": "Reactions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "item_id",
+        "shared_by",
+        "platform",
+        "shared_at"
+      ],
+      "title": "InspirationItem",
+      "type": "object"
+    },
+    "Location": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "PastExperienceRef": {
+      "properties": {
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "happened": {
+          "title": "Happened",
+          "type": "boolean"
+        },
+        "on_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Date"
+        },
+        "who_chose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "user_id whose preference dominated (for fairness).",
+          "title": "Who Chose"
+        }
+      },
+      "required": [
+        "experience_id",
+        "title",
+        "happened"
+      ],
+      "title": "PastExperienceRef",
+      "type": "object"
+    },
+    "Preference": {
+      "properties": {
+        "preference_id": {
+          "title": "Preference Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "activity",
+            "destination",
+            "food",
+            "dietary",
+            "vibe",
+            "budget",
+            "timing",
+            "travel",
+            "social",
+            "accessibility",
+            "lodging",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "value": {
+          "description": "Normalized value, e.g. 'skiing', 'cabin', 'vegetarian', 'max_drive_4h'.",
+          "title": "Value",
+          "type": "string"
+        },
+        "sentiment": {
+          "description": "-1 strong dislike .. +1 strong like.",
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Sentiment",
+          "type": "number"
+        },
+        "strength": {
+          "description": "How important this is to the person.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "kind": {
+          "default": "inferred",
+          "enum": [
+            "explicit",
+            "inferred"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "user_confirmed": {
+          "default": false,
+          "title": "User Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preference_id",
+        "user_id",
+        "category",
+        "value",
+        "sentiment",
+        "strength"
+      ],
+      "title": "Preference",
+      "type": "object"
+    },
+    "Reaction": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "emoji": {
+          "title": "Emoji",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "emoji"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    },
+    "UserProfile": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handle"
+        },
+        "avatar_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avatar Url"
+        },
+        "initials": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initials"
+        },
+        "timezone": {
+          "default": "America/Los_Angeles",
+          "title": "Timezone",
+          "type": "string"
+        },
+        "home_location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "preferences": {
+          "items": {
+            "$ref": "#/$defs/Preference"
+          },
+          "title": "Preferences",
+          "type": "array"
+        },
+        "budget_soft_max_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Soft Max Usd"
+        },
+        "budget_hard_max_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Hard Max Usd"
+        },
+        "dietary": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dietary",
+          "type": "array"
+        },
+        "accessibility": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accessibility",
+          "type": "array"
+        },
+        "has_car": {
+          "default": false,
+          "title": "Has Car",
+          "type": "boolean"
+        },
+        "car_seats": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Car Seats"
+        },
+        "willing_to_drive": {
+          "default": false,
+          "title": "Willing To Drive",
+          "type": "boolean"
+        },
+        "consent": {
+          "$ref": "#/$defs/ConsentSettings"
+        }
+      },
+      "required": [
+        "user_id",
+        "display_name"
+      ],
+      "title": "UserProfile",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "experience_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Experience Id"
+    },
+    "group": {
+      "$ref": "#/$defs/GroupProfile"
+    },
+    "profiles": {
+      "items": {
+        "$ref": "#/$defs/UserProfile"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/GroupChatMessage"
+      },
+      "title": "Messages",
+      "type": "array"
+    },
+    "inspirations": {
+      "items": {
+        "$ref": "#/$defs/InspirationItem"
+      },
+      "title": "Inspirations",
+      "type": "array"
+    },
+    "trigger_message_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trigger Message Id"
+    },
+    "priorities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Priorities",
+      "type": "object"
+    },
+    "search_range": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DateRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "group"
+  ],
+  "title": "SynapseInput",
+  "type": "object"
+}

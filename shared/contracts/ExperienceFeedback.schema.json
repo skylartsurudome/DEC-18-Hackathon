@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "Evidence": {
+      "properties": {
+        "source_type": {
+          "enum": [
+            "chat_message",
+            "inspiration",
+            "profile",
+            "feedback",
+            "calendar",
+            "workload",
+            "media",
+            "itinerary",
+            "computed",
+            "external_agent"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact text excerpt; only from content the user authorized.",
+          "title": "Quote"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Preference": {
+      "properties": {
+        "preference_id": {
+          "title": "Preference Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "activity",
+            "destination",
+            "food",
+            "dietary",
+            "vibe",
+            "budget",
+            "timing",
+            "travel",
+            "social",
+            "accessibility",
+            "lodging",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "value": {
+          "description": "Normalized value, e.g. 'skiing', 'cabin', 'vegetarian', 'max_drive_4h'.",
+          "title": "Value",
+          "type": "string"
+        },
+        "sentiment": {
+          "description": "-1 strong dislike .. +1 strong like.",
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Sentiment",
+          "type": "number"
+        },
+        "strength": {
+          "description": "How important this is to the person.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "kind": {
+          "default": "inferred",
+          "enum": [
+            "explicit",
+            "inferred"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "user_confirmed": {
+          "default": false,
+          "title": "User Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preference_id",
+        "user_id",
+        "category",
+        "value",
+        "sentiment",
+        "strength"
+      ],
+      "title": "Preference",
+      "type": "object"
+    }
+  },
+  "description": "NOSTALGIA -> SYNAPSE (only with explicit user approval).",
+  "properties": {
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "user_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "User Id"
+    },
+    "loved": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Loved",
+      "type": "array"
+    },
+    "disliked": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Disliked",
+      "type": "array"
+    },
+    "preference_updates": {
+      "items": {
+        "$ref": "#/$defs/Preference"
+      },
+      "title": "Preference Updates",
+      "type": "array"
+    },
+    "approved_by_user": {
+      "default": false,
+      "title": "Approved By User",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "experience_id"
+  ],
+  "title": "ExperienceFeedback",
+  "type": "object"
+}

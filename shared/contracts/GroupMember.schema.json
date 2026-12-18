@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "role": {
+      "default": "member",
+      "enum": [
+        "organizer",
+        "member"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "joined_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Joined At"
+    }
+  },
+  "required": [
+    "user_id",
+    "display_name"
+  ],
+  "title": "GroupMember",
+  "type": "object"
+}

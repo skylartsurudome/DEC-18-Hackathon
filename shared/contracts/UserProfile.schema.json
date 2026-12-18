@@ -1,0 +1,371 @@
+{
+  "$defs": {
+    "ConsentSettings": {
+      "properties": {
+        "analyze_group_chat": {
+          "default": true,
+          "title": "Analyze Group Chat",
+          "type": "boolean"
+        },
+        "use_calendar": {
+          "default": false,
+          "title": "Use Calendar",
+          "type": "boolean"
+        },
+        "use_academic_data": {
+          "default": false,
+          "title": "Use Academic Data",
+          "type": "boolean"
+        },
+        "use_media_for_recaps": {
+          "default": false,
+          "title": "Use Media For Recaps",
+          "type": "boolean"
+        },
+        "friendship_nudges": {
+          "default": false,
+          "title": "Friendship Nudges",
+          "type": "boolean"
+        }
+      },
+      "title": "ConsentSettings",
+      "type": "object"
+    },
+    "Evidence": {
+      "properties": {
+        "source_type": {
+          "enum": [
+            "chat_message",
+            "inspiration",
+            "profile",
+            "feedback",
+            "calendar",
+            "workload",
+            "media",
+            "itinerary",
+            "computed",
+            "external_agent"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact text excerpt; only from content the user authorized.",
+          "title": "Quote"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Location": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Preference": {
+      "properties": {
+        "preference_id": {
+          "title": "Preference Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "activity",
+            "destination",
+            "food",
+            "dietary",
+            "vibe",
+            "budget",
+            "timing",
+            "travel",
+            "social",
+            "accessibility",
+            "lodging",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "value": {
+          "description": "Normalized value, e.g. 'skiing', 'cabin', 'vegetarian', 'max_drive_4h'.",
+          "title": "Value",
+          "type": "string"
+        },
+        "sentiment": {
+          "description": "-1 strong dislike .. +1 strong like.",
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Sentiment",
+          "type": "number"
+        },
+        "strength": {
+          "description": "How important this is to the person.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "kind": {
+          "default": "inferred",
+          "enum": [
+            "explicit",
+            "inferred"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "user_confirmed": {
+          "default": false,
+          "title": "User Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preference_id",
+        "user_id",
+        "category",
+        "value",
+        "sentiment",
+        "strength"
+      ],
+      "title": "Preference",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "handle": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Handle"
+    },
+    "avatar_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Avatar Url"
+    },
+    "initials": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Initials"
+    },
+    "timezone": {
+      "default": "America/Los_Angeles",
+      "title": "Timezone",
+      "type": "string"
+    },
+    "home_location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Location"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preferences": {
+      "items": {
+        "$ref": "#/$defs/Preference"
+      },
+      "title": "Preferences",
+      "type": "array"
+    },
+    "budget_soft_max_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget Soft Max Usd"
+    },
+    "budget_hard_max_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget Hard Max Usd"
+    },
+    "dietary": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dietary",
+      "type": "array"
+    },
+    "accessibility": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Accessibility",
+      "type": "array"
+    },
+    "has_car": {
+      "default": false,
+      "title": "Has Car",
+      "type": "boolean"
+    },
+    "car_seats": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Car Seats"
+    },
+    "willing_to_drive": {
+      "default": false,
+      "title": "Willing To Drive",
+      "type": "boolean"
+    },
+    "consent": {
+      "$ref": "#/$defs/ConsentSettings"
+    }
+  },
+  "required": [
+    "user_id",
+    "display_name"
+  ],
+  "title": "UserProfile",
+  "type": "object"
+}

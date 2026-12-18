@@ -1,0 +1,73 @@
+{
+  "group_id": "grp_the_group_chat",
+  "name": "the group chat 🏔️",
+  "members": [
+    {
+      "user_id": "usr_maya",
+      "display_name": "Maya Chen",
+      "role": "organizer",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_theo",
+      "display_name": "Theo Ramirez",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_priya",
+      "display_name": "Priya Nair",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_jordan",
+      "display_name": "Jordan Okafor",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_sam",
+      "display_name": "Sam Patel",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    },
+    {
+      "user_id": "usr_leo",
+      "display_name": "Leo Kim",
+      "role": "member",
+      "joined_at": "2025-09-01T12:00:00-07:00"
+    }
+  ],
+  "created_at": "2025-09-01T12:00:00-07:00",
+  "history": [
+    {
+      "experience_id": "exp_sf_dinner_2026_05",
+      "title": "Birthday dinner in the Mission",
+      "happened": true,
+      "on_date": "2026-05-02",
+      "who_chose": "usr_maya"
+    },
+    {
+      "experience_id": "exp_santa_cruz_2026_07",
+      "title": "Santa Cruz beach day",
+      "happened": true,
+      "on_date": "2026-07-12",
+      "who_chose": "usr_theo"
+    },
+    {
+      "experience_id": "exp_yosemite_2026",
+      "title": "Yosemite camping (discussed, never happened)",
+      "happened": false,
+      "on_date": null,
+      "who_chose": null
+    },
+    {
+      "experience_id": "exp_tahoe_nov_2026",
+      "title": "Tahoe in November (fizzled)",
+      "happened": false,
+      "on_date": null,
+      "who_chose": null
+    }
+  ]
+}

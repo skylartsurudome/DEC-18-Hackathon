@@ -1,0 +1,205 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "windows": [
+    {
+      "window_id": "win_4fd6462706e2",
+      "start": "2027-01-15T16:00:00-08:00",
+      "end": "2027-01-17T15:00:00-08:00",
+      "rank": 1,
+      "participants_available": [
+        "usr_maya",
+        "usr_theo",
+        "usr_priya",
+        "usr_jordan",
+        "usr_sam",
+        "usr_leo"
+      ],
+      "participants_unavailable": [],
+      "feasibility_score": 1.0,
+      "confidence": 0.6,
+      "protected_time_respected": [
+        "Leaves study time at home before an upcoming exam"
+      ],
+      "travel_buffer_minutes": 210,
+      "explanation": "6 of 6 available (fri-sun, 2 nights)."
+    },
+    {
+      "window_id": "win_bd84c7c4db9a",
+      "start": "2027-01-16T08:00:00-08:00",
+      "end": "2027-01-17T18:00:00-08:00",
+      "rank": 2,
+      "participants_available": [
+        "usr_maya",
+        "usr_theo",
+        "usr_priya",
+        "usr_jordan",
+        "usr_sam",
+        "usr_leo"
+      ],
+      "participants_unavailable": [],
+      "feasibility_score": 0.85,
+      "confidence": 0.6,
+      "protected_time_respected": [
+        "Leaves study time at home before an upcoming exam"
+      ],
+      "travel_buffer_minutes": 210,
+      "explanation": "6 of 6 available (sat-sun, 1 nights)."
+    },
+    {
+      "window_id": "win_8846e4e9eb08",
+      "start": "2027-01-08T16:00:00-08:00",
+      "end": "2027-01-10T15:00:00-08:00",
+      "rank": 3,
+      "participants_available": [
+        "usr_maya",
+        "usr_theo",
+        "usr_priya",
+        "usr_jordan",
+        "usr_leo"
+      ],
+      "participants_unavailable": [
+        {
+          "user_id": "usr_sam",
+          "public_reason": "work shift"
+        }
+      ],
+      "feasibility_score": 0.833,
+      "confidence": 0.6,
+      "protected_time_respected": [],
+      "travel_buffer_minutes": 210,
+      "explanation": "5 of 6 available (fri-sun, 2 nights)."
+    }
+  ],
+  "suggested_modifications": [],
+  "negotiation_log": [
+    {
+      "round": 1,
+      "actor": "usr_sam",
+      "action": "reject",
+      "window_id": "win_8846e4e9eb08",
+      "public_reason": "work shift"
+    },
+    {
+      "round": 1,
+      "actor": "usr_priya",
+      "action": "reject",
+      "window_id": "win_1b5f5b730256",
+      "public_reason": "class"
+    },
+    {
+      "round": 1,
+      "actor": "usr_jordan",
+      "action": "reject",
+      "window_id": "win_1b5f5b730256",
+      "public_reason": "class"
+    },
+    {
+      "round": 1,
+      "actor": "usr_sam",
+      "action": "reject",
+      "window_id": "win_1b5f5b730256",
+      "public_reason": "work shift"
+    },
+    {
+      "round": 1,
+      "actor": "usr_sam",
+      "action": "reject",
+      "window_id": "win_8dacd9cf7d3e",
+      "public_reason": "work shift"
+    },
+    {
+      "round": 1,
+      "actor": "usr_jordan",
+      "action": "reject",
+      "window_id": "win_6fb6b5e3cbd6",
+      "public_reason": "protected study time"
+    },
+    {
+      "round": 1,
+      "actor": "usr_maya",
+      "action": "reject",
+      "window_id": "win_d8f10259cff1",
+      "public_reason": "prior commitment"
+    },
+    {
+      "round": 1,
+      "actor": "usr_sam",
+      "action": "reject",
+      "window_id": "win_d8f10259cff1",
+      "public_reason": "work shift"
+    },
+    {
+      "round": 1,
+      "actor": "usr_maya",
+      "action": "reject",
+      "window_id": "win_b545f5bded45",
+      "public_reason": "prior commitment"
+    },
+    {
+      "round": 1,
+      "actor": "usr_sam",
+      "action": "reject",
+      "window_id": "win_b545f5bded45",
+      "public_reason": "work shift"
+    },
+    {
+      "round": 1,
+      "actor": "usr_maya",
+      "action": "reject",
+      "window_id": "win_dd8a4068760f",
+      "public_reason": "prior commitment"
+    },
+    {
+      "round": 1,
+      "actor": "usr_sam",
+      "action": "reject",
+      "window_id": "win_dd8a4068760f",
+      "public_reason": "work shift"
+    },
+    {
+      "round": 2,
+      "actor": "ordinal",
+      "action": "accept",
+      "window_id": "win_4fd6462706e2",
+      "public_reason": "6 of 6 available (fri-sun, 2 nights)."
+    },
+    {
+      "round": 2,
+      "actor": "ordinal",
+      "action": "propose",
+      "window_id": "win_bd84c7c4db9a",
+      "public_reason": "6 of 6 available (sat-sun, 1 nights)."
+    },
+    {
+      "round": 2,
+      "actor": "ordinal",
+      "action": "propose",
+      "window_id": "win_8846e4e9eb08",
+      "public_reason": "5 of 6 available (fri-sun, 2 nights)."
+    }
+  ],
+  "hidden_workload_hours": {
+    "usr_jordan": 6.0
+  },
+  "confidence": 0.6,
+  "provenance": {
+    "mode": "mock",
+    "sources": [
+      {
+        "name": "input payload",
+        "kind": "user",
+        "url": null,
+        "creator": null,
+        "agent_address": null,
+        "retrieved_at": null,
+        "is_mock": false
+      }
+    ],
+    "generated_by": "ordinal-baseline@0.1.0",
+    "generated_at": "2026-12-18T21:11:54.720555Z",
+    "contract_version": "1.0.0",
+    "notes": [
+      "Baseline heuristic engine; replace with the full Ordinal engine."
+    ]
+  }
+}

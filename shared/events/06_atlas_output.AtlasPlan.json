@@ -1,0 +1,959 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "recommendations": [
+    {
+      "label": "best_overall",
+      "rank": 1,
+      "candidate": {
+        "candidate_id": "cand_60888f8df0c6",
+        "experience_id": "exp_tahoe_winter_2027",
+        "destination": {
+          "name": "Kings Beach, CA",
+          "region": "Lake Tahoe",
+          "lat": 39.2377,
+          "lon": -120.0266
+        },
+        "window_id": "win_bd84c7c4db9a",
+        "start": "2027-01-16T08:00:00-08:00",
+        "end": "2027-01-17T18:00:00-08:00",
+        "participants": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "transport": {
+          "mode": "rental",
+          "vehicles": [
+            "7-seat SUV rental"
+          ],
+          "drivers": [],
+          "depart_at": "2027-01-16T08:00:00-08:00",
+          "return_at": "2027-01-17T18:00:00-08:00",
+          "travel_minutes_each_way": 200,
+          "notes": []
+        },
+        "accommodation": {
+          "listing_id": "acc_glasshouse_aframe",
+          "name": "Glasshouse A-Frame",
+          "location": {
+            "name": "Kings Beach, CA",
+            "region": null,
+            "lat": null,
+            "lon": null
+          },
+          "nights": 1,
+          "capacity": 6,
+          "bedrooms": 2,
+          "price_per_night": 395.0,
+          "fees": 170.0,
+          "image_url": "/media/catalog/glasshouse.jpg",
+          "url": null,
+          "features": [
+            "glass_wall",
+            "lake_view",
+            "hot_tub",
+            "fireplace",
+            "full_kitchen"
+          ]
+        },
+        "activities": [
+          {
+            "activity_id": "cand_60888f8df0c6_ski",
+            "name": "Ski/snowboard at Homewood",
+            "category": "skiing",
+            "start": "2027-01-17T01:00:00-08:00",
+            "end": "2027-01-17T07:00:00-08:00",
+            "location": null,
+            "cost_per_person": 0.0,
+            "optional": false,
+            "weather_sensitive": true,
+            "participants": [
+              "usr_maya",
+              "usr_theo",
+              "usr_jordan"
+            ]
+          }
+        ],
+        "meals": [],
+        "expenses": {
+          "currency": "USD",
+          "items": [
+            {
+              "category": "lodging",
+              "label": "Glasshouse A-Frame x1 nights + fees",
+              "total": 565.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 94.17,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "fuel",
+              "label": "Gas (round trip)",
+              "total": 82.24,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 13.71,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "food",
+              "label": "Groceries + one dinner out",
+              "total": 348.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 58.0,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "transport",
+              "label": "Car rental",
+              "total": 142.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 23.67,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "tickets",
+              "label": "Homewood lift + rental x3",
+              "total": 372.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_jordan"
+              ],
+              "per_person": 124.0,
+              "estimated": true,
+              "source": null
+            }
+          ],
+          "total": 1509.24,
+          "per_person": 251.54,
+          "per_member": {
+            "usr_maya": 313.55,
+            "usr_theo": 313.55,
+            "usr_priya": 189.55,
+            "usr_jordan": 313.55,
+            "usr_sam": 189.55,
+            "usr_leo": 189.55
+          }
+        },
+        "features": {
+          "preference": 0.7602,
+          "value": 0.0,
+          "fairness": 0.658,
+          "logistics": 0.8333,
+          "availability": 1.0,
+          "weather": 0.6,
+          "convenience": 1.0,
+          "resilience": 0.8,
+          "memorability": 0.775
+        }
+      },
+      "score": {
+        "candidate_id": "cand_60888f8df0c6",
+        "feasible": true,
+        "rejected_reason": null,
+        "total": 0.6337,
+        "components": {
+          "preference": 0.7601666666666667,
+          "value": 0.0,
+          "fairness": 0.658,
+          "logistics": 0.8333333333333334,
+          "availability": 1.0,
+          "weather": 0.6,
+          "convenience": 1.0,
+          "resilience": 0.8,
+          "memorability": 0.7749999999999999
+        },
+        "cost_per_person": 313.55,
+        "satisfaction": 0.7602
+      },
+      "headline": "Glasshouse A-Frame · $314/person (max share)",
+      "why_selected": "Highest weighted score across preference, value, fairness and logistics.",
+      "computed_comparisons": [],
+      "tradeoffs": [],
+      "risks": [],
+      "backup_plans": [],
+      "reservation_requirements": [],
+      "weather": [],
+      "sources": []
+    },
+    {
+      "label": "best_value",
+      "rank": 2,
+      "candidate": {
+        "candidate_id": "cand_f768aecbe271",
+        "experience_id": "exp_tahoe_winter_2027",
+        "destination": {
+          "name": "Meyers, CA",
+          "region": "Lake Tahoe",
+          "lat": 38.8563,
+          "lon": -120.0124
+        },
+        "window_id": "win_bd84c7c4db9a",
+        "start": "2027-01-16T08:00:00-08:00",
+        "end": "2027-01-17T18:00:00-08:00",
+        "participants": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "transport": {
+          "mode": "rental",
+          "vehicles": [
+            "Minivan rental"
+          ],
+          "drivers": [],
+          "depart_at": "2027-01-16T08:00:00-08:00",
+          "return_at": "2027-01-17T18:00:00-08:00",
+          "travel_minutes_each_way": 200,
+          "notes": []
+        },
+        "accommodation": {
+          "listing_id": "acc_meyers_cabin",
+          "name": "Meyers Budget Cabin",
+          "location": {
+            "name": "Meyers, CA",
+            "region": null,
+            "lat": null,
+            "lon": null
+          },
+          "nights": 1,
+          "capacity": 6,
+          "bedrooms": 2,
+          "price_per_night": 189.0,
+          "fees": 95.0,
+          "image_url": "/media/catalog/meyers.jpg",
+          "url": null,
+          "features": [
+            "fireplace",
+            "full_kitchen",
+            "near_sierra_at_tahoe"
+          ]
+        },
+        "activities": [
+          {
+            "activity_id": "cand_f768aecbe271_ski",
+            "name": "Ski/snowboard at Sierra-at-Tahoe",
+            "category": "skiing",
+            "start": "2027-01-17T01:00:00-08:00",
+            "end": "2027-01-17T07:00:00-08:00",
+            "location": null,
+            "cost_per_person": 0.0,
+            "optional": false,
+            "weather_sensitive": true,
+            "participants": [
+              "usr_maya",
+              "usr_theo",
+              "usr_jordan"
+            ]
+          }
+        ],
+        "meals": [],
+        "expenses": {
+          "currency": "USD",
+          "items": [
+            {
+              "category": "lodging",
+              "label": "Meyers Budget Cabin x1 nights + fees",
+              "total": 284.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 47.33,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "fuel",
+              "label": "Gas (round trip)",
+              "total": 77.42,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 12.9,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "food",
+              "label": "Groceries",
+              "total": 168.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 28.0,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "transport",
+              "label": "Car rental",
+              "total": 129.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 21.5,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "tickets",
+              "label": "Sierra-at-Tahoe lift + rental x3",
+              "total": 402.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_jordan"
+              ],
+              "per_person": 134.0,
+              "estimated": true,
+              "source": null
+            }
+          ],
+          "total": 1060.42,
+          "per_person": 176.74,
+          "per_member": {
+            "usr_maya": 243.73,
+            "usr_theo": 243.73,
+            "usr_priya": 109.73,
+            "usr_jordan": 243.73,
+            "usr_sam": 109.73,
+            "usr_leo": 109.73
+          }
+        },
+        "features": {
+          "preference": 0.7203,
+          "value": 0.0,
+          "fairness": 0.6,
+          "logistics": 0.8333,
+          "availability": 1.0,
+          "weather": 0.6,
+          "convenience": 1.0,
+          "resilience": 0.8,
+          "memorability": 0.5
+        }
+      },
+      "score": {
+        "candidate_id": "cand_f768aecbe271",
+        "feasible": true,
+        "rejected_reason": null,
+        "total": 0.6151,
+        "components": {
+          "preference": 0.7203333333333334,
+          "value": 0.0,
+          "fairness": 0.6,
+          "logistics": 0.8333333333333334,
+          "availability": 1.0,
+          "weather": 0.6,
+          "convenience": 1.0,
+          "resilience": 0.8,
+          "memorability": 0.5
+        },
+        "cost_per_person": 243.73,
+        "satisfaction": 0.7203
+      },
+      "headline": "Meyers Budget Cabin · $244/person (max share)",
+      "why_selected": "Highest satisfaction per dollar among feasible plans.",
+      "computed_comparisons": [
+        "-$69.82 per person vs Best Overall"
+      ],
+      "tradeoffs": [],
+      "risks": [],
+      "backup_plans": [],
+      "reservation_requirements": [],
+      "weather": [],
+      "sources": []
+    },
+    {
+      "label": "most_memorable",
+      "rank": 3,
+      "candidate": {
+        "candidate_id": "cand_538c7a612f97",
+        "experience_id": "exp_tahoe_winter_2027",
+        "destination": {
+          "name": "Zephyr Cove, NV",
+          "region": "Lake Tahoe",
+          "lat": 39.0063,
+          "lon": -119.9474
+        },
+        "window_id": "win_bd84c7c4db9a",
+        "start": "2027-01-16T08:00:00-08:00",
+        "end": "2027-01-17T18:00:00-08:00",
+        "participants": [
+          "usr_maya",
+          "usr_theo",
+          "usr_priya",
+          "usr_jordan",
+          "usr_sam",
+          "usr_leo"
+        ],
+        "transport": {
+          "mode": "multi_car",
+          "vehicles": [
+            "Theo's Outback",
+            "Compact AWD rental"
+          ],
+          "drivers": [],
+          "depart_at": "2027-01-16T08:00:00-08:00",
+          "return_at": "2027-01-17T18:00:00-08:00",
+          "travel_minutes_each_way": 215,
+          "notes": []
+        },
+        "accommodation": {
+          "listing_id": "acc_zephyr_lakefront",
+          "name": "Zephyr Cove Lakefront Cabin",
+          "location": {
+            "name": "Zephyr Cove, NV",
+            "region": null,
+            "lat": null,
+            "lon": null
+          },
+          "nights": 1,
+          "capacity": 8,
+          "bedrooms": 4,
+          "price_per_night": 610.0,
+          "fees": 250.0,
+          "image_url": "/media/catalog/zephyr.jpg",
+          "url": null,
+          "features": [
+            "lakefront",
+            "sauna",
+            "hot_tub",
+            "private_dock",
+            "full_kitchen"
+          ]
+        },
+        "activities": [
+          {
+            "activity_id": "cand_538c7a612f97_ski",
+            "name": "Ski/snowboard at Sierra-at-Tahoe",
+            "category": "skiing",
+            "start": "2027-01-17T01:00:00-08:00",
+            "end": "2027-01-17T07:00:00-08:00",
+            "location": null,
+            "cost_per_person": 0.0,
+            "optional": false,
+            "weather_sensitive": true,
+            "participants": [
+              "usr_maya",
+              "usr_theo",
+              "usr_jordan"
+            ]
+          }
+        ],
+        "meals": [],
+        "expenses": {
+          "currency": "USD",
+          "items": [
+            {
+              "category": "lodging",
+              "label": "Zephyr Cove Lakefront Cabin x1 nights + fees",
+              "total": 860.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 143.33,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "fuel",
+              "label": "Gas (round trip)",
+              "total": 128.3,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 21.38,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "food",
+              "label": "Groceries",
+              "total": 168.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 28.0,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "transport",
+              "label": "Car rental",
+              "total": 89.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_priya",
+                "usr_jordan",
+                "usr_sam",
+                "usr_leo"
+              ],
+              "per_person": 14.83,
+              "estimated": true,
+              "source": null
+            },
+            {
+              "category": "tickets",
+              "label": "Sierra-at-Tahoe lift + rental x3",
+              "total": 402.0,
+              "split_among": [
+                "usr_maya",
+                "usr_theo",
+                "usr_jordan"
+              ],
+              "per_person": 134.0,
+              "estimated": true,
+              "source": null
+            }
+          ],
+          "total": 1647.3,
+          "per_person": 274.55,
+          "per_member": {
+            "usr_maya": 341.54,
+            "usr_theo": 341.54,
+            "usr_priya": 207.54,
+            "usr_jordan": 341.54,
+            "usr_sam": 207.54,
+            "usr_leo": 207.54
+          }
+        },
+        "features": {
+          "preference": 0.7473,
+          "value": 0.0,
+          "fairness": 0.629,
+          "logistics": 0.7083,
+          "availability": 1.0,
+          "weather": 0.6,
+          "convenience": 0.7,
+          "resilience": 0.8,
+          "memorability": 0.725
+        }
+      },
+      "score": {
+        "candidate_id": "cand_538c7a612f97",
+        "feasible": true,
+        "rejected_reason": null,
+        "total": 0.5924,
+        "components": {
+          "preference": 0.7473333333333333,
+          "value": 0.0,
+          "fairness": 0.629,
+          "logistics": 0.7083333333333333,
+          "availability": 1.0,
+          "weather": 0.6,
+          "convenience": 0.7,
+          "resilience": 0.8,
+          "memorability": 0.7250000000000001
+        },
+        "cost_per_person": 341.54,
+        "satisfaction": 0.7473
+      },
+      "headline": "Zephyr Cove Lakefront Cabin · $342/person (max share)",
+      "why_selected": "Most distinctive lodging + activities that still pass every hard constraint.",
+      "computed_comparisons": [
+        "+$27.99 per person vs Best Overall"
+      ],
+      "tradeoffs": [],
+      "risks": [],
+      "backup_plans": [],
+      "reservation_requirements": [],
+      "weather": [],
+      "sources": []
+    }
+  ],
+  "simulation": {
+    "experience_id": "exp_tahoe_winter_2027",
+    "run_id": "run_aa99eee3bf50",
+    "generated": 864,
+    "rejected": 740,
+    "feasible": 124,
+    "shortlisted": 3,
+    "rejection_reasons": {
+      "over_budget": 308,
+      "resort_too_far_from_lodging": 432
+    },
+    "weights": {
+      "preference": 0.25,
+      "value": 0.2,
+      "fairness": 0.15,
+      "logistics": 0.15,
+      "availability": 0.1,
+      "weather": 0.05,
+      "convenience": 0.05,
+      "resilience": 0.05
+    },
+    "scores": [
+      {
+        "candidate_id": "cand_4b1e74718dde",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 405.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_a5d67fde94b6",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 435.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_45f9723fcc59",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 415.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_a1ad51f99951",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 445.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_95355917887d",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 409.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_e544086ea28e",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 439.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_e588f474ed16",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 430.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_fa757485559f",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 460.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_89201b2b4885",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 440.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_1df5a41f2824",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 470.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_4e20b03f4af5",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 434.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_a8bbd4cfa078",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 464.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_fef3617e6a97",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 420.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_5ee1373ab479",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 450.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_819cd8dcc83b",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 430.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_6f4d1dcfa9a2",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 460.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_1c3284613efd",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 424.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_7f8a64666fc1",
+        "feasible": false,
+        "rejected_reason": "resort_too_far_from_lodging",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 454.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_6ec052690c69",
+        "feasible": true,
+        "rejected_reason": null,
+        "total": 0.6026,
+        "components": {
+          "preference": 0.7203333333333334,
+          "value": 0.0,
+          "fairness": 0.6,
+          "logistics": 0.75,
+          "availability": 1.0,
+          "weather": 0.9,
+          "convenience": 0.7,
+          "resilience": 0.8,
+          "memorability": 0.55
+        },
+        "cost_per_person": 330.05,
+        "satisfaction": 0.7203
+      },
+      {
+        "candidate_id": "cand_5ec7e0020e51",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 360.05,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_9e3a65df6685",
+        "feasible": true,
+        "rejected_reason": null,
+        "total": 0.6176,
+        "components": {
+          "preference": 0.7203333333333334,
+          "value": 0.0,
+          "fairness": 0.6,
+          "logistics": 0.75,
+          "availability": 1.0,
+          "weather": 0.9,
+          "convenience": 1.0,
+          "resilience": 0.8,
+          "memorability": 0.55
+        },
+        "cost_per_person": 340.41,
+        "satisfaction": 0.7203
+      },
+      {
+        "candidate_id": "cand_08ea62f7457b",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 370.41,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_b871fd15d00a",
+        "feasible": true,
+        "rejected_reason": null,
+        "total": 0.6176,
+        "components": {
+          "preference": 0.7203333333333334,
+          "value": 0.0,
+          "fairness": 0.6,
+          "logistics": 0.75,
+          "availability": 1.0,
+          "weather": 0.9,
+          "convenience": 1.0,
+          "resilience": 0.8,
+          "memorability": 0.55
+        },
+        "cost_per_person": 334.9,
+        "satisfaction": 0.7203
+      },
+      {
+        "candidate_id": "cand_140da5ff443b",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 364.9,
+        "satisfaction": 0.0
+      },
+      {
+        "candidate_id": "cand_21e292aa7cb2",
+        "feasible": false,
+        "rejected_reason": "over_budget",
+        "total": 0.0,
+        "components": {},
+        "cost_per_person": 350.05,
+        "satisfaction": 0.0
+      }
+    ],
+    "duration_ms": 30,
+    "random_seed": null,
+    "provenance": {
+      "mode": "mock",
+      "sources": [
+        {
+          "name": "tahoe sample catalog",
+          "kind": "fixture",
+          "url": null,
+          "creator": null,
+          "agent_address": null,
+          "retrieved_at": null,
+          "is_mock": true
+        }
+      ],
+      "generated_by": "atlas-baseline@0.1.0",
+      "generated_at": "2026-12-18T21:11:54.751375Z",
+      "contract_version": "1.0.0",
+      "notes": []
+    },
+    "_note": "scores truncated to 25 entries in this example file"
+  },
+  "revision_request": null,
+  "provenance": {
+    "mode": "mock",
+    "sources": [
+      {
+        "name": "tahoe sample catalog",
+        "kind": "fixture",
+        "url": null,
+        "creator": null,
+        "agent_address": null,
+        "retrieved_at": null,
+        "is_mock": true
+      }
+    ],
+    "generated_by": "atlas-baseline@0.1.0",
+    "generated_at": "2026-12-18T21:11:54.751407Z",
+    "contract_version": "1.0.0",
+    "notes": [
+      "Baseline enumeration engine; illustrative prices."
+    ]
+  }
+}

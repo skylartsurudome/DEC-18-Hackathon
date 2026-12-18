@@ -1,0 +1,33 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "group_id": "grp_the_group_chat",
+  "participants": [
+    "usr_maya",
+    "usr_theo",
+    "usr_priya",
+    "usr_jordan",
+    "usr_sam",
+    "usr_leo"
+  ],
+  "activity_type": "ski_trip",
+  "location_hint": "Lake Tahoe",
+  "duration": {
+    "min_hours": null,
+    "max_hours": null,
+    "min_nights": 1,
+    "max_nights": 3,
+    "preferred_nights": 2
+  },
+  "search_range": {
+    "start": "2027-01-08",
+    "end": "2027-01-24"
+  },
+  "min_participants": 5,
+  "travel_minutes_each_way": 210,
+  "constraints": [],
+  "preferred_days": [
+    "fri",
+    "sat",
+    "sun"
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "workload_id": "wl_jordan_chem_mt1",
+    "user_id": "usr_jordan",
+    "course": "CHEM 1A",
+    "title": "Midterm 1 study",
+    "kind": "exam",
+    "due_at": "2027-01-19T12:00:00-08:00",
+    "estimated_hours": 6.0,
+    "estimate_source": "heuristic",
+    "confidence": 0.6,
+    "remaining_fraction": 1.0,
+    "confirmed": false
+  },
+  {
+    "workload_id": "wl_jordan_data8_hw02",
+    "user_id": "usr_jordan",
+    "course": "DATA C8",
+    "title": "Homework 02",
+    "kind": "assignment",
+    "due_at": "2027-01-18T23:59:00-08:00",
+    "estimated_hours": 3.0,
+    "estimate_source": "history",
+    "confidence": 0.7,
+    "remaining_fraction": 0.9,
+    "confirmed": false
+  },
+  {
+    "workload_id": "wl_jordan_data8_lab02",
+    "user_id": "usr_jordan",
+    "course": "DATA C8",
+    "title": "Lab 02",
+    "kind": "assignment",
+    "due_at": "2027-01-18T23:59:00-08:00",
+    "estimated_hours": 1.5,
+    "estimate_source": "history",
+    "confidence": 0.7,
+    "remaining_fraction": 1.0,
+    "confirmed": false
+  },
+  {
+    "workload_id": "wl_jordan_ugba_proj",
+    "user_id": "usr_jordan",
+    "course": "UGBA 88",
+    "title": "Analytics project milestone",
+    "kind": "project",
+    "due_at": "2027-01-22T17:00:00-08:00",
+    "estimated_hours": 4.0,
+    "estimate_source": "user",
+    "confidence": 0.8,
+    "remaining_fraction": 1.0,
+    "confirmed": true
+  },
+  {
+    "workload_id": "wl_priya_bio_essay",
+    "user_id": "usr_priya",
+    "course": "BIO 1B",
+    "title": "Lab report 1",
+    "kind": "assignment",
+    "due_at": "2027-01-20T23:59:00-08:00",
+    "estimated_hours": 3.0,
+    "estimate_source": "heuristic",
+    "confidence": 0.5,
+    "remaining_fraction": 1.0,
+    "confirmed": false
+  }
+]

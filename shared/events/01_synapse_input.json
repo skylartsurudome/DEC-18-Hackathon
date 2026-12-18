@@ -1,0 +1,1343 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "group": {
+    "group_id": "grp_the_group_chat",
+    "name": "the group chat 🏔️",
+    "members": [
+      {
+        "user_id": "usr_maya",
+        "display_name": "Maya Chen",
+        "role": "organizer",
+        "joined_at": "2025-09-01T12:00:00-07:00"
+      },
+      {
+        "user_id": "usr_theo",
+        "display_name": "Theo Ramirez",
+        "role": "member",
+        "joined_at": "2025-09-01T12:00:00-07:00"
+      },
+      {
+        "user_id": "usr_priya",
+        "display_name": "Priya Nair",
+        "role": "member",
+        "joined_at": "2025-09-01T12:00:00-07:00"
+      },
+      {
+        "user_id": "usr_jordan",
+        "display_name": "Jordan Okafor",
+        "role": "member",
+        "joined_at": "2025-09-01T12:00:00-07:00"
+      },
+      {
+        "user_id": "usr_sam",
+        "display_name": "Sam Patel",
+        "role": "member",
+        "joined_at": "2025-09-01T12:00:00-07:00"
+      },
+      {
+        "user_id": "usr_leo",
+        "display_name": "Leo Kim",
+        "role": "member",
+        "joined_at": "2025-09-01T12:00:00-07:00"
+      }
+    ],
+    "created_at": "2025-09-01T12:00:00-07:00",
+    "history": [
+      {
+        "experience_id": "exp_sf_dinner_2026_05",
+        "title": "Birthday dinner in the Mission",
+        "happened": true,
+        "on_date": "2026-05-02",
+        "who_chose": "usr_maya"
+      },
+      {
+        "experience_id": "exp_santa_cruz_2026_07",
+        "title": "Santa Cruz beach day",
+        "happened": true,
+        "on_date": "2026-07-12",
+        "who_chose": "usr_theo"
+      },
+      {
+        "experience_id": "exp_yosemite_2026",
+        "title": "Yosemite camping (discussed, never happened)",
+        "happened": false,
+        "on_date": null,
+        "who_chose": null
+      },
+      {
+        "experience_id": "exp_tahoe_nov_2026",
+        "title": "Tahoe in November (fizzled)",
+        "happened": false,
+        "on_date": null,
+        "who_chose": null
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "user_id": "usr_maya",
+      "display_name": "Maya Chen",
+      "handle": "@mayac",
+      "avatar_url": null,
+      "initials": "MC",
+      "timezone": "America/Los_Angeles",
+      "home_location": {
+        "name": "Berkeley, CA",
+        "region": "Bay Area",
+        "lat": 37.8715,
+        "lon": -122.273
+      },
+      "preferences": [
+        {
+          "preference_id": "pref_maya_1",
+          "user_id": "usr_maya",
+          "category": "activity",
+          "value": "skiing",
+          "sentiment": 0.8,
+          "strength": 0.7,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_004",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_maya_2",
+          "user_id": "usr_maya",
+          "category": "lodging",
+          "value": "unique_cabin",
+          "sentiment": 0.9,
+          "strength": 0.8,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_002",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_maya_3",
+          "user_id": "usr_maya",
+          "category": "activity",
+          "value": "photography",
+          "sentiment": 0.4,
+          "strength": 0.3,
+          "kind": "inferred",
+          "confidence": 0.5,
+          "evidence": [],
+          "user_confirmed": false
+        }
+      ],
+      "budget_soft_max_usd": 260.0,
+      "budget_hard_max_usd": 350.0,
+      "dietary": [],
+      "accessibility": [],
+      "has_car": false,
+      "car_seats": null,
+      "willing_to_drive": false,
+      "consent": {
+        "analyze_group_chat": true,
+        "use_calendar": true,
+        "use_academic_data": false,
+        "use_media_for_recaps": true,
+        "friendship_nudges": false
+      }
+    },
+    {
+      "user_id": "usr_theo",
+      "display_name": "Theo Ramirez",
+      "handle": "@theo.r",
+      "avatar_url": null,
+      "initials": "TR",
+      "timezone": "America/Los_Angeles",
+      "home_location": {
+        "name": "Berkeley, CA",
+        "region": "Bay Area",
+        "lat": 37.8715,
+        "lon": -122.273
+      },
+      "preferences": [
+        {
+          "preference_id": "pref_theo_1",
+          "user_id": "usr_theo",
+          "category": "activity",
+          "value": "snowboarding",
+          "sentiment": 1.0,
+          "strength": 0.95,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_006",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_theo_2",
+          "user_id": "usr_theo",
+          "category": "activity",
+          "value": "skiing",
+          "sentiment": 0.8,
+          "strength": 0.6,
+          "kind": "inferred",
+          "confidence": 0.6,
+          "evidence": [],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_theo_3",
+          "user_id": "usr_theo",
+          "category": "travel",
+          "value": "early_departure",
+          "sentiment": -0.4,
+          "strength": 0.3,
+          "kind": "inferred",
+          "confidence": 0.5,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_031",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        }
+      ],
+      "budget_soft_max_usd": 280.0,
+      "budget_hard_max_usd": 375.0,
+      "dietary": [],
+      "accessibility": [],
+      "has_car": true,
+      "car_seats": 5,
+      "willing_to_drive": true,
+      "consent": {
+        "analyze_group_chat": true,
+        "use_calendar": true,
+        "use_academic_data": false,
+        "use_media_for_recaps": true,
+        "friendship_nudges": false
+      }
+    },
+    {
+      "user_id": "usr_priya",
+      "display_name": "Priya Nair",
+      "handle": "@priyanair",
+      "avatar_url": null,
+      "initials": "PN",
+      "timezone": "America/Los_Angeles",
+      "home_location": {
+        "name": "Berkeley, CA",
+        "region": "Bay Area",
+        "lat": 37.8715,
+        "lon": -122.273
+      },
+      "preferences": [
+        {
+          "preference_id": "pref_priya_1",
+          "user_id": "usr_priya",
+          "category": "vibe",
+          "value": "cozy_cabin",
+          "sentiment": 1.0,
+          "strength": 0.9,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_029",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_priya_2",
+          "user_id": "usr_priya",
+          "category": "activity",
+          "value": "hot_tub",
+          "sentiment": 0.8,
+          "strength": 0.6,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_029",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_priya_3",
+          "user_id": "usr_priya",
+          "category": "activity",
+          "value": "skiing",
+          "sentiment": -0.5,
+          "strength": 0.6,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_029",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_priya_4",
+          "user_id": "usr_priya",
+          "category": "activity",
+          "value": "sledding",
+          "sentiment": 0.7,
+          "strength": 0.5,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_010",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        }
+      ],
+      "budget_soft_max_usd": 220.0,
+      "budget_hard_max_usd": 260.0,
+      "dietary": [
+        "vegetarian"
+      ],
+      "accessibility": [],
+      "has_car": false,
+      "car_seats": null,
+      "willing_to_drive": false,
+      "consent": {
+        "analyze_group_chat": true,
+        "use_calendar": true,
+        "use_academic_data": false,
+        "use_media_for_recaps": true,
+        "friendship_nudges": false
+      }
+    },
+    {
+      "user_id": "usr_jordan",
+      "display_name": "Jordan Okafor",
+      "handle": "@jordanok",
+      "avatar_url": null,
+      "initials": "JO",
+      "timezone": "America/Los_Angeles",
+      "home_location": {
+        "name": "Berkeley, CA",
+        "region": "Bay Area",
+        "lat": 37.8715,
+        "lon": -122.273
+      },
+      "preferences": [
+        {
+          "preference_id": "pref_jordan_1",
+          "user_id": "usr_jordan",
+          "category": "activity",
+          "value": "snowboarding",
+          "sentiment": 0.9,
+          "strength": 0.8,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_007",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_jordan_2",
+          "user_id": "usr_jordan",
+          "category": "food",
+          "value": "pizza",
+          "sentiment": 0.6,
+          "strength": 0.3,
+          "kind": "inferred",
+          "confidence": 0.5,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_012",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        }
+      ],
+      "budget_soft_max_usd": 250.0,
+      "budget_hard_max_usd": 350.0,
+      "dietary": [],
+      "accessibility": [],
+      "has_car": false,
+      "car_seats": null,
+      "willing_to_drive": false,
+      "consent": {
+        "analyze_group_chat": true,
+        "use_calendar": true,
+        "use_academic_data": true,
+        "use_media_for_recaps": true,
+        "friendship_nudges": false
+      }
+    },
+    {
+      "user_id": "usr_sam",
+      "display_name": "Sam Patel",
+      "handle": "@sampatel",
+      "avatar_url": null,
+      "initials": "SP",
+      "timezone": "America/Los_Angeles",
+      "home_location": {
+        "name": "Berkeley, CA",
+        "region": "Bay Area",
+        "lat": 37.8715,
+        "lon": -122.273
+      },
+      "preferences": [
+        {
+          "preference_id": "pref_sam_1",
+          "user_id": "usr_sam",
+          "category": "budget",
+          "value": "low_cost",
+          "sentiment": 1.0,
+          "strength": 1.0,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_027",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_sam_2",
+          "user_id": "usr_sam",
+          "category": "vibe",
+          "value": "cozy_cabin",
+          "sentiment": 0.8,
+          "strength": 0.7,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_034",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_sam_3",
+          "user_id": "usr_sam",
+          "category": "activity",
+          "value": "board_games",
+          "sentiment": 0.7,
+          "strength": 0.5,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_034",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_sam_4",
+          "user_id": "usr_sam",
+          "category": "food",
+          "value": "cook_together",
+          "sentiment": 0.8,
+          "strength": 0.5,
+          "kind": "inferred",
+          "confidence": 0.6,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_034",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        }
+      ],
+      "budget_soft_max_usd": 200.0,
+      "budget_hard_max_usd": 240.0,
+      "dietary": [],
+      "accessibility": [],
+      "has_car": false,
+      "car_seats": null,
+      "willing_to_drive": false,
+      "consent": {
+        "analyze_group_chat": true,
+        "use_calendar": true,
+        "use_academic_data": false,
+        "use_media_for_recaps": true,
+        "friendship_nudges": false
+      }
+    },
+    {
+      "user_id": "usr_leo",
+      "display_name": "Leo Kim",
+      "handle": "@leokim.jpg",
+      "avatar_url": null,
+      "initials": "LK",
+      "timezone": "America/Los_Angeles",
+      "home_location": {
+        "name": "Berkeley, CA",
+        "region": "Bay Area",
+        "lat": 37.8715,
+        "lon": -122.273
+      },
+      "preferences": [
+        {
+          "preference_id": "pref_leo_1",
+          "user_id": "usr_leo",
+          "category": "activity",
+          "value": "photography",
+          "sentiment": 1.0,
+          "strength": 0.9,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_030",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_leo_2",
+          "user_id": "usr_leo",
+          "category": "destination",
+          "value": "emerald_bay",
+          "sentiment": 0.9,
+          "strength": 0.8,
+          "kind": "explicit",
+          "confidence": 0.8,
+          "evidence": [
+            {
+              "source_type": "chat_message",
+              "source_id": "msg_015",
+              "quote": null,
+              "timestamp": null,
+              "weight": 1.0
+            }
+          ],
+          "user_confirmed": false
+        },
+        {
+          "preference_id": "pref_leo_3",
+          "user_id": "usr_leo",
+          "category": "activity",
+          "value": "snowshoeing",
+          "sentiment": 0.6,
+          "strength": 0.5,
+          "kind": "inferred",
+          "confidence": 0.6,
+          "evidence": [],
+          "user_confirmed": false
+        }
+      ],
+      "budget_soft_max_usd": 230.0,
+      "budget_hard_max_usd": 280.0,
+      "dietary": [],
+      "accessibility": [],
+      "has_car": false,
+      "car_seats": null,
+      "willing_to_drive": false,
+      "consent": {
+        "analyze_group_chat": true,
+        "use_calendar": true,
+        "use_academic_data": false,
+        "use_media_for_recaps": true,
+        "friendship_nudges": false
+      }
+    }
+  ],
+  "messages": [
+    {
+      "message_id": "msg_001",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-08-14T22:05:00-07:00",
+      "text": "WE NEED TO GO HERE",
+      "reactions": [
+        {
+          "user_id": "usr_priya",
+          "emoji": "😍"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "😍"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_01"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_002",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-08-14T22:06:00-07:00",
+      "text": "like actually. a glass cabin in the snow?? bro this would be so sick",
+      "reactions": [
+        {
+          "user_id": "usr_leo",
+          "emoji": "💯"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_003",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_priya",
+      "sent_at": "2026-08-14T22:09:00-07:00",
+      "text": "the hot tub facing the lake... I'm crying",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_005",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-09-03T19:40:00-07:00",
+      "text": "this is the energy we need this winter",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "🔥"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_02"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_004",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-09-03T19:41:00-07:00",
+      "text": "ok skiing + that cabin. winter trip. who's in",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "👍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_006",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-09-03T19:44:00-07:00",
+      "text": "I'm snowboarding every single day no matter what",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "😂"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_007",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_jordan",
+      "sent_at": "2026-09-03T19:46:00-07:00",
+      "text": "SAME. I haven't boarded since high school I need this",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_008",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-09-18T20:00:00-07:00",
+      "text": "or yosemite?? look at this",
+      "reactions": [
+        {
+          "user_id": "usr_leo",
+          "emoji": "🔥"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_07"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_009",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2026-09-18T20:04:00-07:00",
+      "text": "yosemite would be insane for photos ngl",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_015",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2026-10-02T08:15:00-07:00",
+      "text": "if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "😍"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_03"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_010",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_priya",
+      "sent_at": "2026-10-20T21:30:00-07:00",
+      "text": "this is literally all I want from life",
+      "reactions": [
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_04"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_011",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-10-21T12:03:00-07:00",
+      "text": "tahoe in november?? before it gets crazy",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "👍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_012",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_jordan",
+      "sent_at": "2026-10-21T12:30:00-07:00",
+      "text": "november is midterm hell for me but maybe",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_013",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-10-21T13:02:00-07:00",
+      "text": "we'll figure it out",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_014",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_sam",
+      "sent_at": "2026-10-28T18:00:00-07:00",
+      "text": "did we ever decide on november lol",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "💀"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_016",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-11-02T09:12:00-08:00",
+      "text": "yosemite for thanksgiving break?",
+      "reactions": [
+        {
+          "user_id": "usr_leo",
+          "emoji": "👍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_017",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_priya",
+      "sent_at": "2026-11-02T09:40:00-08:00",
+      "text": "I'm with family for thanksgiving 😭",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_018",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_sam",
+      "sent_at": "2026-11-05T17:12:00-08:00",
+      "text": "for the record tahoe can be cheap",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "👍"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_05"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_019",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-11-10T22:00:00-08:00",
+      "text": "yosemite in spring maybe",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_020",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_jordan",
+      "sent_at": "2026-11-22T23:03:00-08:00",
+      "text": "if we do tahoe we're eating here",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "🍕"
+        }
+      ],
+      "inspiration_ids": [
+        "insp_06"
+      ],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_021",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2026-11-30T19:00:00-08:00",
+      "text": "we've said yosemite like 5 times now",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "😂"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_022",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-12-05T16:20:00-08:00",
+      "text": "ok after finals we HAVE to plan something",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "👍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_023",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-12-12T01:15:00-08:00",
+      "text": "someone remind me after finals",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_024",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_sam",
+      "sent_at": "2026-12-14T10:00:00-08:00",
+      "text": "yosemite tho",
+      "reactions": [
+        {
+          "user_id": "usr_leo",
+          "emoji": "😂"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_025",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-12-18T13:02:00-08:00",
+      "text": "Bro are we ever actually going to Tahoe?",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "😭"
+        },
+        {
+          "user_id": "usr_jordan",
+          "emoji": "💀"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_026",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-12-18T13:04:00-08:00",
+      "text": "we actually need to go to Tahoe before break ends fr. let's actually make this happen",
+      "reactions": [
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "❤️"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_027",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_sam",
+      "sent_at": "2026-12-18T13:06:00-08:00",
+      "text": "I'm down if it's not expensive. like ideally under 200 all in, 240 is my absolute max",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_028",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-12-18T13:07:00-08:00",
+      "text": "I can drive. outback fits 5",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "🙏"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_029",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_priya",
+      "sent_at": "2026-12-18T13:10:00-08:00",
+      "text": "lowkey I'd rather do a cozy cabin + hot tub than ski all day. I'm not a good skier lol",
+      "reactions": [
+        {
+          "user_id": "usr_sam",
+          "emoji": "💯"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_030",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2026-12-18T13:12:00-08:00",
+      "text": "I'm bringing the camera. emerald bay at sunrise, I said what I said",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_031",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_theo",
+      "sent_at": "2026-12-18T13:13:00-08:00",
+      "text": "sunrise?? who is waking up for sunrise 😂",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "😂"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_032",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_jordan",
+      "sent_at": "2026-12-18T13:20:00-08:00",
+      "text": "I'm in but my chem 1A midterm is the 19th so I can't be gone the whole long weekend",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_033",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_leo",
+      "sent_at": "2026-12-18T13:22:00-08:00",
+      "text": "I work fridays till 2 btw",
+      "reactions": [],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_034",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_sam",
+      "sent_at": "2026-12-18T13:25:00-08:00",
+      "text": "cabin + board games + we cook = cheap and elite",
+      "reactions": [
+        {
+          "user_id": "usr_priya",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_maya",
+          "emoji": "👍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    },
+    {
+      "message_id": "msg_035",
+      "group_id": "grp_the_group_chat",
+      "sender_id": "usr_maya",
+      "sent_at": "2026-12-18T13:27:00-08:00",
+      "text": "the glass cabin from august is still the dream 👀",
+      "reactions": [
+        {
+          "user_id": "usr_priya",
+          "emoji": "😍"
+        }
+      ],
+      "inspiration_ids": [],
+      "reply_to": null
+    }
+  ],
+  "inspirations": [
+    {
+      "item_id": "insp_01",
+      "shared_by": "usr_maya",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@example/video/0000000001",
+      "caption": "this glass a-frame in Kings Beach has a hot tub facing the lake 😭 #tahoe #cabin",
+      "transcript": null,
+      "tags": [
+        "cabin",
+        "glass_cabin",
+        "hot_tub",
+        "lake_view",
+        "winter"
+      ],
+      "location_hint": "Kings Beach, Lake Tahoe",
+      "shared_at": "2026-08-14T22:05:00-07:00",
+      "reactions": [
+        {
+          "user_id": "usr_priya",
+          "emoji": "😍"
+        },
+        {
+          "user_id": "usr_sam",
+          "emoji": "😍"
+        },
+        {
+          "user_id": "usr_leo",
+          "emoji": "🔥"
+        }
+      ]
+    },
+    {
+      "item_id": "insp_02",
+      "shared_by": "usr_theo",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@example/video/0000000002",
+      "caption": "first chair at Heavenly after a 2ft dump. POV: you called in sick",
+      "transcript": null,
+      "tags": [
+        "snowboarding",
+        "skiing",
+        "powder",
+        "heavenly"
+      ],
+      "location_hint": "Heavenly, South Lake Tahoe",
+      "shared_at": "2026-09-03T19:40:00-07:00",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "🔥"
+        },
+        {
+          "user_id": "usr_maya",
+          "emoji": "🔥"
+        }
+      ]
+    },
+    {
+      "item_id": "insp_03",
+      "shared_by": "usr_leo",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/reel/EXAMPLE003/",
+      "caption": "Emerald Bay sunrise in fresh snow. worth the 5am alarm",
+      "transcript": null,
+      "tags": [
+        "photography",
+        "sunrise",
+        "emerald_bay",
+        "snowshoeing"
+      ],
+      "location_hint": "Emerald Bay State Park",
+      "shared_at": "2026-10-02T08:15:00-07:00",
+      "reactions": [
+        {
+          "user_id": "usr_maya",
+          "emoji": "😍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "👀"
+        }
+      ]
+    },
+    {
+      "item_id": "insp_04",
+      "shared_by": "usr_priya",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@example/video/0000000004",
+      "caption": "sledding + hot cocoa + cabin board games = perfect winter weekend",
+      "transcript": null,
+      "tags": [
+        "sledding",
+        "cozy_cabin",
+        "board_games",
+        "hot_cocoa"
+      ],
+      "location_hint": "Lake Tahoe",
+      "shared_at": "2026-10-20T21:30:00-07:00",
+      "reactions": [
+        {
+          "user_id": "usr_sam",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "usr_maya",
+          "emoji": "❤️"
+        }
+      ]
+    },
+    {
+      "item_id": "insp_05",
+      "shared_by": "usr_sam",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=EXAMPLE0005",
+      "caption": "Lake Tahoe on a budget: a whole weekend for under $200",
+      "transcript": "split a cabin, cook dinners, Sierra-at-Tahoe lift tickets are way cheaper than Heavenly, sledding is free, carpool and split gas",
+      "tags": [
+        "budget",
+        "groceries",
+        "carpool",
+        "sierra_at_tahoe"
+      ],
+      "location_hint": "South Lake Tahoe",
+      "shared_at": "2026-11-05T17:12:00-08:00",
+      "reactions": [
+        {
+          "user_id": "usr_jordan",
+          "emoji": "👍"
+        },
+        {
+          "user_id": "usr_priya",
+          "emoji": "👍"
+        }
+      ]
+    },
+    {
+      "item_id": "insp_06",
+      "shared_by": "usr_jordan",
+      "platform": "web",
+      "url": "https://example.com/base-camp-pizza-south-lake",
+      "caption": "Base Camp Pizza in South Lake. the reviews are insane",
+      "transcript": null,
+      "tags": [
+        "pizza",
+        "restaurant",
+        "south_lake"
+      ],
+      "location_hint": "South Lake Tahoe",
+      "shared_at": "2026-11-22T23:03:00-08:00",
+      "reactions": [
+        {
+          "user_id": "usr_theo",
+          "emoji": "🍕"
+        }
+      ]
+    },
+    {
+      "item_id": "insp_07",
+      "shared_by": "usr_maya",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@example/video/0000000007",
+      "caption": "Yosemite tunnel view in winter is unreal",
+      "transcript": null,
+      "tags": [
+        "yosemite",
+        "hiking",
+        "photography"
+      ],
+      "location_hint": "Yosemite National Park",
+      "shared_at": "2026-09-18T20:00:00-07:00",
+      "reactions": [
+        {
+          "user_id": "usr_leo",
+          "emoji": "🔥"
+        }
+      ]
+    }
+  ],
+  "trigger_message_id": "msg_025",
+  "priorities": {},
+  "search_range": null
+}

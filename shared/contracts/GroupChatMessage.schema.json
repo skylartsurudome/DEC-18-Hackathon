@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "Reaction": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "emoji": {
+          "title": "Emoji",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "emoji"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "message_id": {
+      "title": "Message Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "sender_id": {
+      "title": "Sender Id",
+      "type": "string"
+    },
+    "sent_at": {
+      "format": "date-time",
+      "title": "Sent At",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "reactions": {
+      "items": {
+        "$ref": "#/$defs/Reaction"
+      },
+      "title": "Reactions",
+      "type": "array"
+    },
+    "inspiration_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Inspiration Ids",
+      "type": "array"
+    },
+    "reply_to": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reply To"
+    }
+  },
+  "required": [
+    "message_id",
+    "group_id",
+    "sender_id",
+    "sent_at",
+    "text"
+  ],
+  "title": "GroupChatMessage",
+  "type": "object"
+}

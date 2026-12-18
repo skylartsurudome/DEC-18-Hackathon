@@ -1,0 +1,408 @@
+{
+  "request": {
+    "experience_id": "exp_tahoe_winter_2027",
+    "group_id": "grp_the_group_chat",
+    "participants": [
+      "usr_maya",
+      "usr_theo",
+      "usr_priya",
+      "usr_jordan",
+      "usr_sam",
+      "usr_leo"
+    ],
+    "activity_type": "ski_trip",
+    "location_hint": "Lake Tahoe",
+    "duration": {
+      "min_hours": null,
+      "max_hours": null,
+      "min_nights": 1,
+      "max_nights": 3,
+      "preferred_nights": 2
+    },
+    "search_range": {
+      "start": "2027-01-08",
+      "end": "2027-01-24"
+    },
+    "min_participants": 5,
+    "travel_minutes_each_way": 210,
+    "constraints": [],
+    "preferred_days": [
+      "fri",
+      "sat",
+      "sun"
+    ]
+  },
+  "calendars": [
+    {
+      "event_id": "cal_001",
+      "user_id": "usr_jordan",
+      "title": "CHEM 1A lecture",
+      "start": "2027-01-11T10:00:00-08:00",
+      "end": "2027-01-11T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_002",
+      "user_id": "usr_jordan",
+      "title": "CHEM 1A lecture",
+      "start": "2027-01-13T10:00:00-08:00",
+      "end": "2027-01-13T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_003",
+      "user_id": "usr_jordan",
+      "title": "CHEM 1A lecture",
+      "start": "2027-01-15T10:00:00-08:00",
+      "end": "2027-01-15T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_004",
+      "user_id": "usr_jordan",
+      "title": "CHEM 1A lecture",
+      "start": "2027-01-20T10:00:00-08:00",
+      "end": "2027-01-20T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_005",
+      "user_id": "usr_jordan",
+      "title": "CHEM 1A lecture",
+      "start": "2027-01-22T10:00:00-08:00",
+      "end": "2027-01-22T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_006",
+      "user_id": "usr_jordan",
+      "title": "DATA C8 lecture",
+      "start": "2027-01-12T09:30:00-08:00",
+      "end": "2027-01-12T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_007",
+      "user_id": "usr_jordan",
+      "title": "DATA C8 lecture",
+      "start": "2027-01-14T09:30:00-08:00",
+      "end": "2027-01-14T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_008",
+      "user_id": "usr_jordan",
+      "title": "DATA C8 lecture",
+      "start": "2027-01-19T09:30:00-08:00",
+      "end": "2027-01-19T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_009",
+      "user_id": "usr_jordan",
+      "title": "DATA C8 lecture",
+      "start": "2027-01-21T09:30:00-08:00",
+      "end": "2027-01-21T11:00:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_010",
+      "user_id": "usr_jordan",
+      "title": "CHEM 1A Midterm 1",
+      "start": "2027-01-19T12:00:00-08:00",
+      "end": "2027-01-19T13:30:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_011",
+      "user_id": "usr_leo",
+      "title": "Shift @ campus bookstore",
+      "start": "2027-01-08T08:00:00-08:00",
+      "end": "2027-01-08T14:00:00-08:00",
+      "kind": "work",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_012",
+      "user_id": "usr_leo",
+      "title": "Shift @ campus bookstore",
+      "start": "2027-01-15T08:00:00-08:00",
+      "end": "2027-01-15T14:00:00-08:00",
+      "kind": "work",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_013",
+      "user_id": "usr_leo",
+      "title": "Shift @ campus bookstore",
+      "start": "2027-01-22T08:00:00-08:00",
+      "end": "2027-01-22T14:00:00-08:00",
+      "kind": "work",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_014",
+      "user_id": "usr_sam",
+      "title": "Café shift",
+      "start": "2027-01-09T07:00:00-08:00",
+      "end": "2027-01-09T15:00:00-08:00",
+      "kind": "work",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_015",
+      "user_id": "usr_sam",
+      "title": "Café shift",
+      "start": "2027-01-23T07:00:00-08:00",
+      "end": "2027-01-23T15:00:00-08:00",
+      "kind": "work",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_016",
+      "user_id": "usr_sam",
+      "title": "Café shift",
+      "start": "2027-01-24T07:00:00-08:00",
+      "end": "2027-01-24T13:00:00-08:00",
+      "kind": "work",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_017",
+      "user_id": "usr_priya",
+      "title": "BIO 1B lab",
+      "start": "2027-01-11T13:00:00-08:00",
+      "end": "2027-01-11T15:30:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_018",
+      "user_id": "usr_priya",
+      "title": "BIO 1B lab",
+      "start": "2027-01-13T13:00:00-08:00",
+      "end": "2027-01-13T15:30:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_019",
+      "user_id": "usr_priya",
+      "title": "BIO 1B lab",
+      "start": "2027-01-15T13:00:00-08:00",
+      "end": "2027-01-15T15:30:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_020",
+      "user_id": "usr_priya",
+      "title": "BIO 1B lab",
+      "start": "2027-01-22T13:00:00-08:00",
+      "end": "2027-01-22T15:30:00-08:00",
+      "kind": "class",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_021",
+      "user_id": "usr_maya",
+      "title": "Sister's birthday dinner",
+      "start": "2027-01-23T18:00:00-08:00",
+      "end": "2027-01-23T22:00:00-08:00",
+      "kind": "social",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_022",
+      "user_id": "usr_maya",
+      "title": "Gym",
+      "start": "2027-01-16T09:00:00-08:00",
+      "end": "2027-01-16T10:00:00-08:00",
+      "kind": "exercise",
+      "flexible": true,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_023",
+      "user_id": "usr_theo",
+      "title": "Dentist appointment",
+      "start": "2027-01-12T15:00:00-08:00",
+      "end": "2027-01-12T16:00:00-08:00",
+      "kind": "appointment",
+      "flexible": false,
+      "source": "fixture"
+    },
+    {
+      "event_id": "cal_024",
+      "user_id": "usr_theo",
+      "title": "Intramural basketball",
+      "start": "2027-01-10T18:00:00-08:00",
+      "end": "2027-01-10T20:00:00-08:00",
+      "kind": "exercise",
+      "flexible": true,
+      "source": "fixture"
+    }
+  ],
+  "workloads": [
+    {
+      "workload_id": "wl_jordan_chem_mt1",
+      "user_id": "usr_jordan",
+      "course": "CHEM 1A",
+      "title": "Midterm 1 study",
+      "kind": "exam",
+      "due_at": "2027-01-19T12:00:00-08:00",
+      "estimated_hours": 6.0,
+      "estimate_source": "heuristic",
+      "confidence": 0.6,
+      "remaining_fraction": 1.0,
+      "confirmed": false
+    },
+    {
+      "workload_id": "wl_jordan_data8_hw02",
+      "user_id": "usr_jordan",
+      "course": "DATA C8",
+      "title": "Homework 02",
+      "kind": "assignment",
+      "due_at": "2027-01-18T23:59:00-08:00",
+      "estimated_hours": 3.0,
+      "estimate_source": "history",
+      "confidence": 0.7,
+      "remaining_fraction": 0.9,
+      "confirmed": false
+    },
+    {
+      "workload_id": "wl_jordan_data8_lab02",
+      "user_id": "usr_jordan",
+      "course": "DATA C8",
+      "title": "Lab 02",
+      "kind": "assignment",
+      "due_at": "2027-01-18T23:59:00-08:00",
+      "estimated_hours": 1.5,
+      "estimate_source": "history",
+      "confidence": 0.7,
+      "remaining_fraction": 1.0,
+      "confirmed": false
+    },
+    {
+      "workload_id": "wl_jordan_ugba_proj",
+      "user_id": "usr_jordan",
+      "course": "UGBA 88",
+      "title": "Analytics project milestone",
+      "kind": "project",
+      "due_at": "2027-01-22T17:00:00-08:00",
+      "estimated_hours": 4.0,
+      "estimate_source": "user",
+      "confidence": 0.8,
+      "remaining_fraction": 1.0,
+      "confirmed": true
+    },
+    {
+      "workload_id": "wl_priya_bio_essay",
+      "user_id": "usr_priya",
+      "course": "BIO 1B",
+      "title": "Lab report 1",
+      "kind": "assignment",
+      "due_at": "2027-01-20T23:59:00-08:00",
+      "estimated_hours": 3.0,
+      "estimate_source": "heuristic",
+      "confidence": 0.5,
+      "remaining_fraction": 1.0,
+      "confirmed": false
+    }
+  ],
+  "prefs": [
+    {
+      "user_id": "usr_maya",
+      "sleep_start": "00:30",
+      "sleep_end": "08:30",
+      "earliest_social_start": null,
+      "protect_day_before_exam": true,
+      "prefers_weekend_trips": true,
+      "extra_travel_buffer_minutes": 0,
+      "study_blocks": []
+    },
+    {
+      "user_id": "usr_theo",
+      "sleep_start": "01:30",
+      "sleep_end": "09:30",
+      "earliest_social_start": "10:00",
+      "protect_day_before_exam": true,
+      "prefers_weekend_trips": true,
+      "extra_travel_buffer_minutes": 0,
+      "study_blocks": []
+    },
+    {
+      "user_id": "usr_priya",
+      "sleep_start": "23:30",
+      "sleep_end": "07:30",
+      "earliest_social_start": null,
+      "protect_day_before_exam": true,
+      "prefers_weekend_trips": true,
+      "extra_travel_buffer_minutes": 0,
+      "study_blocks": []
+    },
+    {
+      "user_id": "usr_jordan",
+      "sleep_start": "01:00",
+      "sleep_end": "09:00",
+      "earliest_social_start": null,
+      "protect_day_before_exam": true,
+      "prefers_weekend_trips": true,
+      "extra_travel_buffer_minutes": 0,
+      "study_blocks": [
+        "sun 19:00-23:00"
+      ]
+    },
+    {
+      "user_id": "usr_sam",
+      "sleep_start": "23:00",
+      "sleep_end": "06:30",
+      "earliest_social_start": null,
+      "protect_day_before_exam": true,
+      "prefers_weekend_trips": true,
+      "extra_travel_buffer_minutes": 0,
+      "study_blocks": []
+    },
+    {
+      "user_id": "usr_leo",
+      "sleep_start": "00:00",
+      "sleep_end": "05:30",
+      "earliest_social_start": null,
+      "protect_day_before_exam": true,
+      "prefers_weekend_trips": true,
+      "extra_travel_buffer_minutes": 15,
+      "study_blocks": []
+    }
+  ]
+}

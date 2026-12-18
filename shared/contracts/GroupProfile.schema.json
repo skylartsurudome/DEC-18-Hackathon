@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "GroupMember": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "member",
+          "enum": [
+            "organizer",
+            "member"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "joined_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Joined At"
+        }
+      },
+      "required": [
+        "user_id",
+        "display_name"
+      ],
+      "title": "GroupMember",
+      "type": "object"
+    },
+    "PastExperienceRef": {
+      "properties": {
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "happened": {
+          "title": "Happened",
+          "type": "boolean"
+        },
+        "on_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Date"
+        },
+        "who_chose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "user_id whose preference dominated (for fairness).",
+          "title": "Who Chose"
+        }
+      },
+      "required": [
+        "experience_id",
+        "title",
+        "happened"
+      ],
+      "title": "PastExperienceRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "members": {
+      "items": {
+        "$ref": "#/$defs/GroupMember"
+      },
+      "title": "Members",
+      "type": "array"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created At"
+    },
+    "history": {
+      "items": {
+        "$ref": "#/$defs/PastExperienceRef"
+      },
+      "title": "History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "group_id",
+    "name",
+    "members"
+  ],
+  "title": "GroupProfile",
+  "type": "object"
+}

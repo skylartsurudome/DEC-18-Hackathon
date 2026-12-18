@@ -1,0 +1,17 @@
+{
+  "experience_id": "exp_tahoe_winter_2027",
+  "reason": "All shortlisted windows exceed Sam's $200 cap with 2 nights.",
+  "required_duration": {
+    "min_hours": null,
+    "max_hours": null,
+    "min_nights": 1,
+    "max_nights": 3,
+    "preferred_nights": 2
+  },
+  "rejected_window_ids": [
+    "win_4fd6462706e2"
+  ],
+  "earliest_start": null,
+  "latest_end": null,
+  "must_include": []
+}

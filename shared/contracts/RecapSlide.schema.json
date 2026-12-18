@@ -1,0 +1,376 @@
+{
+  "$defs": {
+    "ApprovedQuote": {
+      "properties": {
+        "quote_id": {
+          "title": "Quote Id",
+          "type": "string"
+        },
+        "speaker_id": {
+          "title": "Speaker Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "said_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Said At"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context"
+        },
+        "source_message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Message Id"
+        },
+        "approved": {
+          "default": true,
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "quote_id",
+        "speaker_id",
+        "text"
+      ],
+      "title": "ApprovedQuote",
+      "type": "object"
+    },
+    "Evidence": {
+      "properties": {
+        "source_type": {
+          "enum": [
+            "chat_message",
+            "inspiration",
+            "profile",
+            "feedback",
+            "calendar",
+            "workload",
+            "media",
+            "itinerary",
+            "computed",
+            "external_agent"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact text excerpt; only from content the user authorized.",
+          "title": "Quote"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Palette": {
+      "properties": {
+        "background": {
+          "title": "Background",
+          "type": "string"
+        },
+        "foreground": {
+          "title": "Foreground",
+          "type": "string"
+        },
+        "accent": {
+          "title": "Accent",
+          "type": "string"
+        },
+        "secondary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Secondary"
+        }
+      },
+      "required": [
+        "background",
+        "foreground",
+        "accent"
+      ],
+      "title": "Palette",
+      "type": "object"
+    },
+    "RecapAward": {
+      "properties": {
+        "award_id": {
+          "title": "Award Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "recipient_id": {
+          "title": "Recipient Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "removable": {
+          "default": true,
+          "title": "Removable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "award_id",
+        "title",
+        "recipient_id",
+        "reason"
+      ],
+      "title": "RecapAward",
+      "type": "object"
+    },
+    "RecapStat": {
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "derived_from": {
+          "description": "How the number was computed from inputs. Required: no fabricated stats.",
+          "title": "Derived From",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value",
+        "derived_from"
+      ],
+      "title": "RecapStat",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "slide_id": {
+      "title": "Slide Id",
+      "type": "string"
+    },
+    "order": {
+      "title": "Order",
+      "type": "integer"
+    },
+    "kind": {
+      "enum": [
+        "opening",
+        "how_it_started",
+        "made_it_out",
+        "numbers",
+        "funniest_moment",
+        "quote",
+        "awards",
+        "expectations_vs_reality",
+        "highlight_reel",
+        "friendship",
+        "next_adventure",
+        "custom"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "subtitle": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subtitle"
+    },
+    "body": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Body"
+    },
+    "media_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Media Ids",
+      "type": "array"
+    },
+    "quote": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ApprovedQuote"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stats": {
+      "items": {
+        "$ref": "#/$defs/RecapStat"
+      },
+      "title": "Stats",
+      "type": "array"
+    },
+    "awards": {
+      "items": {
+        "$ref": "#/$defs/RecapAward"
+      },
+      "title": "Awards",
+      "type": "array"
+    },
+    "palette": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Palette"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "layout": {
+      "default": "full-bleed",
+      "title": "Layout",
+      "type": "string"
+    },
+    "duration_ms": {
+      "default": 5000,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "approved": {
+      "default": false,
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "removable": {
+      "default": true,
+      "title": "Removable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "slide_id",
+    "order",
+    "kind",
+    "title"
+  ],
+  "title": "RecapSlide",
+  "type": "object"
+}

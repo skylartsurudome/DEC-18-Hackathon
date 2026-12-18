@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "DateRange": {
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "DateRange",
+      "type": "object"
+    },
+    "DurationSpec": {
+      "description": "How long the experience lasts. Use hours for short events, nights for trips.",
+      "properties": {
+        "min_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Hours"
+        },
+        "max_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Hours"
+        },
+        "min_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Nights"
+        },
+        "max_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Nights"
+        },
+        "preferred_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Nights"
+        }
+      },
+      "title": "DurationSpec",
+      "type": "object"
+    },
+    "SchedulingConstraint": {
+      "description": "Privacy rule: ``public_reason`` is the only text other people may see.",
+      "properties": {
+        "constraint_id": {
+          "title": "Constraint Id",
+          "type": "string"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Id"
+        },
+        "kind": {
+          "enum": [
+            "busy",
+            "protected",
+            "preference",
+            "deadline",
+            "travel_buffer",
+            "sleep",
+            "blackout"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "hard": {
+          "default": true,
+          "title": "Hard",
+          "type": "boolean"
+        },
+        "public_reason": {
+          "default": "prior commitment",
+          "title": "Public Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "constraint_id",
+        "kind"
+      ],
+      "title": "SchedulingConstraint",
+      "type": "object"
+    }
+  },
+  "description": "SYNAPSE -> ORDINAL.",
+  "properties": {
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "participants": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Participants",
+      "type": "array"
+    },
+    "activity_type": {
+      "title": "Activity Type",
+      "type": "string"
+    },
+    "location_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Hint"
+    },
+    "duration": {
+      "$ref": "#/$defs/DurationSpec"
+    },
+    "search_range": {
+      "$ref": "#/$defs/DateRange"
+    },
+    "min_participants": {
+      "default": 1,
+      "title": "Min Participants",
+      "type": "integer"
+    },
+    "travel_minutes_each_way": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Travel Minutes Each Way"
+    },
+    "constraints": {
+      "items": {
+        "$ref": "#/$defs/SchedulingConstraint"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "preferred_days": {
+      "description": "e.g. ['fri','sat','sun'].",
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred Days",
+      "type": "array"
+    }
+  },
+  "required": [
+    "experience_id",
+    "group_id",
+    "participants",
+    "activity_type",
+    "duration",
+    "search_range"
+  ],
+  "title": "SchedulingRequest",
+  "type": "object"
+}

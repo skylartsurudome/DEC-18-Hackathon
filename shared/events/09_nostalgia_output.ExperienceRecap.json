@@ -1,0 +1,307 @@
+{
+  "recap_id": "rcp_ba20517a363b",
+  "experience_id": "exp_tahoe_winter_2027",
+  "group_id": "grp_the_group_chat",
+  "title": "Tahoe, finally.",
+  "slides": [
+    {
+      "slide_id": "sld_b23be231f9c8",
+      "order": 0,
+      "kind": "opening",
+      "title": "Your Lake Tahoe trip, remembered.",
+      "subtitle": "Jan 15–17 · 6 friends",
+      "body": null,
+      "media_ids": [
+        "med_01"
+      ],
+      "quote": null,
+      "stats": [],
+      "awards": [],
+      "palette": {
+        "background": "#0B0B10",
+        "foreground": "#FFFFFF",
+        "accent": "#FF5A36",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_306a1de8b940",
+      "order": 1,
+      "kind": "how_it_started",
+      "title": "“Bro are we ever actually going to Tahoe?”",
+      "subtitle": "Theo, Dec 18",
+      "body": null,
+      "media_ids": [],
+      "quote": null,
+      "stats": [],
+      "awards": [],
+      "palette": {
+        "background": "#FF5A36",
+        "foreground": "#0B0B10",
+        "accent": "#FFFFFF",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [
+        {
+          "source_type": "chat_message",
+          "source_id": "msg_025",
+          "quote": null,
+          "timestamp": null,
+          "weight": 1.0
+        }
+      ],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_bebbac3edef4",
+      "order": 2,
+      "kind": "made_it_out",
+      "title": "You made it out of the group chat.",
+      "subtitle": "153 days from the first TikTok to the trip.",
+      "body": null,
+      "media_ids": [],
+      "quote": null,
+      "stats": [
+        {
+          "label": "days from idea to trip",
+          "value": "153",
+          "unit": null,
+          "derived_from": "experience.start - planning_started_at"
+        }
+      ],
+      "awards": [],
+      "palette": {
+        "background": "#1E1B4B",
+        "foreground": "#FFFFFF",
+        "accent": "#A78BFA",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_9a319e51c4e9",
+      "order": 3,
+      "kind": "numbers",
+      "title": "By the numbers",
+      "subtitle": null,
+      "body": null,
+      "media_ids": [],
+      "quote": null,
+      "stats": [
+        {
+          "label": "nights together",
+          "value": "2",
+          "unit": null,
+          "derived_from": "end.date - start.date"
+        },
+        {
+          "label": "photos & videos",
+          "value": "14",
+          "unit": null,
+          "derived_from": "count(approved media)"
+        },
+        {
+          "label": "group messages",
+          "value": "11",
+          "unit": null,
+          "derived_from": "count(approved trip messages)"
+        },
+        {
+          "label": "miles",
+          "value": "380",
+          "unit": null,
+          "derived_from": "miles_traveled input"
+        }
+      ],
+      "awards": [],
+      "palette": {
+        "background": "#0B0B10",
+        "foreground": "#FFFFFF",
+        "accent": "#FF5A36",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_320aea512b2d",
+      "order": 4,
+      "kind": "funniest_moment",
+      "title": "WE MADE IT OUT OF THE GROUP CHAT",
+      "subtitle": "5 reactions",
+      "body": null,
+      "media_ids": [],
+      "quote": null,
+      "stats": [],
+      "awards": [],
+      "palette": {
+        "background": "#FF5A36",
+        "foreground": "#0B0B10",
+        "accent": "#FFFFFF",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [
+        {
+          "source_type": "chat_message",
+          "source_id": "tmsg_03",
+          "quote": null,
+          "timestamp": null,
+          "weight": 1.0
+        }
+      ],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_0fcf5d81f949",
+      "order": 5,
+      "kind": "quote",
+      "title": "Quote of the trip",
+      "subtitle": "Leo",
+      "body": null,
+      "media_ids": [],
+      "quote": {
+        "quote_id": "q_02",
+        "speaker_id": "usr_leo",
+        "text": "6 alarms. zero survivors. including me",
+        "said_at": "2027-01-16T09:02:00-08:00",
+        "context": null,
+        "source_message_id": "tmsg_05",
+        "approved": true
+      },
+      "stats": [],
+      "awards": [],
+      "palette": {
+        "background": "#1E1B4B",
+        "foreground": "#FFFFFF",
+        "accent": "#A78BFA",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_020fc44d45ac",
+      "order": 6,
+      "kind": "awards",
+      "title": "The awards",
+      "subtitle": null,
+      "body": null,
+      "media_ids": [],
+      "quote": null,
+      "stats": [],
+      "awards": [
+        {
+          "award_id": "award_photographer",
+          "title": "The Designated Photographer",
+          "recipient_id": "usr_leo",
+          "reason": "Contributed 4 of 14 photos and videos.",
+          "evidence": [],
+          "removable": true
+        }
+      ],
+      "palette": {
+        "background": "#0B0B10",
+        "foreground": "#FFFFFF",
+        "accent": "#FF5A36",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_d8b260821d22",
+      "order": 7,
+      "kind": "friendship",
+      "title": "Same time next year?",
+      "subtitle": null,
+      "body": null,
+      "media_ids": [
+        "med_13"
+      ],
+      "quote": null,
+      "stats": [],
+      "awards": [],
+      "palette": {
+        "background": "#FF5A36",
+        "foreground": "#0B0B10",
+        "accent": "#FFFFFF",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    },
+    {
+      "slide_id": "sld_c493d3cfd04a",
+      "order": 8,
+      "kind": "next_adventure",
+      "title": "Where are we going next?",
+      "subtitle": null,
+      "body": null,
+      "media_ids": [],
+      "quote": null,
+      "stats": [],
+      "awards": [],
+      "palette": {
+        "background": "#1E1B4B",
+        "foreground": "#FFFFFF",
+        "accent": "#A78BFA",
+        "secondary": null
+      },
+      "layout": "full-bleed",
+      "duration_ms": 5000,
+      "evidence": [],
+      "approved": false,
+      "removable": true
+    }
+  ],
+  "visibility": "private",
+  "share_url": null,
+  "generated_at": "2026-12-18T21:11:54.753433Z",
+  "provenance": {
+    "mode": "mock",
+    "sources": [
+      {
+        "name": "experience memory input",
+        "kind": "user",
+        "url": null,
+        "creator": null,
+        "agent_address": null,
+        "retrieved_at": null,
+        "is_mock": false
+      }
+    ],
+    "generated_by": "nostalgia-baseline@0.1.0",
+    "generated_at": "2026-12-18T21:11:54.753423Z",
+    "contract_version": "1.0.0",
+    "notes": [
+      "Baseline recap engine; replace with the full Nostalgia engine."
+    ]
+  }
+}

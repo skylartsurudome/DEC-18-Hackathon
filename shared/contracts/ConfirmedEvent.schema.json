@@ -1,0 +1,864 @@
+{
+  "$defs": {
+    "Accommodation": {
+      "properties": {
+        "listing_id": {
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "nights": {
+          "title": "Nights",
+          "type": "integer"
+        },
+        "capacity": {
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "bedrooms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bedrooms"
+        },
+        "price_per_night": {
+          "title": "Price Per Night",
+          "type": "number"
+        },
+        "fees": {
+          "default": 0,
+          "title": "Fees",
+          "type": "number"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Url"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "listing_id",
+        "name",
+        "location",
+        "nights",
+        "capacity",
+        "price_per_night"
+      ],
+      "title": "Accommodation",
+      "type": "object"
+    },
+    "ActivitySlot": {
+      "properties": {
+        "activity_id": {
+          "title": "Activity Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cost_per_person": {
+          "default": 0,
+          "title": "Cost Per Person",
+          "type": "number"
+        },
+        "optional": {
+          "default": false,
+          "title": "Optional",
+          "type": "boolean"
+        },
+        "weather_sensitive": {
+          "default": false,
+          "title": "Weather Sensitive",
+          "type": "boolean"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Participants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "activity_id",
+        "name",
+        "category",
+        "start",
+        "end"
+      ],
+      "title": "ActivitySlot",
+      "type": "object"
+    },
+    "CandidateScore": {
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "feasible": {
+          "title": "Feasible",
+          "type": "boolean"
+        },
+        "rejected_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejected Reason"
+        },
+        "total": {
+          "default": 0,
+          "title": "Total",
+          "type": "number"
+        },
+        "components": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Components",
+          "type": "object"
+        },
+        "cost_per_person": {
+          "default": 0,
+          "title": "Cost Per Person",
+          "type": "number"
+        },
+        "satisfaction": {
+          "default": 0,
+          "title": "Satisfaction",
+          "type": "number"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "feasible"
+      ],
+      "title": "CandidateScore",
+      "type": "object"
+    },
+    "ExpenseBreakdown": {
+      "properties": {
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ExpenseItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "per_person": {
+          "title": "Per Person",
+          "type": "number"
+        },
+        "per_member": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Per Member",
+          "type": "object"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "per_person"
+      ],
+      "title": "ExpenseBreakdown",
+      "type": "object"
+    },
+    "ExpenseItem": {
+      "properties": {
+        "category": {
+          "enum": [
+            "lodging",
+            "transport",
+            "fuel",
+            "tickets",
+            "rentals",
+            "food",
+            "activities",
+            "parking",
+            "fees",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "split_among": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Split Among",
+          "type": "array"
+        },
+        "per_person": {
+          "title": "Per Person",
+          "type": "number"
+        },
+        "estimated": {
+          "default": true,
+          "title": "Estimated",
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "category",
+        "label",
+        "total",
+        "split_among",
+        "per_person"
+      ],
+      "title": "ExpenseItem",
+      "type": "object"
+    },
+    "ExperienceCandidate": {
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "experience_id": {
+          "title": "Experience Id",
+          "type": "string"
+        },
+        "destination": {
+          "$ref": "#/$defs/Location"
+        },
+        "window_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window Id"
+        },
+        "start": {
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "title": "End",
+          "type": "string"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "transport": {
+          "$ref": "#/$defs/TransportPlan"
+        },
+        "accommodation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Accommodation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "activities": {
+          "items": {
+            "$ref": "#/$defs/ActivitySlot"
+          },
+          "title": "Activities",
+          "type": "array"
+        },
+        "meals": {
+          "items": {
+            "$ref": "#/$defs/MealPlan"
+          },
+          "title": "Meals",
+          "type": "array"
+        },
+        "expenses": {
+          "$ref": "#/$defs/ExpenseBreakdown"
+        },
+        "features": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Raw computed features used by scoring.",
+          "title": "Features",
+          "type": "object"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "experience_id",
+        "destination",
+        "start",
+        "end",
+        "participants",
+        "transport",
+        "expenses"
+      ],
+      "title": "ExperienceCandidate",
+      "type": "object"
+    },
+    "Location": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "MealPlan": {
+      "properties": {
+        "meal_id": {
+          "title": "Meal Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "restaurant",
+            "groceries",
+            "takeout",
+            "packed"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "venue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Venue"
+        },
+        "cost_per_person": {
+          "default": 0,
+          "title": "Cost Per Person",
+          "type": "number"
+        }
+      },
+      "required": [
+        "meal_id",
+        "label",
+        "at",
+        "style"
+      ],
+      "title": "MealPlan",
+      "type": "object"
+    },
+    "RankedExperience": {
+      "properties": {
+        "label": {
+          "enum": [
+            "best_overall",
+            "best_value",
+            "most_memorable"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "candidate": {
+          "$ref": "#/$defs/ExperienceCandidate"
+        },
+        "score": {
+          "$ref": "#/$defs/CandidateScore"
+        },
+        "headline": {
+          "title": "Headline",
+          "type": "string"
+        },
+        "why_selected": {
+          "title": "Why Selected",
+          "type": "string"
+        },
+        "computed_comparisons": {
+          "description": "Every number must come from candidate data.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Computed Comparisons",
+          "type": "array"
+        },
+        "tradeoffs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tradeoffs",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "backup_plans": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Backup Plans",
+          "type": "array"
+        },
+        "reservation_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reservation Requirements",
+          "type": "array"
+        },
+        "weather": {
+          "items": {
+            "$ref": "#/$defs/WeatherSummary"
+          },
+          "title": "Weather",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "rank",
+        "candidate",
+        "score",
+        "headline",
+        "why_selected"
+      ],
+      "title": "RankedExperience",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "name": {
+          "description": "Human-readable source name, e.g. 'tahoe fixture', 'Open-Meteo', 'weather agent'.",
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "fixture",
+            "api",
+            "agent",
+            "llm",
+            "user",
+            "computed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For external marketplace agents: the creator/team name.",
+          "title": "Creator"
+        },
+        "agent_address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Address"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "is_mock": {
+          "default": false,
+          "title": "Is Mock",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "TransportPlan": {
+      "properties": {
+        "mode": {
+          "enum": [
+            "car",
+            "multi_car",
+            "rental",
+            "train",
+            "bus",
+            "flight",
+            "rideshare",
+            "walk",
+            "mixed"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "vehicles": {
+          "description": "e.g. ['Theo's Outback (5 seats)', 'rental SUV'].",
+          "items": {
+            "type": "string"
+          },
+          "title": "Vehicles",
+          "type": "array"
+        },
+        "drivers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Drivers",
+          "type": "array"
+        },
+        "depart_at": {
+          "format": "date-time",
+          "title": "Depart At",
+          "type": "string"
+        },
+        "return_at": {
+          "format": "date-time",
+          "title": "Return At",
+          "type": "string"
+        },
+        "travel_minutes_each_way": {
+          "title": "Travel Minutes Each Way",
+          "type": "integer"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "depart_at",
+        "return_at",
+        "travel_minutes_each_way"
+      ],
+      "title": "TransportPlan",
+      "type": "object"
+    },
+    "WeatherSummary": {
+      "properties": {
+        "day": {
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "high_f": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High F"
+        },
+        "low_f": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low F"
+        },
+        "snow_in": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snow In"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "day",
+        "summary",
+        "source"
+      ],
+      "title": "WeatherSummary",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "plan": {
+      "$ref": "#/$defs/RankedExperience"
+    },
+    "attendees": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Attendees",
+      "type": "array"
+    },
+    "expenses": {
+      "$ref": "#/$defs/ExpenseBreakdown"
+    },
+    "confirmed_at": {
+      "format": "date-time",
+      "title": "Confirmed At",
+      "type": "string"
+    },
+    "calendar_ics": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calendar Ics"
+    }
+  },
+  "required": [
+    "event_id",
+    "experience_id",
+    "group_id",
+    "title",
+    "plan",
+    "attendees",
+    "expenses",
+    "confirmed_at"
+  ],
+  "title": "ConfirmedEvent",
+  "type": "object"
+}

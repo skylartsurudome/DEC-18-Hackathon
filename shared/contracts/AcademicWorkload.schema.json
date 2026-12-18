@@ -1,0 +1,92 @@
+{
+  "properties": {
+    "workload_id": {
+      "title": "Workload Id",
+      "type": "string"
+    },
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "course": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Course"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "exam",
+        "assignment",
+        "project",
+        "reading",
+        "study",
+        "work_shift",
+        "other"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "due_at": {
+      "format": "date-time",
+      "title": "Due At",
+      "type": "string"
+    },
+    "estimated_hours": {
+      "minimum": 0,
+      "title": "Estimated Hours",
+      "type": "number"
+    },
+    "estimate_source": {
+      "default": "heuristic",
+      "enum": [
+        "user",
+        "history",
+        "heuristic",
+        "llm"
+      ],
+      "title": "Estimate Source",
+      "type": "string"
+    },
+    "confidence": {
+      "default": 0.5,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "remaining_fraction": {
+      "default": 1.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Remaining Fraction",
+      "type": "number"
+    },
+    "confirmed": {
+      "default": false,
+      "description": "True = user confirmed; False = Ordinal's estimate.",
+      "title": "Confirmed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "workload_id",
+    "user_id",
+    "title",
+    "kind",
+    "due_at",
+    "estimated_hours"
+  ],
+  "title": "AcademicWorkload",
+  "type": "object"
+}

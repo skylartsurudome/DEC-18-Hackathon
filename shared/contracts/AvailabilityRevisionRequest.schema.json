@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "DurationSpec": {
+      "description": "How long the experience lasts. Use hours for short events, nights for trips.",
+      "properties": {
+        "min_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Hours"
+        },
+        "max_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Hours"
+        },
+        "min_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Nights"
+        },
+        "max_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Nights"
+        },
+        "preferred_nights": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Nights"
+        }
+      },
+      "title": "DurationSpec",
+      "type": "object"
+    }
+  },
+  "description": "ATLAS -> ORDINAL when every window is infeasible for the plan.",
+  "properties": {
+    "experience_id": {
+      "title": "Experience Id",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "required_duration": {
+      "$ref": "#/$defs/DurationSpec"
+    },
+    "rejected_window_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rejected Window Ids",
+      "type": "array"
+    },
+    "earliest_start": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Earliest Start"
+    },
+    "latest_end": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest End"
+    },
+    "must_include": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Must Include",
+      "type": "array"
+    }
+  },
+  "required": [
+    "experience_id",
+    "reason",
+    "required_duration"
+  ],
+  "title": "AvailabilityRevisionRequest",
+  "type": "object"
+}

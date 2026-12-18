@@ -1,0 +1,179 @@
+[
+  {
+    "item_id": "insp_01",
+    "shared_by": "usr_maya",
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@example/video/0000000001",
+    "caption": "this glass a-frame in Kings Beach has a hot tub facing the lake 😭 #tahoe #cabin",
+    "transcript": null,
+    "tags": [
+      "cabin",
+      "glass_cabin",
+      "hot_tub",
+      "lake_view",
+      "winter"
+    ],
+    "location_hint": "Kings Beach, Lake Tahoe",
+    "shared_at": "2026-08-14T22:05:00-07:00",
+    "reactions": [
+      {
+        "user_id": "usr_priya",
+        "emoji": "😍"
+      },
+      {
+        "user_id": "usr_sam",
+        "emoji": "😍"
+      },
+      {
+        "user_id": "usr_leo",
+        "emoji": "🔥"
+      }
+    ]
+  },
+  {
+    "item_id": "insp_02",
+    "shared_by": "usr_theo",
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@example/video/0000000002",
+    "caption": "first chair at Heavenly after a 2ft dump. POV: you called in sick",
+    "transcript": null,
+    "tags": [
+      "snowboarding",
+      "skiing",
+      "powder",
+      "heavenly"
+    ],
+    "location_hint": "Heavenly, South Lake Tahoe",
+    "shared_at": "2026-09-03T19:40:00-07:00",
+    "reactions": [
+      {
+        "user_id": "usr_jordan",
+        "emoji": "🔥"
+      },
+      {
+        "user_id": "usr_maya",
+        "emoji": "🔥"
+      }
+    ]
+  },
+  {
+    "item_id": "insp_03",
+    "shared_by": "usr_leo",
+    "platform": "instagram",
+    "url": "https://www.instagram.com/reel/EXAMPLE003/",
+    "caption": "Emerald Bay sunrise in fresh snow. worth the 5am alarm",
+    "transcript": null,
+    "tags": [
+      "photography",
+      "sunrise",
+      "emerald_bay",
+      "snowshoeing"
+    ],
+    "location_hint": "Emerald Bay State Park",
+    "shared_at": "2026-10-02T08:15:00-07:00",
+    "reactions": [
+      {
+        "user_id": "usr_maya",
+        "emoji": "😍"
+      },
+      {
+        "user_id": "usr_priya",
+        "emoji": "👀"
+      }
+    ]
+  },
+  {
+    "item_id": "insp_04",
+    "shared_by": "usr_priya",
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@example/video/0000000004",
+    "caption": "sledding + hot cocoa + cabin board games = perfect winter weekend",
+    "transcript": null,
+    "tags": [
+      "sledding",
+      "cozy_cabin",
+      "board_games",
+      "hot_cocoa"
+    ],
+    "location_hint": "Lake Tahoe",
+    "shared_at": "2026-10-20T21:30:00-07:00",
+    "reactions": [
+      {
+        "user_id": "usr_sam",
+        "emoji": "❤️"
+      },
+      {
+        "user_id": "usr_maya",
+        "emoji": "❤️"
+      }
+    ]
+  },
+  {
+    "item_id": "insp_05",
+    "shared_by": "usr_sam",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=EXAMPLE0005",
+    "caption": "Lake Tahoe on a budget: a whole weekend for under $200",
+    "transcript": "split a cabin, cook dinners, Sierra-at-Tahoe lift tickets are way cheaper than Heavenly, sledding is free, carpool and split gas",
+    "tags": [
+      "budget",
+      "groceries",
+      "carpool",
+      "sierra_at_tahoe"
+    ],
+    "location_hint": "South Lake Tahoe",
+    "shared_at": "2026-11-05T17:12:00-08:00",
+    "reactions": [
+      {
+        "user_id": "usr_jordan",
+        "emoji": "👍"
+      },
+      {
+        "user_id": "usr_priya",
+        "emoji": "👍"
+      }
+    ]
+  },
+  {
+    "item_id": "insp_06",
+    "shared_by": "usr_jordan",
+    "platform": "web",
+    "url": "https://example.com/base-camp-pizza-south-lake",
+    "caption": "Base Camp Pizza in South Lake. the reviews are insane",
+    "transcript": null,
+    "tags": [
+      "pizza",
+      "restaurant",
+      "south_lake"
+    ],
+    "location_hint": "South Lake Tahoe",
+    "shared_at": "2026-11-22T23:03:00-08:00",
+    "reactions": [
+      {
+        "user_id": "usr_theo",
+        "emoji": "🍕"
+      }
+    ]
+  },
+  {
+    "item_id": "insp_07",
+    "shared_by": "usr_maya",
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@example/video/0000000007",
+    "caption": "Yosemite tunnel view in winter is unreal",
+    "transcript": null,
+    "tags": [
+      "yosemite",
+      "hiking",
+      "photography"
+    ],
+    "location_hint": "Yosemite National Park",
+    "shared_at": "2026-09-18T20:00:00-07:00",
+    "reactions": [
+      {
+        "user_id": "usr_leo",
+        "emoji": "🔥"
+      }
+    ]
+  }
+]

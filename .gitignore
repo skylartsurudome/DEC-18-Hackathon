@@ -1,0 +1,44 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+token*.json
+client_secret*.json
+service-account*.json
+.agent-seeds*
+
+# --- python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- runtime ---
+.logs/
+*.log
+agent_data/
+*_data.json
+.uagents/
+
+# --- media produced locally (real photos stay out of git unless explicitly approved) ---
+agents/nostalgia/output/
+media/private/
+exports/
+
+# --- node / frontend ---
+node_modules/
+.next/
+out/
+
+# --- os / editors ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

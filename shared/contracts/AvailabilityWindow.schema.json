@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "ParticipantConflict": {
+      "properties": {
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "public_reason": {
+          "title": "Public Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "public_reason"
+      ],
+      "title": "ParticipantConflict",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "window_id": {
+      "title": "Window Id",
+      "type": "string"
+    },
+    "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date-time",
+      "title": "End",
+      "type": "string"
+    },
+    "rank": {
+      "title": "Rank",
+      "type": "integer"
+    },
+    "participants_available": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Participants Available",
+      "type": "array"
+    },
+    "participants_unavailable": {
+      "items": {
+        "$ref": "#/$defs/ParticipantConflict"
+      },
+      "title": "Participants Unavailable",
+      "type": "array"
+    },
+    "feasibility_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Feasibility Score",
+      "type": "number"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "protected_time_respected": {
+      "description": "Public descriptions only.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Protected Time Respected",
+      "type": "array"
+    },
+    "travel_buffer_minutes": {
+      "default": 0,
+      "title": "Travel Buffer Minutes",
+      "type": "integer"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "window_id",
+    "start",
+    "end",
+    "rank",
+    "participants_available",
+    "feasibility_score",
+    "confidence",
+    "explanation"
+  ],
+  "title": "AvailabilityWindow",
+  "type": "object"
+}
