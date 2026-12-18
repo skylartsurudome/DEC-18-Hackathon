@@ -104,6 +104,16 @@ def insights_payload(payload: dict) -> dict:
         inp, _ = input_for_request(SchedulingRequest.model_validate(payload["request"]))
     else:
         inp = demo_input()
+    overrides = payload.get("overrides") or {}
+    if overrides:  # "tap to edit the estimate": a user-confirmed number replaces Ordinal's guess
+        wls = []
+        for w in inp.workloads:
+            h = overrides.get(w.workload_id)
+            if h is not None:
+                w = w.model_copy(update={"estimated_hours": max(0.0, min(40.0, float(h))), "estimate_source": "user",
+                                         "confirmed": True, "remaining_fraction": 1.0})
+            wls.append(w)
+        inp = inp.model_copy(update={"workloads": wls})
     first = date.fromisoformat(payload["first"]) if payload.get("first") else date(2027, 1, 15)
     last = date.fromisoformat(payload["last"]) if payload.get("last") else first + timedelta(days=3)
     focus_day = date.fromisoformat(payload["focus_day"]) if payload.get("focus_day") else None

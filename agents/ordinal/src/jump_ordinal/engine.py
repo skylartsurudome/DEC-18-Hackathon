@@ -217,7 +217,15 @@ def insights(inp: OrdinalInput, first: date, last: date, focus_user: Optional[st
                 best = (gap, p["user_id"], d)
     if best:
         reveal = {"user_id": best[1], **best[2]}
-    out = {"first": first.isoformat(), "last": last.isoformat(), "timezone": tz, "people": people, "reveal": reveal}
+    from .negotiation.personal_agent import personal_address
+    agents = {}
+    for uid in req.participants:
+        try:
+            agents[uid] = personal_address(uid)  # public addresses of the personal agents (not secrets)
+        except Exception:  # pragma: no cover
+            pass
+    out = {"first": first.isoformat(), "last": last.isoformat(), "timezone": tz, "people": people, "reveal": reveal,
+           "agents": agents}
     privacy.assert_no_leaks(out, private_strings(inp))
     return out
 
