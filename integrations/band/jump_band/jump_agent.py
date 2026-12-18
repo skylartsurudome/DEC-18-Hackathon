@@ -33,19 +33,22 @@ class JumpAdapter(SimpleAdapter):
                          is_session_bootstrap, room_id):
         raw = list(getattr(history, "raw", None) or [])
         rows = [h for h in raw if isinstance(h, dict)]
-        rows.append({"content": msg.content, "sender_name": msg.sender_name, "sender_type": msg.sender_type,
-                     "message_type": "text"})
+        if not rows or rows[-1].get("content") != msg.content:  # history may already hold this message
+            rows.append({"content": msg.content, "sender_name": msg.sender_name, "sender_type": msg.sender_type,
+                         "message_type": "text"})
         text = (msg.content or "").lower()
         if not any(t in text for t in TRIGGERS):
             await tools.send_message("Hi! I'm Jump. Mention me with something like "
-                                     "'@Jump plan our Tahoe trip' and I'll turn this chat into a real plan.")
+                                     "'@Jump plan our Tahoe trip' and I'll turn this chat into a real plan.",
+                                     mentions=[msg.sender_id])
             return
         try:
             reply = await asyncio.to_thread(plan_from_chat, rows, room_id)
         except Exception as exc:  # never crash the agent on a bad turn
             logger.exception("planning failed")
             reply = f"I hit a snag planning this ({type(exc).__name__}). Try again in a moment."
-        await tools.send_message(reply)
+        # BAND requires at least one mention per message: reply to whoever asked.
+        await tools.send_message(reply, mentions=[msg.sender_id])
 
 
 async def main() -> None:

@@ -12,12 +12,10 @@ python -c "import sys; sys.path.insert(0,'integrations/band/jump_band'); from pl
 print(plan_from_chat([{'sender_name':'Maya','content':'we need to go to tahoe and ski'},{'sender_name':'Sam','content':'down if cheap'}]))"
 ```
 
-## tom-jerry/: BAND onboarding pair (status: blocked by a name conflict)
-The official bootstrap (https://github.com/band-ai/add-band/blob/main/claude/bootstrap-prompt.md) was followed
-with the Claude Agent SDK adapter. Registering "Tom" returned HTTP 422 "name has already been taken", so the account
-already has a Tom. No new agents were created, deleted or renamed.
-
-To finish on a Mac (Claude Code installed and logged in):
-1. Open app.band.ai -> Agents. If Tom and Jerry exist and you still have their keys from the earlier run, use that project.
-2. Otherwise paste the bootstrap instructions into Claude Code with your BAND user key and ask it to use the names
-   "Tom (Jump)" and "Jerry (Jump)" (the bootstrap's register step reads `BAND_AGENT_NAME`).
+## tom-jerry/: BAND onboarding pair (status: verified)
+Followed https://github.com/band-ai/add-band/blob/main/claude/bootstrap-prompt.md with the Claude Agent SDK adapter.
+"Tom" was already taken on the account, so the pair is **Tom (Jump)** / **Jerry (Jump)** (prompts get those names).
+Tom passed BAND's `verify_agent_reply.py` check. `claude-agent-sdk==0.2.195` is pinned (band-sdk 9.3.1 imports an
+internal that newer releases removed). Run: `cd integrations/band/tom-jerry && uv sync && uv run python tom_agent.py`
+(and `jerry_agent.py` in a second terminal). Needs `agent_config.yaml` (gitignored) and Claude Code logged in.
+Then on app.band.ai: Chats -> new chat -> add **Tom (Jump)** -> `@Tom (Jump) catch jerry`.

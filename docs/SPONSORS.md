@@ -8,7 +8,7 @@
 | Sponsor | What it gives us | Status in this repo | Owner / where it plugs in |
 |---|---|---|---|
 | **Shelled AI** | Shelled AI Challenge ($500 Shelled credits + $100 Amazon card); free $100 tokens; keyless MCPs | `integrations/shelled/simulations.py` tested live (Monte Carlo + optimization) | Atlas (risk simulation), Nostalgia (music/voice MCPs), integration (live link) |
-| **BAND** | Agent-to-agent chat platform (BAND A2A track) | Jump-on-BAND agent built + tested offline (`integrations/band/jump_band/`); Tom & Jerry blocked: name "Tom" already taken on the account | Integration; Synapse/Ordinal get real group chats |
+| **BAND** | Agent-to-agent chat platform (BAND A2A track) | **Verified live (Dec 18, ~2 PM PT):** Tom (Jump) + Jerry (Jump) registered and Tom passed BAND's reply check; **Jump** agent registered and replied in a real BAND room with an Atlas plan (`check_jump.py`). Processes ran in the cloud session: re-run on a Mac to keep them online | Integration; Synapse/Ordinal get real group chats |
 | **Runware** | Fast, cheap image/video generation ($50 credits) | Client + asset generator written and dry-run tested; **not run: needs your API key** | Atlas covers, Nostalgia backgrounds/badges/intro video |
 | **Finch** | Agent/Task/Skill marketplace (Finch Skills track) | Official skill installed at `.claude/skills/finch-market/`; wallet/CLI setup **intentionally not done here** (cloud container can't keep a wallet) | Do on a Mac; publish Jump agents/skill |
 
@@ -51,10 +51,14 @@ Submission must include a **public Shelled preview or deployed URL** a stranger 
   uv sync && uv run python jump_agent.py
   ```
   Then on app.band.ai: Chats -> new chat -> add the **Jump** agent -> type `@Jump plan our tahoe ski trip`.
-- **Tom & Jerry onboarding**: registration stopped with HTTP 422 "name has already been taken". Your BAND
-  account already has an agent named Tom, probably from an earlier attempt. Its key can't be recovered. Either use
-  the existing pair if you already have them running, or register a new pair with different names (see
-  `integrations/band/README.md`).
+- **Tom & Jerry onboarding** (`integrations/band/tom-jerry/`): the account already had a "Tom", so the pair was
+  registered as **Tom (Jump)** and **Jerry (Jump)** (Claude Agent SDK adapter, uses `claude login`). Tom passed BAND's
+  official reply check. `claude-agent-sdk` is pinned to 0.2.195 because band-sdk 9.3.1 breaks with newer releases.
+- Agent keys live only in gitignored `agent_config.yaml` files inside the cloud session that created them. To run
+  these agents on a Mac, either copy those files over (ask the lead session to show them) or register again with new
+  names. Never commit them.
+- Live check for Jump (creates a temporary room, posts a pasted group chat, waits for the plan):
+  `BAND_USER_API_KEY=... uv run python check_jump.py` (`KEEP_ROOM=1` keeps the room for a demo screenshot).
 
 ## Runware ($50 credits)
 

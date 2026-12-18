@@ -31,6 +31,7 @@ from jump_shared.contracts import (  # noqa: E402
 )
 from jump_shared.ids import stable_id  # noqa: E402
 
+_LINE = re.compile(r"^([A-Z][\w .'-]{0,30}):\s+(.+)$")
 AGENT_PORTS = {"synapse": 8101, "ordinal": 8102, "atlas": 8103}
 
 
@@ -42,9 +43,21 @@ def build_synapse_input(history: Iterable[dict[str, Any]], room_id: str, today: 
     """Map BAND history dicts (role, content, sender_name, sender_type, message_type) to Jump contracts."""
     msgs, members = [], {}
     now = datetime.now(timezone.utc)
-    rows = [h for h in history if (h.get("content") or "").strip()
-            and h.get("message_type", "text") in ("text", "message", None)
-            and (h.get("sender_type") or "").lower() != "agent"]
+    rows = []
+    for h in history:
+        content = (h.get("content") or "").strip()
+        if not content or h.get("message_type", "text") not in ("text", "message", None) \
+                or (h.get("sender_type") or "").lower() == "agent":
+            continue
+        # A pasted chat log ("Maya: ...\nSam: ...") becomes one message per line and speaker.
+        pasted = [m for m in (_LINE.match(line.strip()) for line in content.splitlines()) if m]
+        if len(pasted) >= 2:
+            first = content.splitlines()[0].strip()
+            if not _LINE.match(first):
+                rows.append({**h, "content": re.sub(r"@\S+\s*", "", first)})
+            rows += [{"sender_name": m.group(1), "content": m.group(2), "sender_type": "user"} for m in pasted]
+        else:
+            rows.append(h)
     group_id = stable_id("group", room_id)
     for i, h in enumerate(rows):
         name = h.get("sender_name") or h.get("role") or "Someone"
