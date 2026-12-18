@@ -59,6 +59,11 @@ class MemberAnalysis(Contract):
 
 class MessageInsight(Contract):
     message_id: str
+    sender_id: str = ""
+    sent_at: Optional[datetime] = None
+    text: str = ""
+    reactions: list[str] = Field(default_factory=list)
+    inspiration: Optional[str] = Field(None, description="Caption of a post shared with this message, if any.")
     intent: str
     options: dict[str, float] = Field(default_factory=dict)
     destinations: list[str] = Field(default_factory=list)
@@ -378,9 +383,13 @@ def analyze(inp: SynapseInput, is_sample: bool = False, use_llm: bool = True) ->
         experience_id=experience_id, brief=brief,
         members=[_member_analysis(u, names[u], stances[u], M, best, ex, hard.get(u), soft.get(u), budget_ev.get(u),
                                   member_notes.get(u, [])) for u in member_ids],
-        messages=[MessageInsight(message_id=m.message_id, intent=m.intent, options=m.options,
-                                 destinations=m.destinations, is_trigger=bool(trigger and m.message_id == trigger.message_id))
-                  for m in ex.messages],
+        messages=[MessageInsight(message_id=m.message_id, sender_id=raw.sender_id, sent_at=raw.sent_at, text=raw.text,
+                                 reactions=[r.emoji for r in raw.reactions],
+                                 inspiration=next((f"{i.platform}: {i.caption or i.url}" for i in inp.inspirations
+                                                   if i.item_id in raw.inspiration_ids), None),
+                                 intent=m.intent, options=m.options, destinations=m.destinations,
+                                 is_trigger=bool(trigger and m.message_id == trigger.message_id))
+                  for m, raw in zip(ex.messages, msgs)],
         alternatives=_alternatives(res),
         plan_history=history_notes,
         nash_welfare=res.nash if res else 0.0,

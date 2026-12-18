@@ -1,0 +1,2436 @@
+{
+ "experience_id": "exp_tahoe_winter_2027",
+ "brief": {
+  "experience_id": "exp_tahoe_winter_2027",
+  "group_id": "grp_the_group_chat",
+  "title": "Lake Tahoe: cozy cabin + scenic photo spots weekend",
+  "intent": {
+   "intent_id": "int_ba20517a363b",
+   "experience_id": "exp_tahoe_winter_2027",
+   "group_id": "grp_the_group_chat",
+   "trigger_message_id": "msg_025",
+   "raw_text": "Bro are we ever actually going to Tahoe?",
+   "detected_at": "2026-12-18T22:05:58.622649Z",
+   "activity_type": "ski_trip",
+   "destination_hint": "Lake Tahoe",
+   "intent_strength": "strong",
+   "confidence": 0.95,
+   "is_actionable": true
+  },
+  "participants": [
+   "usr_maya",
+   "usr_theo",
+   "usr_priya",
+   "usr_jordan",
+   "usr_sam",
+   "usr_leo"
+  ],
+  "activity_categories": [
+   {
+    "option_id": "cat_cozy_cabin",
+    "label": "cozy_cabin",
+    "score": 0.755,
+    "supporters": [
+     "usr_maya",
+     "usr_priya",
+     "usr_sam"
+    ],
+    "detractors": [],
+    "evidence": [
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_002",
+      "quote": "like actually. a glass cabin in the snow?? bro this would be so sick",
+      "timestamp": "2026-08-14T22:06:00-07:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_001",
+      "quote": "😍 on: WE NEED TO GO HERE",
+      "timestamp": "2026-08-14T22:05:00-07:00",
+      "weight": 0.15
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_001",
+      "quote": "😍 on: WE NEED TO GO HERE",
+      "timestamp": "2026-08-14T22:05:00-07:00",
+      "weight": 0.15
+     }
+    ],
+    "why": "core in the recommended bundle; 3 supporter(s), 0 against"
+   },
+   {
+    "option_id": "cat_photography",
+    "label": "photography",
+    "score": 0.612,
+    "supporters": [
+     "usr_maya",
+     "usr_leo"
+    ],
+    "detractors": [],
+    "evidence": [
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_015",
+      "quote": "😍 on: if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+      "timestamp": "2026-10-02T08:15:00-07:00",
+      "weight": 0.15
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_008",
+      "quote": "🔥 on: or yosemite?? look at this",
+      "timestamp": "2026-09-18T20:00:00-07:00",
+      "weight": 0.15
+     }
+    ],
+    "why": "core in the recommended bundle; 2 supporter(s), 0 against"
+   },
+   {
+    "option_id": "cat_skiing",
+    "label": "skiing",
+    "score": 0.653,
+    "supporters": [
+     "usr_maya",
+     "usr_theo",
+     "usr_jordan"
+    ],
+    "detractors": [
+     "usr_priya"
+    ],
+    "evidence": [
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_004",
+      "quote": "ok skiing + that cabin. winter trip. who's in",
+      "timestamp": "2026-09-03T19:41:00-07:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_004",
+      "quote": "👍 on: ok skiing + that cabin. winter trip. who's in",
+      "timestamp": "2026-09-03T19:41:00-07:00",
+      "weight": 0.15
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_005",
+      "quote": "🔥 on: this is the energy we need this winter",
+      "timestamp": "2026-09-03T19:40:00-07:00",
+      "weight": 0.15
+     }
+    ],
+    "why": "optional in the recommended bundle; 3 supporter(s), 1 against"
+   },
+   {
+    "option_id": "cat_board_games",
+    "label": "board_games",
+    "score": 0.608,
+    "supporters": [
+     "usr_priya",
+     "usr_sam"
+    ],
+    "detractors": [],
+    "evidence": [
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_034",
+      "quote": "❤️ on: cabin + board games + we cook = cheap and elite",
+      "timestamp": "2026-12-18T13:25:00-08:00",
+      "weight": 0.15
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_010",
+      "quote": "❤️ on: this is literally all I want from life",
+      "timestamp": "2026-10-20T21:30:00-07:00",
+      "weight": 0.15
+     }
+    ],
+    "why": "optional in the recommended bundle; 2 supporter(s), 0 against"
+   }
+  ],
+  "destination_candidates": [
+   {
+    "name": "Lake Tahoe",
+    "region": "California / Nevada",
+    "score": 1.0,
+    "why": "13 mentions from 6 people (6 shared posts), 5 in the last 30 days; named in the message that restarted planning",
+    "evidence": [
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_030",
+      "quote": "I'm bringing the camera. emerald bay at sunrise, I said what I said",
+      "timestamp": "2026-12-18T13:12:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_026",
+      "quote": "we actually need to go to Tahoe before break ends fr. let's actually make this happen",
+      "timestamp": "2026-12-18T13:04:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_025",
+      "quote": "Bro are we ever actually going to Tahoe?",
+      "timestamp": "2026-12-18T13:02:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_020",
+      "quote": "if we do tahoe we're eating here",
+      "timestamp": "2026-11-22T23:03:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "inspiration",
+      "source_id": "insp_06",
+      "quote": "Base Camp Pizza in South Lake. the reviews are insane",
+      "timestamp": "2026-11-22T23:03:00-08:00",
+      "weight": 1.0
+     }
+    ]
+   },
+   {
+    "name": "Yosemite",
+    "region": "California",
+    "score": 0.474,
+    "why": "7 mentions from 4 people (1 shared posts), 2 in the last 30 days",
+    "evidence": [
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_024",
+      "quote": "yosemite tho",
+      "timestamp": "2026-12-14T10:00:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_021",
+      "quote": "we've said yosemite like 5 times now",
+      "timestamp": "2026-11-30T19:00:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_019",
+      "quote": "yosemite in spring maybe",
+      "timestamp": "2026-11-10T22:00:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_016",
+      "quote": "yosemite for thanksgiving break?",
+      "timestamp": "2026-11-02T09:12:00-08:00",
+      "weight": 1.0
+     },
+     {
+      "source_type": "chat_message",
+      "source_id": "msg_009",
+      "quote": "yosemite would be insane for photos ngl",
+      "timestamp": "2026-09-18T20:04:00-07:00",
+      "weight": 1.0
+     }
+    ]
+   }
+  ],
+  "budget": {
+   "currency": "USD",
+   "per_person_soft_max": 200.0,
+   "per_person_hard_max": 240.0,
+   "per_member_hard_max": {
+    "usr_maya": 350.0,
+    "usr_theo": 375.0,
+    "usr_priya": 260.0,
+    "usr_jordan": 350.0,
+    "usr_sam": 240.0,
+    "usr_leo": 280.0
+   }
+  },
+  "preferred_dates": {
+   "start": "2027-01-08",
+   "end": "2027-01-24"
+  },
+  "duration": {
+   "min_hours": null,
+   "max_hours": null,
+   "min_nights": 1,
+   "max_nights": 3,
+   "preferred_nights": 2
+  },
+  "hard_constraints": [
+   {
+    "constraint_id": "con_budget",
+    "type": "max_budget_per_person",
+    "value": "240",
+    "applies_to": [
+     "usr_sam"
+    ],
+    "source": {
+     "source_type": "chat_message",
+     "source_id": "msg_027",
+     "quote": "I'm down if it's not expensive. like ideally under 200 all in, 240 is my absolute max",
+     "timestamp": "2026-12-18T13:06:00-08:00",
+     "weight": 1.0
+    }
+   },
+   {
+    "constraint_id": "con_capacity",
+    "type": "lodging_capacity",
+    "value": "6",
+    "applies_to": [],
+    "source": null
+   },
+   {
+    "constraint_id": "con_ab1fd51b2b5e",
+    "type": "dietary",
+    "value": "vegetarian",
+    "applies_to": [
+     "usr_priya"
+    ],
+    "source": null
+   },
+   {
+    "constraint_id": "con_8763f9bb6810",
+    "type": "date_blackout",
+    "value": "2027-01-19",
+    "applies_to": [
+     "usr_jordan"
+    ],
+    "source": {
+     "source_type": "chat_message",
+     "source_id": "msg_032",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   }
+  ],
+  "member_preferences": [
+   {
+    "user_id": "usr_maya",
+    "top_likes": [
+     "cozy_cabin",
+     "skiing",
+     "photography"
+    ],
+    "dislikes": [],
+    "weights": {
+     "board_games": 0.165,
+     "cook_together": 0.09,
+     "cozy_cabin": 0.942,
+     "early_start": 0.061,
+     "food": 0.0,
+     "hiking": 0.167,
+     "hot_tub": 0.166,
+     "low_cost": 0.09,
+     "photography": 0.336,
+     "skiing": 0.625,
+     "sledding": 0.076,
+     "snowboarding": 0.625,
+     "snowshoeing": 0.061
+    },
+    "budget_hard_max": 350.0,
+    "notes": [
+     "budget: soft $260, hard $350"
+    ]
+   },
+   {
+    "user_id": "usr_theo",
+    "top_likes": [
+     "skiing"
+    ],
+    "dislikes": [
+     "early_start"
+    ],
+    "weights": {
+     "board_games": 0.0,
+     "cook_together": 0.0,
+     "cozy_cabin": 0.032,
+     "early_start": -0.349,
+     "food": 0.067,
+     "hiking": 0.0,
+     "hot_tub": 0.0,
+     "low_cost": 0.0,
+     "photography": 0.0,
+     "skiing": 0.949,
+     "sledding": 0.0,
+     "snowboarding": 0.949,
+     "snowshoeing": 0.0
+    },
+    "budget_hard_max": 375.0,
+    "notes": [
+     "can drive (5 seats)",
+     "budget: soft $280, hard $375"
+    ]
+   },
+   {
+    "user_id": "usr_priya",
+    "top_likes": [
+     "cozy_cabin",
+     "hot_tub",
+     "sledding",
+     "board_games"
+    ],
+    "dislikes": [
+     "skiing"
+    ],
+    "weights": {
+     "board_games": 0.374,
+     "cook_together": 0.202,
+     "cozy_cabin": 0.981,
+     "early_start": 0.018,
+     "food": 0.0,
+     "hiking": 0.0,
+     "hot_tub": 0.904,
+     "low_cost": 0.202,
+     "photography": 0.018,
+     "skiing": -0.719,
+     "sledding": 0.571,
+     "snowboarding": -0.719,
+     "snowshoeing": 0.018
+    },
+    "budget_hard_max": 260.0,
+    "notes": [
+     "budget: soft $220, hard $260"
+    ]
+   },
+   {
+    "user_id": "usr_jordan",
+    "top_likes": [
+     "skiing",
+     "food"
+    ],
+    "dislikes": [],
+    "weights": {
+     "board_games": 0.0,
+     "cook_together": 0.055,
+     "cozy_cabin": 0.086,
+     "early_start": 0.0,
+     "food": 0.728,
+     "hiking": 0.0,
+     "hot_tub": 0.0,
+     "low_cost": 0.055,
+     "photography": 0.0,
+     "skiing": 0.822,
+     "sledding": 0.055,
+     "snowboarding": 0.822,
+     "snowshoeing": 0.0
+    },
+    "budget_hard_max": 350.0,
+    "notes": [
+     "exam on Jan 19 (study time protected the day before)",
+     "can't be away the whole long weekend",
+     "budget: soft $250, hard $350",
+     "condition: has an exam coming up; prefers a shorter trip"
+    ]
+   },
+   {
+    "user_id": "usr_sam",
+    "top_likes": [
+     "low_cost",
+     "cozy_cabin",
+     "cook_together",
+     "board_games"
+    ],
+    "dislikes": [],
+    "weights": {
+     "board_games": 0.761,
+     "cook_together": 0.853,
+     "cozy_cabin": 0.915,
+     "early_start": 0.0,
+     "food": 0.0,
+     "hiking": 0.0,
+     "hot_tub": 0.185,
+     "low_cost": 0.989,
+     "photography": 0.0,
+     "skiing": 0.05,
+     "sledding": 0.201,
+     "snowboarding": 0.05,
+     "snowshoeing": 0.0
+    },
+    "budget_hard_max": 240.0,
+    "notes": [
+     "skiing / snowboarding: mild interest but budget-sensitive, assumed opt-in only if they confirm",
+     "budget: soft $200, hard $240",
+     "condition: if it's not expensive"
+    ]
+   },
+   {
+    "user_id": "usr_leo",
+    "top_likes": [
+     "photography",
+     "early_start",
+     "snowshoeing"
+    ],
+    "dislikes": [],
+    "weights": {
+     "board_games": 0.0,
+     "cook_together": 0.0,
+     "cozy_cabin": 0.099,
+     "early_start": 0.763,
+     "food": 0.0,
+     "hiking": 0.052,
+     "hot_tub": 0.052,
+     "low_cost": 0.0,
+     "photography": 0.993,
+     "skiing": 0.0,
+     "sledding": 0.0,
+     "snowboarding": 0.0,
+     "snowshoeing": 0.46
+    },
+    "budget_hard_max": 280.0,
+    "notes": [
+     "works Fridays until 2 PM",
+     "budget: soft $230, hard $280"
+    ]
+   }
+  ],
+  "consensus": {
+   "experience_id": "exp_tahoe_winter_2027",
+   "method": "bundle search: weighted utilitarian + maximin + enthusiasm - dissent + turn-taking fairness",
+   "recommended_categories": [
+    {
+     "option_id": "cat_cozy_cabin",
+     "label": "cozy_cabin",
+     "score": 0.755,
+     "supporters": [
+      "usr_maya",
+      "usr_priya",
+      "usr_sam"
+     ],
+     "detractors": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_002",
+       "quote": "like actually. a glass cabin in the snow?? bro this would be so sick",
+       "timestamp": "2026-08-14T22:06:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_001",
+       "quote": "😍 on: WE NEED TO GO HERE",
+       "timestamp": "2026-08-14T22:05:00-07:00",
+       "weight": 0.15
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_001",
+       "quote": "😍 on: WE NEED TO GO HERE",
+       "timestamp": "2026-08-14T22:05:00-07:00",
+       "weight": 0.15
+      }
+     ],
+     "why": "core in the recommended bundle; 3 supporter(s), 0 against"
+    },
+    {
+     "option_id": "cat_photography",
+     "label": "photography",
+     "score": 0.612,
+     "supporters": [
+      "usr_maya",
+      "usr_leo"
+     ],
+     "detractors": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_015",
+       "quote": "😍 on: if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+       "timestamp": "2026-10-02T08:15:00-07:00",
+       "weight": 0.15
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_008",
+       "quote": "🔥 on: or yosemite?? look at this",
+       "timestamp": "2026-09-18T20:00:00-07:00",
+       "weight": 0.15
+      }
+     ],
+     "why": "core in the recommended bundle; 2 supporter(s), 0 against"
+    },
+    {
+     "option_id": "cat_skiing",
+     "label": "skiing",
+     "score": 0.653,
+     "supporters": [
+      "usr_maya",
+      "usr_theo",
+      "usr_jordan"
+     ],
+     "detractors": [
+      "usr_priya"
+     ],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_004",
+       "quote": "ok skiing + that cabin. winter trip. who's in",
+       "timestamp": "2026-09-03T19:41:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_004",
+       "quote": "👍 on: ok skiing + that cabin. winter trip. who's in",
+       "timestamp": "2026-09-03T19:41:00-07:00",
+       "weight": 0.15
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_005",
+       "quote": "🔥 on: this is the energy we need this winter",
+       "timestamp": "2026-09-03T19:40:00-07:00",
+       "weight": 0.15
+      }
+     ],
+     "why": "optional in the recommended bundle; 3 supporter(s), 1 against"
+    },
+    {
+     "option_id": "cat_board_games",
+     "label": "board_games",
+     "score": 0.608,
+     "supporters": [
+      "usr_priya",
+      "usr_sam"
+     ],
+     "detractors": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "❤️ on: cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 0.15
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_010",
+       "quote": "❤️ on: this is literally all I want from life",
+       "timestamp": "2026-10-20T21:30:00-07:00",
+       "weight": 0.15
+      }
+     ],
+     "why": "optional in the recommended bundle; 2 supporter(s), 0 against"
+    }
+   ],
+   "ranked_destinations": [
+    {
+     "option_id": "dest_0d89c324c780",
+     "label": "Lake Tahoe",
+     "score": 1.0,
+     "supporters": [],
+     "detractors": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_030",
+       "quote": "I'm bringing the camera. emerald bay at sunrise, I said what I said",
+       "timestamp": "2026-12-18T13:12:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_026",
+       "quote": "we actually need to go to Tahoe before break ends fr. let's actually make this happen",
+       "timestamp": "2026-12-18T13:04:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_025",
+       "quote": "Bro are we ever actually going to Tahoe?",
+       "timestamp": "2026-12-18T13:02:00-08:00",
+       "weight": 1.0
+      }
+     ],
+     "why": "13 mentions from 6 people (6 shared posts), 5 in the last 30 days; named in the message that restarted planning"
+    },
+    {
+     "option_id": "dest_deecaf6aeb62",
+     "label": "Yosemite",
+     "score": 0.474,
+     "supporters": [],
+     "detractors": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_024",
+       "quote": "yosemite tho",
+       "timestamp": "2026-12-14T10:00:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_021",
+       "quote": "we've said yosemite like 5 times now",
+       "timestamp": "2026-11-30T19:00:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_019",
+       "quote": "yosemite in spring maybe",
+       "timestamp": "2026-11-10T22:00:00-08:00",
+       "weight": 1.0
+      }
+     ],
+     "why": "7 mentions from 4 people (1 shared posts), 2 in the last 30 days"
+    }
+   ],
+   "member_stances": [
+    {
+     "user_id": "usr_maya",
+     "stance": "enthusiastic",
+     "conditions": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_022",
+       "quote": null,
+       "timestamp": "2026-12-05T16:20:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_026",
+       "quote": null,
+       "timestamp": "2026-12-18T13:04:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_035",
+       "quote": null,
+       "timestamp": "2026-12-18T13:27:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_theo",
+     "stance": "enthusiastic",
+     "conditions": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_025",
+       "quote": null,
+       "timestamp": "2026-12-18T13:02:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_028",
+       "quote": null,
+       "timestamp": "2026-12-18T13:07:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_031",
+       "quote": null,
+       "timestamp": "2026-12-18T13:13:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_priya",
+     "stance": "interested",
+     "conditions": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_029",
+       "quote": null,
+       "timestamp": "2026-12-18T13:10:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_jordan",
+     "stance": "interested",
+     "conditions": [
+      "has an exam coming up; prefers a shorter trip"
+     ],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_032",
+       "quote": null,
+       "timestamp": "2026-12-18T13:20:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_sam",
+     "stance": "interested",
+     "conditions": [
+      "if it's not expensive"
+     ],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_027",
+       "quote": null,
+       "timestamp": "2026-12-18T13:06:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": null,
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_leo",
+     "stance": "enthusiastic",
+     "conditions": [],
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_030",
+       "quote": null,
+       "timestamp": "2026-12-18T13:12:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    }
+   ],
+   "inclusion": [
+    {
+     "user_id": "usr_maya",
+     "satisfaction": 0.861,
+     "how_included": "Maya: gets cozy cabin and scenic photo spots as the core of the trip; skiing / snowboarding is built in as an option for them (satisfaction 0.86)."
+    },
+    {
+     "user_id": "usr_theo",
+     "satisfaction": 0.699,
+     "how_included": "Theo: skiing / snowboarding is built in as an option for them (satisfaction 0.70)."
+    },
+    {
+     "user_id": "usr_priya",
+     "satisfaction": 0.869,
+     "how_included": "Priya: gets cozy cabin as the core of the trip; board games is built in as an option for them; skiing / snowboarding stays optional so they can skip it (satisfaction 0.87)."
+    },
+    {
+     "user_id": "usr_jordan",
+     "satisfaction": 0.69,
+     "how_included": "Jordan: skiing / snowboarding is built in as an option for them; their exam is forwarded to scheduling so study time is protected (satisfaction 0.69)."
+    },
+    {
+     "user_id": "usr_sam",
+     "satisfaction": 0.866,
+     "how_included": "Sam: gets cozy cabin as the core of the trip; board games is built in as an option for them; everything is planned under their $240 hard cap (satisfaction 0.87)."
+    },
+    {
+     "user_id": "usr_leo",
+     "satisfaction": 0.798,
+     "how_included": "Leo: gets scenic photo spots as the core of the trip; their work shift is passed on so departure waits for them (satisfaction 0.80)."
+    }
+   ],
+   "mean_satisfaction": 0.797,
+   "min_satisfaction": 0.69,
+   "explanation": "The core is cozy cabin (3 of 6 people want it) and scenic photo spots (2 of 6 people want it). Skiing / snowboarding is optional: Maya, Theo and Jordan want it, while Priya would rather not, so nobody is forced into it. Board games is optional: Priya and Sam want it. Average satisfaction 0.80, lowest 0.69; 630 bundles evaluated, 456 ruled out (a strong dislike forced on someone, a core almost nobody wants, or an option nobody wants). Budget is capped at $240 per person because of Sam's hard limit. Lake Tahoe is the destination the group keeps coming back to. Turn-taking: Theo and Maya picked recent plans, so quieter or overdue preferences get a small boost. \"Lake Tahoe in november\" was proposed on Oct 21 but nobody committed and no date was set, so it fizzled.",
+   "priorities": {
+    "majority": 0.45,
+    "fairness": 0.3,
+    "enthusiasm": 0.1,
+    "dissent": 0.1,
+    "history": 0.05
+   },
+   "confidence": 0.642
+  },
+  "scheduling_request": {
+   "experience_id": "exp_tahoe_winter_2027",
+   "group_id": "grp_the_group_chat",
+   "participants": [
+    "usr_maya",
+    "usr_theo",
+    "usr_priya",
+    "usr_jordan",
+    "usr_sam",
+    "usr_leo"
+   ],
+   "activity_type": "ski_trip",
+   "location_hint": "Lake Tahoe",
+   "duration": {
+    "min_hours": null,
+    "max_hours": null,
+    "min_nights": 1,
+    "max_nights": 3,
+    "preferred_nights": 2
+   },
+   "search_range": {
+    "start": "2027-01-08",
+    "end": "2027-01-24"
+   },
+   "min_participants": 5,
+   "travel_minutes_each_way": 210,
+   "constraints": [
+    {
+     "constraint_id": "sc_8763f9bb6810",
+     "user_id": "usr_jordan",
+     "kind": "deadline",
+     "start": "2027-01-19T08:00:00-08:00",
+     "end": "2027-01-19T18:00:00-08:00",
+     "hard": true,
+     "public_reason": "exam"
+    },
+    {
+     "constraint_id": "sc_759768b59cfa",
+     "user_id": "usr_jordan",
+     "kind": "protected",
+     "start": "2027-01-18T09:00:00-08:00",
+     "end": "2027-01-18T23:00:00-08:00",
+     "hard": false,
+     "public_reason": "study time before an exam"
+    },
+    {
+     "constraint_id": "sc_feb10a239eab",
+     "user_id": "usr_jordan",
+     "kind": "preference",
+     "start": "2027-01-16T00:00:00-08:00",
+     "end": "2027-01-19T00:00:00-08:00",
+     "hard": false,
+     "public_reason": "prefers a shorter trip before an exam"
+    },
+    {
+     "constraint_id": "sc_9fff34664d00",
+     "user_id": "usr_leo",
+     "kind": "busy",
+     "start": "2027-01-08T08:00:00-08:00",
+     "end": "2027-01-08T14:00:00-08:00",
+     "hard": true,
+     "public_reason": "work shift"
+    },
+    {
+     "constraint_id": "sc_c4bb309a094c",
+     "user_id": "usr_leo",
+     "kind": "busy",
+     "start": "2027-01-15T08:00:00-08:00",
+     "end": "2027-01-15T14:00:00-08:00",
+     "hard": true,
+     "public_reason": "work shift"
+    },
+    {
+     "constraint_id": "sc_6d954466ecd2",
+     "user_id": "usr_leo",
+     "kind": "busy",
+     "start": "2027-01-22T08:00:00-08:00",
+     "end": "2027-01-22T14:00:00-08:00",
+     "hard": true,
+     "public_reason": "work shift"
+    }
+   ],
+   "preferred_days": [
+    "fri",
+    "sat",
+    "sun"
+   ]
+  },
+  "unresolved_questions": [
+   "Theo's car fits 5, but 6 people are going: who can drive a second car, or should we price a rental?"
+  ],
+  "forgotten_plans": [
+   "Yosemite has come up 7 times on 5 different days since Sep 18 (4 people brought it up) but never turned into a plan. It came up again recently (Dec 14), so it could be a great next trip."
+  ],
+  "confidence": 0.642,
+  "provenance": {
+   "mode": "mock",
+   "sources": [
+    {
+     "name": "group chat + shared inspiration (input payload)",
+     "kind": "fixture",
+     "url": null,
+     "creator": null,
+     "agent_address": null,
+     "retrieved_at": null,
+     "is_mock": true
+    },
+    {
+     "name": "synapse lexicon + consensus engine",
+     "kind": "computed",
+     "url": null,
+     "creator": null,
+     "agent_address": null,
+     "retrieved_at": null,
+     "is_mock": false
+    }
+   ],
+   "generated_by": "synapse@0.2.0",
+   "generated_at": "2026-12-18T22:05:58.622689Z",
+   "contract_version": "1.0.0",
+   "notes": [
+    "Sample data: fictional people and illustrative prices.",
+    "No search range given: defaulted to a window starting 3 weeks after the latest message.",
+    "Travel time to Lake Tahoe (210 min each way) is an estimate from the SF Bay Area."
+   ]
+  }
+ },
+ "members": [
+  {
+   "user_id": "usr_maya",
+   "display_name": "Maya",
+   "stance": "enthusiastic",
+   "conditions": [],
+   "messages": 9,
+   "satisfaction": 0.861,
+   "chips": [
+    {
+     "key": "cozy_cabin",
+     "label": "cozy cabin",
+     "value": 0.942,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_002",
+       "quote": "like actually. a glass cabin in the snow?? bro this would be so sick",
+       "timestamp": "2026-08-14T22:06:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_004",
+       "quote": "ok skiing + that cabin. winter trip. who's in",
+       "timestamp": "2026-09-03T19:41:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_035",
+       "quote": "the glass cabin from august is still the dream 👀",
+       "timestamp": "2026-12-18T13:27:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "key": "skiing",
+     "label": "skiing / snowboarding",
+     "value": 0.625,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_004",
+       "quote": "ok skiing + that cabin. winter trip. who's in",
+       "timestamp": "2026-09-03T19:41:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_maya_1",
+       "quote": "profile: skiing (+0.8)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_02",
+       "quote": "🔥 on: first chair at Heavenly after a 2ft dump. POV: you called in sick",
+       "timestamp": "2026-09-03T19:40:00-07:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "photography",
+     "label": "scenic photo spots",
+     "value": 0.336,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "profile",
+       "source_id": "pref_maya_3",
+       "quote": "profile: photography (+0.4)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_07",
+       "quote": "Yosemite tunnel view in winter is unreal",
+       "timestamp": "2026-09-18T20:00:00-07:00",
+       "weight": 0.6
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_015",
+       "quote": "😍 on: if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+       "timestamp": "2026-10-02T08:15:00-07:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "label": "budget $260 soft / $350 hard",
+     "value": 350.0,
+     "kind": "budget",
+     "corrected": false,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "user_id": "usr_theo",
+   "display_name": "Theo",
+   "stance": "enthusiastic",
+   "conditions": [],
+   "messages": 8,
+   "satisfaction": 0.699,
+   "chips": [
+    {
+     "key": "skiing",
+     "label": "skiing / snowboarding",
+     "value": 0.949,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_006",
+       "quote": "I'm snowboarding every single day no matter what",
+       "timestamp": "2026-09-03T19:44:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_theo_1",
+       "quote": "profile: snowboarding (+1.0)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_theo_2",
+       "quote": "profile: skiing (+0.8)",
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "key": "early_start",
+     "label": "early starts",
+     "value": -0.349,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_031",
+       "quote": "sunrise?? who is waking up for sunrise 😂",
+       "timestamp": "2026-12-18T13:13:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_theo_3",
+       "quote": "profile: early_departure (-0.4)",
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "label": "budget $280 soft / $375 hard",
+     "value": 375.0,
+     "kind": "budget",
+     "corrected": false,
+     "evidence": []
+    },
+    {
+     "key": "logistics_msg_028",
+     "label": "can drive · 5 seats",
+     "value": 5.0,
+     "kind": "logistics",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_028",
+       "quote": "I can drive. outback fits 5",
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "user_id": "usr_priya",
+   "display_name": "Priya",
+   "stance": "interested",
+   "conditions": [],
+   "messages": 4,
+   "satisfaction": 0.869,
+   "chips": [
+    {
+     "key": "cozy_cabin",
+     "label": "cozy cabin",
+     "value": 0.981,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_029",
+       "quote": "lowkey I'd rather do a cozy cabin + hot tub than ski all day. I'm not a good skier lol",
+       "timestamp": "2026-12-18T13:10:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_priya_1",
+       "quote": "profile: cozy_cabin (+1.0)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_04",
+       "quote": "sledding + hot cocoa + cabin board games = perfect winter weekend",
+       "timestamp": "2026-10-20T21:30:00-07:00",
+       "weight": 0.6
+      }
+     ]
+    },
+    {
+     "key": "hot_tub",
+     "label": "hot tub",
+     "value": 0.904,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_003",
+       "quote": "the hot tub facing the lake... I'm crying",
+       "timestamp": "2026-08-14T22:09:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_029",
+       "quote": "lowkey I'd rather do a cozy cabin + hot tub than ski all day. I'm not a good skier lol",
+       "timestamp": "2026-12-18T13:10:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_priya_2",
+       "quote": "profile: hot_tub (+0.8)",
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "key": "skiing",
+     "label": "skiing / snowboarding",
+     "value": -0.719,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_029",
+       "quote": "lowkey I'd rather do a cozy cabin + hot tub than ski all day. I'm not a good skier lol",
+       "timestamp": "2026-12-18T13:10:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_priya_3",
+       "quote": "profile: skiing (-0.5)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_004",
+       "quote": "👍 on: ok skiing + that cabin. winter trip. who's in",
+       "timestamp": "2026-09-03T19:41:00-07:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "sledding",
+     "label": "sledding",
+     "value": 0.571,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "profile",
+       "source_id": "pref_priya_4",
+       "quote": "profile: sledding (+0.7)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_04",
+       "quote": "sledding + hot cocoa + cabin board games = perfect winter weekend",
+       "timestamp": "2026-10-20T21:30:00-07:00",
+       "weight": 0.6
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_018",
+       "quote": "👍 on: for the record tahoe can be cheap",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "board_games",
+     "label": "board games",
+     "value": 0.374,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_04",
+       "quote": "sledding + hot cocoa + cabin board games = perfect winter weekend",
+       "timestamp": "2026-10-20T21:30:00-07:00",
+       "weight": 0.6
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "❤️ on: cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "cook_together",
+     "label": "cooking together",
+     "value": 0.202,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_018",
+       "quote": "👍 on: for the record tahoe can be cheap",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 0.15
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "❤️ on: cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "low_cost",
+     "label": "keeping it cheap",
+     "value": 0.202,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_018",
+       "quote": "👍 on: for the record tahoe can be cheap",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 0.15
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "❤️ on: cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "label": "budget $220 soft / $260 hard",
+     "value": 260.0,
+     "kind": "budget",
+     "corrected": false,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "user_id": "usr_jordan",
+   "display_name": "Jordan",
+   "stance": "interested",
+   "conditions": [
+    "has an exam coming up; prefers a shorter trip"
+   ],
+   "messages": 4,
+   "satisfaction": 0.69,
+   "chips": [
+    {
+     "key": "skiing",
+     "label": "skiing / snowboarding",
+     "value": 0.822,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_007",
+       "quote": "SAME. I haven't boarded since high school I need this",
+       "timestamp": "2026-09-03T19:46:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_jordan_1",
+       "quote": "profile: snowboarding (+0.9)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_005",
+       "quote": "🔥 on: this is the energy we need this winter",
+       "timestamp": "2026-09-03T19:40:00-07:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "food",
+     "label": "eating out",
+     "value": 0.728,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_020",
+       "quote": "if we do tahoe we're eating here",
+       "timestamp": "2026-11-22T23:03:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_jordan_2",
+       "quote": "profile: pizza (+0.6)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_06",
+       "quote": "Base Camp Pizza in South Lake. the reviews are insane",
+       "timestamp": "2026-11-22T23:03:00-08:00",
+       "weight": 0.6
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "label": "budget $250 soft / $350 hard",
+     "value": 350.0,
+     "kind": "budget",
+     "corrected": false,
+     "evidence": []
+    },
+    {
+     "key": "blocker_msg_032",
+     "label": "exam 1/19",
+     "value": 0.0,
+     "kind": "blocker",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_032",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "user_id": "usr_sam",
+   "display_name": "Sam",
+   "stance": "interested",
+   "conditions": [
+    "if it's not expensive"
+   ],
+   "messages": 5,
+   "satisfaction": 0.866,
+   "chips": [
+    {
+     "key": "low_cost",
+     "label": "keeping it cheap",
+     "value": 0.989,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_018",
+       "quote": "for the record tahoe can be cheap",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_027",
+       "quote": "I'm down if it's not expensive. like ideally under 200 all in, 240 is my absolute max",
+       "timestamp": "2026-12-18T13:06:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "key": "cozy_cabin",
+     "label": "cozy cabin",
+     "value": 0.915,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_sam_2",
+       "quote": "profile: cozy_cabin (+0.8)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_05",
+       "quote": "Lake Tahoe on a budget: a whole weekend for under $200",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 0.6
+      }
+     ]
+    },
+    {
+     "key": "cook_together",
+     "label": "cooking together",
+     "value": 0.853,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_sam_4",
+       "quote": "profile: cook_together (+0.8)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_05",
+       "quote": "Lake Tahoe on a budget: a whole weekend for under $200",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 0.6
+      }
+     ]
+    },
+    {
+     "key": "board_games",
+     "label": "board games",
+     "value": 0.761,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_034",
+       "quote": "cabin + board games + we cook = cheap and elite",
+       "timestamp": "2026-12-18T13:25:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "profile",
+       "source_id": "pref_sam_3",
+       "quote": "profile: board_games (+0.7)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_010",
+       "quote": "❤️ on: this is literally all I want from life",
+       "timestamp": "2026-10-20T21:30:00-07:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "sledding",
+     "label": "sledding",
+     "value": 0.201,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_05",
+       "quote": "Lake Tahoe on a budget: a whole weekend for under $200",
+       "timestamp": "2026-11-05T17:12:00-08:00",
+       "weight": 0.6
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_010",
+       "quote": "❤️ on: this is literally all I want from life",
+       "timestamp": "2026-10-20T21:30:00-07:00",
+       "weight": 0.15
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "label": "budget $200 soft / $240 hard",
+     "value": 240.0,
+     "kind": "budget",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_027",
+       "quote": "I'm down if it's not expensive. like ideally under 200 all in, 240 is my absolute max",
+       "timestamp": "2026-12-18T13:06:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "user_id": "usr_leo",
+   "display_name": "Leo",
+   "stance": "enthusiastic",
+   "conditions": [],
+   "messages": 5,
+   "satisfaction": 0.798,
+   "chips": [
+    {
+     "key": "photography",
+     "label": "scenic photo spots",
+     "value": 0.993,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_009",
+       "quote": "yosemite would be insane for photos ngl",
+       "timestamp": "2026-09-18T20:04:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_015",
+       "quote": "if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+       "timestamp": "2026-10-02T08:15:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_030",
+       "quote": "I'm bringing the camera. emerald bay at sunrise, I said what I said",
+       "timestamp": "2026-12-18T13:12:00-08:00",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "key": "early_start",
+     "label": "early starts",
+     "value": 0.763,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_015",
+       "quote": "if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+       "timestamp": "2026-10-02T08:15:00-07:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_030",
+       "quote": "I'm bringing the camera. emerald bay at sunrise, I said what I said",
+       "timestamp": "2026-12-18T13:12:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_03",
+       "quote": "Emerald Bay sunrise in fresh snow. worth the 5am alarm",
+       "timestamp": "2026-10-02T08:15:00-07:00",
+       "weight": 0.6
+      }
+     ]
+    },
+    {
+     "key": "snowshoeing",
+     "label": "snowshoeing",
+     "value": 0.46,
+     "kind": "preference",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "profile",
+       "source_id": "pref_leo_3",
+       "quote": "profile: snowshoeing (+0.6)",
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "inspiration",
+       "source_id": "insp_03",
+       "quote": "Emerald Bay sunrise in fresh snow. worth the 5am alarm",
+       "timestamp": "2026-10-02T08:15:00-07:00",
+       "weight": 0.6
+      }
+     ]
+    },
+    {
+     "key": "budget",
+     "label": "budget $230 soft / $280 hard",
+     "value": 280.0,
+     "kind": "budget",
+     "corrected": false,
+     "evidence": []
+    },
+    {
+     "key": "blocker_msg_033",
+     "label": "work shift Fris",
+     "value": 0.0,
+     "kind": "blocker",
+     "corrected": false,
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_033",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "message_id": "msg_001",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-08-14T22:05:00-07:00",
+   "text": "WE NEED TO GO HERE",
+   "reactions": [
+    "😍",
+    "😍"
+   ],
+   "inspiration": "tiktok: this glass a-frame in Kings Beach has a hot tub facing the lake 😭 #tahoe #cabin",
+   "intent": "strong",
+   "options": {
+    "cozy_cabin": 0.8,
+    "hot_tub": 0.8
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_002",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-08-14T22:06:00-07:00",
+   "text": "like actually. a glass cabin in the snow?? bro this would be so sick",
+   "reactions": [
+    "💯"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {
+    "cozy_cabin": 0.74
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_003",
+   "sender_id": "usr_priya",
+   "sent_at": "2026-08-14T22:09:00-07:00",
+   "text": "the hot tub facing the lake... I'm crying",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {
+    "hot_tub": 0.74
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_005",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-09-03T19:40:00-07:00",
+   "text": "this is the energy we need this winter",
+   "reactions": [
+    "🔥"
+   ],
+   "inspiration": "tiktok: first chair at Heavenly after a 2ft dump. POV: you called in sick",
+   "intent": "strong",
+   "options": {
+    "skiing": 0.8
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_004",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-09-03T19:41:00-07:00",
+   "text": "ok skiing + that cabin. winter trip. who's in",
+   "reactions": [
+    "👍",
+    "👍",
+    "👍",
+    "👍"
+   ],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {
+    "skiing": 0.6,
+    "cozy_cabin": 0.6
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_006",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-09-03T19:44:00-07:00",
+   "text": "I'm snowboarding every single day no matter what",
+   "reactions": [
+    "😂"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {
+    "skiing": 0.88
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_007",
+   "sender_id": "usr_jordan",
+   "sent_at": "2026-09-03T19:46:00-07:00",
+   "text": "SAME. I haven't boarded since high school I need this",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {
+    "skiing": 1.0
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_008",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-09-18T20:00:00-07:00",
+   "text": "or yosemite?? look at this",
+   "reactions": [
+    "🔥"
+   ],
+   "inspiration": "tiktok: Yosemite tunnel view in winter is unreal",
+   "intent": "tentative",
+   "options": {
+    "photography": 0.8,
+    "hiking": 0.8
+   },
+   "destinations": [
+    "Yosemite"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_009",
+   "sender_id": "usr_leo",
+   "sent_at": "2026-09-18T20:04:00-07:00",
+   "text": "yosemite would be insane for photos ngl",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {
+    "photography": 0.629
+   },
+   "destinations": [
+    "Yosemite"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_015",
+   "sender_id": "usr_leo",
+   "sent_at": "2026-10-02T08:15:00-07:00",
+   "text": "if we go to tahoe I'm doing emerald bay at sunrise. non-negotiable",
+   "reactions": [
+    "😍"
+   ],
+   "inspiration": "instagram: Emerald Bay sunrise in fresh snow. worth the 5am alarm",
+   "intent": "strong",
+   "options": {
+    "photography": 0.74,
+    "early_start": 0.74,
+    "snowshoeing": 0.8
+   },
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_010",
+   "sender_id": "usr_priya",
+   "sent_at": "2026-10-20T21:30:00-07:00",
+   "text": "this is literally all I want from life",
+   "reactions": [
+    "❤️",
+    "❤️"
+   ],
+   "inspiration": "tiktok: sledding + hot cocoa + cabin board games = perfect winter weekend",
+   "intent": "strong",
+   "options": {
+    "cozy_cabin": 0.8,
+    "sledding": 0.8,
+    "board_games": 0.8
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_011",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-10-21T12:03:00-07:00",
+   "text": "tahoe in november?? before it gets crazy",
+   "reactions": [
+    "👍",
+    "👍"
+   ],
+   "inspiration": null,
+   "intent": "tentative",
+   "options": {},
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_012",
+   "sender_id": "usr_jordan",
+   "sent_at": "2026-10-21T12:30:00-07:00",
+   "text": "november is midterm hell for me but maybe",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "tentative",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_013",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-10-21T13:02:00-07:00",
+   "text": "we'll figure it out",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_014",
+   "sender_id": "usr_sam",
+   "sent_at": "2026-10-28T18:00:00-07:00",
+   "text": "did we ever decide on november lol",
+   "reactions": [
+    "💀"
+   ],
+   "inspiration": null,
+   "intent": "joke",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_016",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-11-02T09:12:00-08:00",
+   "text": "yosemite for thanksgiving break?",
+   "reactions": [
+    "👍"
+   ],
+   "inspiration": null,
+   "intent": "tentative",
+   "options": {},
+   "destinations": [
+    "Yosemite"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_017",
+   "sender_id": "usr_priya",
+   "sent_at": "2026-11-02T09:40:00-08:00",
+   "text": "I'm with family for thanksgiving 😭",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_018",
+   "sender_id": "usr_sam",
+   "sent_at": "2026-11-05T17:12:00-08:00",
+   "text": "for the record tahoe can be cheap",
+   "reactions": [
+    "👍",
+    "👍"
+   ],
+   "inspiration": "youtube: Lake Tahoe on a budget: a whole weekend for under $200",
+   "intent": "casual",
+   "options": {
+    "low_cost": 0.6,
+    "cook_together": 0.8,
+    "skiing": 0.35,
+    "cozy_cabin": 0.35,
+    "sledding": 0.35
+   },
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_019",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-11-10T22:00:00-08:00",
+   "text": "yosemite in spring maybe",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "tentative",
+   "options": {},
+   "destinations": [
+    "Yosemite"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_020",
+   "sender_id": "usr_jordan",
+   "sent_at": "2026-11-22T23:03:00-08:00",
+   "text": "if we do tahoe we're eating here",
+   "reactions": [
+    "🍕"
+   ],
+   "inspiration": "web: Base Camp Pizza in South Lake. the reviews are insane",
+   "intent": "tentative",
+   "options": {
+    "food": 0.6
+   },
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_021",
+   "sender_id": "usr_leo",
+   "sent_at": "2026-11-30T19:00:00-08:00",
+   "text": "we've said yosemite like 5 times now",
+   "reactions": [
+    "😂",
+    "😂"
+   ],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {},
+   "destinations": [
+    "Yosemite"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_022",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-12-05T16:20:00-08:00",
+   "text": "ok after finals we HAVE to plan something",
+   "reactions": [
+    "👍",
+    "👍",
+    "👍",
+    "👍",
+    "👍"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_023",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-12-12T01:15:00-08:00",
+   "text": "someone remind me after finals",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_024",
+   "sender_id": "usr_sam",
+   "sent_at": "2026-12-14T10:00:00-08:00",
+   "text": "yosemite tho",
+   "reactions": [
+    "😂"
+   ],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {},
+   "destinations": [
+    "Yosemite"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_025",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-12-18T13:02:00-08:00",
+   "text": "Bro are we ever actually going to Tahoe?",
+   "reactions": [
+    "😭",
+    "💀"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {},
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": true
+  },
+  {
+   "message_id": "msg_026",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-12-18T13:04:00-08:00",
+   "text": "we actually need to go to Tahoe before break ends fr. let's actually make this happen",
+   "reactions": [
+    "❤️",
+    "❤️"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {},
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_027",
+   "sender_id": "usr_sam",
+   "sent_at": "2026-12-18T13:06:00-08:00",
+   "text": "I'm down if it's not expensive. like ideally under 200 all in, 240 is my absolute max",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "tentative",
+   "options": {
+    "low_cost": 0.6
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_028",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-12-18T13:07:00-08:00",
+   "text": "I can drive. outback fits 5",
+   "reactions": [
+    "🙏"
+   ],
+   "inspiration": null,
+   "intent": "committed",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_029",
+   "sender_id": "usr_priya",
+   "sent_at": "2026-12-18T13:10:00-08:00",
+   "text": "lowkey I'd rather do a cozy cabin + hot tub than ski all day. I'm not a good skier lol",
+   "reactions": [
+    "💯"
+   ],
+   "inspiration": null,
+   "intent": "tentative",
+   "options": {
+    "skiing": -0.8,
+    "cozy_cabin": 0.85,
+    "hot_tub": 0.85
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_030",
+   "sender_id": "usr_leo",
+   "sent_at": "2026-12-18T13:12:00-08:00",
+   "text": "I'm bringing the camera. emerald bay at sunrise, I said what I said",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "committed",
+   "options": {
+    "photography": 0.74,
+    "early_start": 0.74
+   },
+   "destinations": [
+    "Lake Tahoe"
+   ],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_031",
+   "sender_id": "usr_theo",
+   "sent_at": "2026-12-18T13:13:00-08:00",
+   "text": "sunrise?? who is waking up for sunrise 😂",
+   "reactions": [
+    "😂",
+    "😂"
+   ],
+   "inspiration": null,
+   "intent": "joke",
+   "options": {
+    "early_start": -0.4
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_032",
+   "sender_id": "usr_jordan",
+   "sent_at": "2026-12-18T13:20:00-08:00",
+   "text": "I'm in but my chem 1A midterm is the 19th so I can't be gone the whole long weekend",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "committed",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_033",
+   "sender_id": "usr_leo",
+   "sent_at": "2026-12-18T13:22:00-08:00",
+   "text": "I work fridays till 2 btw",
+   "reactions": [],
+   "inspiration": null,
+   "intent": "casual",
+   "options": {},
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_034",
+   "sender_id": "usr_sam",
+   "sent_at": "2026-12-18T13:25:00-08:00",
+   "text": "cabin + board games + we cook = cheap and elite",
+   "reactions": [
+    "❤️",
+    "👍"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {
+    "cozy_cabin": 0.74,
+    "board_games": 0.74,
+    "cook_together": 0.74,
+    "low_cost": 0.74
+   },
+   "destinations": [],
+   "is_trigger": false
+  },
+  {
+   "message_id": "msg_035",
+   "sender_id": "usr_maya",
+   "sent_at": "2026-12-18T13:27:00-08:00",
+   "text": "the glass cabin from august is still the dream 👀",
+   "reactions": [
+    "😍"
+   ],
+   "inspiration": null,
+   "intent": "strong",
+   "options": {
+    "cozy_cabin": 0.74
+   },
+   "destinations": [],
+   "is_trigger": false
+  }
+ ],
+ "alternatives": [
+  {
+   "label": "Cozy cabin + scenic photo spots · optional skiing / snowboarding · board games",
+   "core": [
+    "cozy_cabin",
+    "photography"
+   ],
+   "optional": [
+    "skiing",
+    "board_games"
+   ],
+   "score": 0.406,
+   "mean_satisfaction": 0.797,
+   "min_satisfaction": 0.69
+  },
+  {
+   "label": "Cozy cabin · optional skiing / snowboarding · scenic photo spots",
+   "core": [
+    "cozy_cabin"
+   ],
+   "optional": [
+    "skiing",
+    "photography"
+   ],
+   "score": 0.3709,
+   "mean_satisfaction": 0.767,
+   "min_satisfaction": 0.69
+  },
+  {
+   "label": "Cozy cabin + board games · optional skiing / snowboarding · scenic photo spots",
+   "core": [
+    "cozy_cabin",
+    "board_games"
+   ],
+   "optional": [
+    "skiing",
+    "photography"
+   ],
+   "score": 0.3559,
+   "mean_satisfaction": 0.767,
+   "min_satisfaction": 0.69
+  },
+  {
+   "label": "Scenic photo spots + board games · optional cozy cabin · skiing / snowboarding",
+   "core": [
+    "photography",
+    "board_games"
+   ],
+   "optional": [
+    "cozy_cabin",
+    "skiing"
+   ],
+   "score": 0.2959,
+   "mean_satisfaction": 0.735,
+   "min_satisfaction": 0.591
+  }
+ ],
+ "plan_history": [
+  "\"Lake Tahoe in november\" was proposed on Oct 21 but nobody committed and no date was set, so it fizzled.",
+  "\"Yosemite thanksgiving break\" was proposed on Nov 2 but nobody committed and no date was set, so it fizzled.",
+  "\"Yosemite in spring\" was proposed on Nov 10 but nobody committed and no date was set, so it fizzled."
+ ],
+ "nash_welfare": 0.794,
+ "evaluated_bundles": 630,
+ "filtered_bundles": 456,
+ "provenance": {
+  "mode": "mock",
+  "sources": [
+   {
+    "name": "group chat + shared inspiration (input payload)",
+    "kind": "fixture",
+    "url": null,
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": true
+   },
+   {
+    "name": "synapse lexicon + consensus engine",
+    "kind": "computed",
+    "url": null,
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": false
+   }
+  ],
+  "generated_by": "synapse@0.2.0",
+  "generated_at": "2026-12-18T22:05:58.622689Z",
+  "contract_version": "1.0.0",
+  "notes": [
+   "Sample data: fictional people and illustrative prices.",
+   "No search range given: defaulted to a window starting 3 weeks after the latest message.",
+   "Travel time to Lake Tahoe (210 min each way) is an estimate from the SF Bay Area."
+  ]
+ }
+}
