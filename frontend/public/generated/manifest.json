@@ -1,0 +1,252 @@
+{
+  "acc_pinecrest_3br": {
+    "path": "/generated/atlas/acc_pinecrest_3br.webp",
+    "group": "atlas",
+    "prompt": "a snowy pine forest cabin with warm glowing windows and a steaming hot tub, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:39.726349+00:00"
+  },
+  "acc_glasshouse_aframe": {
+    "path": "/generated/atlas/acc_glasshouse_aframe.webp",
+    "group": "atlas",
+    "prompt": "a glass-walled A-frame cabin in the snow facing a lake at blue hour, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:41.772339+00:00"
+  },
+  "acc_lakeview_condo": {
+    "path": "/generated/atlas/acc_lakeview_condo.webp",
+    "group": "atlas",
+    "prompt": "a cozy lakeside condo balcony overlooking an alpine lake in winter, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:43.957704+00:00"
+  },
+  "acc_donner_condo": {
+    "path": "/generated/atlas/acc_donner_condo.webp",
+    "group": "atlas",
+    "prompt": "a compact mountain condo by a frozen lake under snowy peaks, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:46.020578+00:00"
+  },
+  "acc_meyers_cabin": {
+    "path": "/generated/atlas/acc_meyers_cabin.webp",
+    "group": "atlas",
+    "prompt": "a small rustic cabin with a fireplace chimney in deep snow, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:48.059585+00:00"
+  },
+  "acc_zephyr_lakefront": {
+    "path": "/generated/atlas/acc_zephyr_lakefront.webp",
+    "group": "atlas",
+    "prompt": "a lakefront log cabin with a private dock and sauna on a winter lake, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:50.165333+00:00"
+  },
+  "acc_hostel_bunks": {
+    "path": "/generated/atlas/acc_hostel_bunks.webp",
+    "group": "atlas",
+    "prompt": "a friendly mountain hostel with bunk beds and skis by the door, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:51.869905+00:00"
+  },
+  "acc_incline_chalet": {
+    "path": "/generated/atlas/acc_incline_chalet.webp",
+    "group": "atlas",
+    "prompt": "an alpine chalet with a hot tub on a deck above a lake, Lake Tahoe, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:54.465518+00:00"
+  },
+  "tahoe_hero": {
+    "path": "/generated/atlas/tahoe_hero.webp",
+    "group": "atlas",
+    "prompt": "panoramic Lake Tahoe winter landscape with ski slopes, two cars on a mountain road, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:56.608594+00:00"
+  },
+  "bg_opening": {
+    "path": "/generated/nostalgia/bg_opening.webp",
+    "group": "nostalgia",
+    "prompt": "sunrise over snowy mountains and a lake, cinematic, hopeful, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:56:58.876698+00:00"
+  },
+  "bg_how_it_started": {
+    "path": "/generated/nostalgia/bg_how_it_started.webp",
+    "group": "nostalgia",
+    "prompt": "abstract chat bubbles floating into a mountain sky, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:02.374334+00:00"
+  },
+  "bg_made_it_out": {
+    "path": "/generated/nostalgia/bg_made_it_out.webp",
+    "group": "nostalgia",
+    "prompt": "a car driving out of a giant phone screen onto a snowy mountain road, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:04.966428+00:00"
+  },
+  "bg_numbers": {
+    "path": "/generated/nostalgia/bg_numbers.webp",
+    "group": "nostalgia",
+    "prompt": "abstract geometric snowflakes and mountain contour lines, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:08.030092+00:00"
+  },
+  "bg_awards": {
+    "path": "/generated/nostalgia/bg_awards.webp",
+    "group": "nostalgia",
+    "prompt": "abstract trophy shapes made of snow and pine branches, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:11.358419+00:00"
+  },
+  "bg_expectations_vs_reality": {
+    "path": "/generated/nostalgia/bg_expectations_vs_reality.webp",
+    "group": "nostalgia",
+    "prompt": "split composition, left a tidy plan with sunrise, right a cozy messy cabin morning, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:13.396664+00:00"
+  },
+  "bg_friendship": {
+    "path": "/generated/nostalgia/bg_friendship.webp",
+    "group": "nostalgia",
+    "prompt": "six pairs of boots by a fireplace, warm cozy light, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:15.155244+00:00"
+  },
+  "bg_next_adventure": {
+    "path": "/generated/nostalgia/bg_next_adventure.webp",
+    "group": "nostalgia",
+    "prompt": "a winding road leading to many glowing destinations on a world map, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:16.989676+00:00"
+  },
+  "award_photographer": {
+    "path": "/generated/nostalgia/award_photographer.webp",
+    "group": "nostalgia",
+    "prompt": "circular badge emblem of a vintage camera, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:19.003534+00:00"
+  },
+  "award_navigator": {
+    "path": "/generated/nostalgia/award_navigator.webp",
+    "group": "nostalgia",
+    "prompt": "circular badge emblem of a compass and mountain road, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:21.077866+00:00"
+  },
+  "award_chef": {
+    "path": "/generated/nostalgia/award_chef.webp",
+    "group": "nostalgia",
+    "prompt": "circular badge emblem of a steaming pot of chili, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:23.153566+00:00"
+  },
+  "award_alarm_clock": {
+    "path": "/generated/nostalgia/award_alarm_clock.webp",
+    "group": "nostalgia",
+    "prompt": "circular badge emblem of a ringing alarm clock in snow, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:24.537867+00:00"
+  },
+  "award_planner": {
+    "path": "/generated/nostalgia/award_planner.webp",
+    "group": "nostalgia",
+    "prompt": "circular badge emblem of a rolled map with a star, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:26.882764+00:00"
+  },
+  "award_made_it_happen": {
+    "path": "/generated/nostalgia/award_made_it_happen.webp",
+    "group": "nostalgia",
+    "prompt": "circular badge emblem of a rocket made of a phone launching into the sky, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:28.454194+00:00"
+  },
+  "jump_hero": {
+    "path": "/generated/brand/jump_hero.webp",
+    "group": "brand",
+    "prompt": "friends' silhouettes jumping out of a giant group chat bubble onto a mountain trail, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "model": "bfl:flux@3-image-klein",
+    "cost_usd": 0.0012,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:57:31.513892+00:00"
+  },
+  "intro_video": {
+    "path": "/generated/nostalgia/intro_video.mp4",
+    "group": "nostalgia",
+    "prompt": "slow cinematic push-in over a snowy lake at sunrise, pine trees, gentle snowfall, warm light",
+    "model": "meta:muse@video-2",
+    "cost_usd": 0.48,
+    "ai_generated": true,
+    "provider": "Runware",
+    "created_at": "2026-12-18T21:58:39.225496+00:00"
+  }
+}
