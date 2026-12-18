@@ -208,7 +208,9 @@ def insights(inp: OrdinalInput, first: date, last: date, focus_user: Optional[st
     best = None
     for p in people:
         for d in p["days"]:
-            gap = d["looked_free_hours"] - d["genuinely_free_hours"]
+            # rank by invisible workload Ordinal had to reserve (not by protected days, which are obvious)
+            gap = sum(b["hours"] for b in d["breakdown"] if b["label"] != privacy.PROTECTED_STUDY
+                      and b["label"] not in privacy.EVENT_REASON.values())
             if (focus_user and p["user_id"] != focus_user) or (focus_day and d["date"] != focus_day.isoformat()):
                 continue
             if best is None or gap > best[0]:
