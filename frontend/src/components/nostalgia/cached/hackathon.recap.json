@@ -723,7 +723,7 @@
  ],
  "visibility": "private",
  "share_url": null,
- "generated_at": "2026-12-18T21:53:34.008934Z",
+ "generated_at": "2026-12-18T22:01:04.420002Z",
  "provenance": {
   "mode": "mock",
   "sources": [
@@ -746,8 +746,8 @@
     "is_mock": false
    }
   ],
-  "generated_by": "nostalgia@0.1.0",
-  "generated_at": "2026-12-18T21:53:34.008928Z",
+  "generated_by": "nostalgia@0.2.0",
+  "generated_at": "2026-12-18T22:01:04.419995Z",
   "contract_version": "1.0.0",
   "notes": [
    "Sample experience: fictional people, illustrative prices, placeholder media.",
