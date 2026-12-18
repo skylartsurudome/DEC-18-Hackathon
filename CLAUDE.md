@@ -3,6 +3,14 @@
 You are working on **Jump** ("Make it out of the group chat"), a Fetch.ai hackathon product built by Skylar
 and Jared with four parallel Claude sessions, one per agent. Read `README.md` for the full vision.
 
+## Deadline and sponsors (read first)
+
+**Submissions are due 6:00 PM PT on Fri Dec 18, 2026** (shelled.ai/winterhack). Plan backwards from that.
+Read `docs/SPONSORS.md`: Shelled Simulations MCP (`integrations/shelled/simulations.py`, keyless, tested live),
+Runware art (`integrations/runware/`), Jump on BAND (`integrations/band/jump_band/`), Finch skill
+(`.claude/skills/finch-market/`, wallet setup only on a persistent Mac). Use them only where they do real work,
+and label sources honestly.
+
 ## Which session are you?
 
 Check your branch: `git rev-parse --abbrev-ref HEAD`.
