@@ -16,11 +16,13 @@ from . import chat, commit, planner
 from .search import run_search
 
 
-def run(inp: AtlasInput, catalog: dict | None = None) -> AtlasPlan:
-    """Plan an experience. Catalog precedence: explicit arg > inp.options_catalog > shared sample catalog."""
+def run(inp: AtlasInput, catalog: dict | None = None, external: dict | None = None) -> AtlasPlan:
+    """Plan an experience. Catalog precedence: explicit arg > inp.options_catalog > shared sample catalog.
+
+    ``external``: facts from external marketplace agents (see adapters/external_agents.consult)."""
     if catalog is None:
         catalog = inp.options_catalog
-    return planner.run(inp, catalog)
+    return planner.run(inp, catalog, external)
 
 
 def run_payload(payload: dict) -> AtlasPlan:

@@ -72,3 +72,15 @@ def test_chat_replies_fit_and_never_raise():
         reply = asyncio.run(core.handle_chat(text))
         assert isinstance(reply, str) and reply and len(reply) <= 3500
     assert "doesn't parse" in asyncio.run(core.handle_chat("{not json"))
+
+
+def test_external_weather_agent_changes_storm_odds():
+    from datetime import date
+    from jump_atlas.adapters import external_agents
+    days = [date(2027, 1, 16), date(2027, 1, 17)]
+    sp = external_agents.parse_weather("Saturday: heavy snow, 10 inches of snow. Sunday Jan 17: clear and sunny.", days)
+    assert sp == {"2027-01-16": 0.8, "2027-01-17": 0.15}
+    base = core.run(core.demo_input())
+    ext = core.run(core.demo_input(), None, {"storm_prob": {"2027-01-17": 0.95}, "sources": [], "notes": ["x"]})
+    assert "x" in ext.provenance.notes
+    assert [s.total for s in ext.simulation.scores] != [s.total for s in base.simulation.scores]

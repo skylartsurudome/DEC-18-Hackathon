@@ -27,8 +27,8 @@ WHY = {
 COMPONENTS = ("preference", "value", "fairness", "logistics", "availability", "weather", "convenience", "resilience")
 
 
-def run(inp: AtlasInput, catalog: dict | None = None) -> AtlasPlan:
-    res = run_search(inp, catalog)
+def run(inp: AtlasInput, catalog: dict | None = None, external: dict | None = None) -> AtlasPlan:
+    res = run_search(inp, catalog, external)
     return build_plan(inp, res)
 
 
@@ -45,6 +45,7 @@ def _sources(res: SearchResult) -> list[SourceRef]:
         srcs.append(SourceRef(name=f"storm odds: {ctx.weather.prior_source}", kind="api",
                               url="https://open-meteo.com/en/docs/historical-weather-api", is_mock=False,
                               retrieved_at=ctx.weather.retrieved_at))
+    srcs += list(ctx.external.get("sources", []))
     srcs.append(SourceRef(name="Atlas simulation engine", kind="computed", retrieved_at=now))
     return srcs
 
