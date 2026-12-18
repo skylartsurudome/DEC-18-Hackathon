@@ -99,6 +99,17 @@ Critical technical facts:
 - Verify SDK syntax against current docs (uAgents docs at uagents.fetch.ai/docs and
   innovationlab.fetch.ai/resources/docs; Anthropic SDK; Next.js 16 local docs). Do not rely on memory.
 
+### Deadline and sponsor integrations (added by the lead session)
+
+- **Submissions are due 6:00 PM PT, Friday Dec 18, 2026.** Confirm with the human, then compress the phase plan in
+  section 22 to the real hours left. Publishing on Agentverse comes before polish.
+- Read `docs/SPONSORS.md`. Ready-to-use shared helpers (import, don't copy):
+  `integrations/shelled/simulations.py` (Shelled's free Simulations MCP: `monte_carlo`, `optimization`,
+  `trip_cost_risk`, verified live), `integrations/runware/runware_client.py` + `generate_assets.py` (AI art; needs
+  `RUNWARE_API_KEY`; label it AI-generated), `integrations/band/jump_band/` (Jump as a BAND agent that turns a real
+  BAND group chat into a plan). Judges (Shelled challenge): "Live link, real agents behind it, no fake data"; agents
+  in the loop including at least one bought marketplace creation.
+
 ## 3. Your development rules
 
 - You are one of four parallel Claude sessions, each in its own git worktree on its own branch. **Edit only your
