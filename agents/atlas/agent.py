@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import timedelta
 import sys
 from pathlib import Path
 
@@ -36,7 +35,6 @@ from jump_shared.envelope import pack_request, to_payload  # noqa: E402
 from jump_shared.runtime import attach_chat, attach_rest, attach_structured, build_agent, call_agent  # noqa: E402
 from jump_atlas import VERSION  # noqa: E402
 from jump_atlas import core  # noqa: E402
-from jump_atlas.adapters import external_agents  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -46,13 +44,7 @@ agent = build_agent("atlas", version=VERSION, readme_path=HERE / "README.md")
 async def on_atlasinput(ctx: Context, payload: dict):
     # The engine is synchronous CPU work; keep the event loop responsive.
     inp = AtlasInput.model_validate(payload)
-    external = None
-    if external_agents.configured():
-        place = (inp.brief.destination_candidates[0].name if inp.brief.destination_candidates else "the destination")
-        days = sorted({w.start.date() + timedelta(days=i) for w in (inp.schedule.windows[:3] if inp.schedule else [])
-                       for i in range((w.end.date() - w.start.date()).days + 1)})
-        external = await external_agents.consult(ctx, place, days)
-    plan = await asyncio.to_thread(core.run, inp, None, external)
+    plan = await asyncio.to_thread(core.run, inp)
     if plan.recommendations or plan.revision_request is None:
         return plan
     # Nothing feasible: ask Ordinal once for different windows, then re-plan. Degrade gracefully.
@@ -62,7 +54,7 @@ async def on_atlasinput(ctx: Context, payload: dict):
                                 timeout=25)
         if resp.ok and resp.contract == "SchedulingResult":
             sched = SchedulingResult.model_validate(resp.payload)
-            retry = await asyncio.to_thread(core.run, inp.model_copy(update={"schedule": sched}), None, external)
+            retry = await asyncio.to_thread(core.run, inp.model_copy(update={"schedule": sched}))
             retry.provenance.notes.append("Re-planned once with revised windows from Ordinal.")
             return retry
         note = f"Asked Ordinal for new windows; it could not revise ({(resp.error or resp.contract)[:160]})."

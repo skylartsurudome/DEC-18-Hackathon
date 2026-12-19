@@ -1,7 +1,7 @@
 """Free-text understanding for the chat protocol: regex first, LLM (optional) for anything ambiguous.
 
 Code owns the numbers; the LLM only maps a sentence to a small intent object. With no LLM configured the regex path
-handles every example prompt in MARKETPLACE.md.
+handles plain-English scheduling requests.
 """
 
 from __future__ import annotations

@@ -39,8 +39,7 @@
    "kicker": "Hack the Fog, survived.",
    "caption": null,
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_af8ed50b9aba",
@@ -77,16 +76,7 @@
    "kicker": "How it started",
    "caption": "How it's going: Hack the Fog, survived.",
    "rows": [],
-   "pinned": false,
-   "background_art": {
-    "asset_id": "bg_how_it_started",
-    "uri": "/generated/nostalgia/bg_how_it_started.webp",
-    "provider": "Runware",
-    "model": "bfl:flux@3-image-klein",
-    "prompt": "abstract chat bubbles floating into a mountain sky, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
-    "ai_generated": true,
-    "label": "AI-generated art (Runware)"
-   }
+   "pinned": false
   },
   {
    "slide_id": "sld_0df7d059e4e4",
@@ -137,8 +127,7 @@
    "kicker": "Made it out",
    "caption": "the four of us, finally outside",
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_088f7c265739",
@@ -245,8 +234,7 @@
    "kicker": "The numbers",
    "caption": null,
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_e3370c30a084",
@@ -311,8 +299,7 @@
    "kicker": "Funniest moment",
    "caption": "sunrise from the hacker lounge, 0 hours of sleep",
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_ce023571ec8c",
@@ -355,8 +342,7 @@
    "kicker": "Quote of the trip",
    "caption": "The 3 AM pivot.",
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_4cb39f6e9a65",
@@ -503,8 +489,7 @@
    "kicker": "Group awards",
    "caption": null,
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_cf6901efa3a9",
@@ -609,8 +594,7 @@
      "note": "Started 15 min late."
     }
    ],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_12655ff6147f",
@@ -663,8 +647,7 @@
    "kicker": "Highlights",
    "caption": null,
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_a67a0f1e2270",
@@ -708,15 +691,14 @@
    "kicker": "The friendship",
    "caption": "demo done, everyone laughing",
    "rows": [],
-   "pinned": false,
-   "background_art": null
+   "pinned": false
   },
   {
    "slide_id": "sld_7c5f24cc29e3",
    "order": 10,
    "kind": "next_adventure",
    "title": "Where are we going next?",
-   "subtitle": "Same group. New plan.",
+   "subtitle": "Ines already asked: “best 30 hours ever. same team next year?”",
    "body": "Plan the next one",
    "media_ids": [],
    "quote": null,
@@ -729,28 +711,27 @@
     "secondary": "#FFD3C7"
    },
    "layout": "cta",
-   "duration_ms": 6060,
-   "evidence": [],
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_08",
+     "quote": "best 30 hours ever. same team next year?",
+     "timestamp": "2026-11-15T17:30:00-08:00",
+     "weight": 1.0
+    }
+   ],
    "approved": false,
    "removable": true,
    "kicker": "The next adventure",
    "caption": null,
    "rows": [],
-   "pinned": false,
-   "background_art": {
-    "asset_id": "bg_next_adventure",
-    "uri": "/generated/nostalgia/bg_next_adventure.webp",
-    "provider": "Runware",
-    "model": "bfl:flux@3-image-klein",
-    "prompt": "a winding road leading to many glowing destinations on a world map, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
-    "ai_generated": true,
-    "label": "AI-generated art (Runware)"
-   }
+   "pinned": false
   }
  ],
  "visibility": "private",
  "share_url": null,
- "generated_at": "2026-12-18T22:09:09.627089Z",
+ "generated_at": "2026-12-19T22:16:45.801797Z",
  "provenance": {
   "mode": "mock",
   "sources": [
@@ -771,24 +752,15 @@
     "agent_address": null,
     "retrieved_at": null,
     "is_mock": false
-   },
-   {
-    "name": "Runware generative art (AI-generated, stylized, cached; decoration only)",
-    "kind": "api",
-    "url": "https://runware.ai",
-    "creator": null,
-    "agent_address": null,
-    "retrieved_at": null,
-    "is_mock": false
    }
   ],
   "generated_by": "nostalgia@0.2.0",
-  "generated_at": "2026-12-18T22:09:09.627079Z",
+  "generated_at": "2026-12-19T22:16:45.801783Z",
   "contract_version": "1.0.0",
   "notes": [
    "Sample experience: fictional people, illustrative prices, placeholder media.",
    "1 media item(s) not approved for the recap were excluded.",
-   "Backgrounds and award badges are AI-generated art (Runware): stylized decoration with no people, never a stand-in for a contributed photo.",
+   "Vision captions off (no Anthropic credentials): used the group's own captions.",
    "Every stat carries derived_from; awards and humor lines are generated only from approved evidence."
   ]
  },
@@ -1050,25 +1022,5 @@
    "rule-based awards"
   ]
  },
- "approvals_applied": false,
- "award_badges": {
-  "award_photographer": {
-   "asset_id": "award_photographer",
-   "uri": "/generated/nostalgia/award_photographer.webp",
-   "provider": "Runware",
-   "model": "bfl:flux@3-image-klein",
-   "prompt": "circular badge emblem of a vintage camera, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
-   "ai_generated": true,
-   "label": "AI-generated art (Runware)"
-  },
-  "award_made_it_happen": {
-   "asset_id": "award_made_it_happen",
-   "uri": "/generated/nostalgia/award_made_it_happen.webp",
-   "provider": "Runware",
-   "model": "bfl:flux@3-image-klein",
-   "prompt": "circular badge emblem of a rocket made of a phone launching into the sky, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
-   "ai_generated": true,
-   "label": "AI-generated art (Runware)"
-  }
- }
+ "approvals_applied": false
 }

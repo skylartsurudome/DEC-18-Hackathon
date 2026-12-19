@@ -62,24 +62,11 @@ class EngineReport(Contract):
     features: list[str] = Field(default_factory=list)
 
 
-class RecapArt(Contract):
-    """Decorative AI-generated art (stylized, no people). Always shown with ``label``."""
-
-    asset_id: str
-    uri: str = Field(description="Public path served by the frontend, e.g. /generated/nostalgia/bg_opening.webp.")
-    provider: str = "Runware"
-    model: Optional[str] = None
-    prompt: Optional[str] = None
-    ai_generated: bool = True
-    label: str = "AI-generated art (Runware)"
-
-
 class NostalgiaSlide(RecapSlide):
     kicker: Optional[str] = None
     caption: Optional[str] = None
     rows: list[RealityRowOut] = Field(default_factory=list)
     pinned: bool = False
-    background_art: Optional[RecapArt] = None
 
 
 class NostalgiaRecap(ExperienceRecap):
@@ -90,7 +77,6 @@ class NostalgiaRecap(ExperienceRecap):
     is_sample: bool = False
     report: EngineReport = Field(default_factory=EngineReport)
     approvals_applied: bool = False
-    award_badges: dict[str, RecapArt] = Field(default_factory=dict, description="award_id -> AI badge emblem.")
 
 
 class Approvals(Contract):

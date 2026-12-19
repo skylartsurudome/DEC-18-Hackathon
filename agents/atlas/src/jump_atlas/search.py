@@ -56,10 +56,10 @@ def seed_for(inp: AtlasInput) -> int:
     return zlib.crc32(inp.brief.experience_id.encode()) % 100_000
 
 
-def run_search(inp: AtlasInput, catalog: dict | None, external: dict | None = None) -> SearchResult:
+def run_search(inp: AtlasInput, catalog: dict | None) -> SearchResult:
     t0 = _time.perf_counter()
     cat = catalog_mod.load(catalog)
-    ctx = RunContext(inp, cat, external)
+    ctx = RunContext(inp, cat)
     records: list[Record] = []
     by_key: dict[tuple, Record] = {}
     sk_by_key: dict[tuple, Record] = {}

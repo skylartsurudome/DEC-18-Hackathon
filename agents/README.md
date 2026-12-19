@@ -19,6 +19,5 @@ fixtures/             agent-specific sample data (shared data lives in shared/fi
 ui/                   standalone demo page for this agent
 requirements.txt      agent-specific deps only
 README.md             developer docs (also published to Agentverse as the agent README)
-MARKETPLACE.md        Agentverse / ASI:One listing copy
 CLAUDE.md             instructions for the Claude Code session that owns this agent
 ```

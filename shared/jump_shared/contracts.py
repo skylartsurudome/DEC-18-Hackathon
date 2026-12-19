@@ -48,7 +48,7 @@ class SourceRef(Contract):
     name: str = Field(description="Human-readable source name, e.g. 'tahoe fixture', 'Open-Meteo', 'weather agent'.")
     kind: Literal["fixture", "api", "agent", "llm", "user", "computed"]
     url: Optional[str] = None
-    creator: Optional[str] = Field(None, description="For external marketplace agents: the creator/team name.")
+    creator: Optional[str] = Field(None, description="For external sources: the creator or team name.")
     agent_address: Optional[str] = None
     retrieved_at: Optional[datetime] = None
     is_mock: bool = False

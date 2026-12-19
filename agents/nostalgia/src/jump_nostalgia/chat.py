@@ -306,16 +306,12 @@ def render_pasted(text: str) -> str:
     if "awards" in by:
         out.append("**Awards**:")
         for w in by["awards"].awards:
-            badge = " 🏅" if w.award_id in recap.award_badges else ""
-            out.append(f"- **{w.title}**{badge}: {names.get(w.recipient_id, w.recipient_id)}. {w.reason}")
+            out.append(f"- **{w.title}**: {names.get(w.recipient_id, w.recipient_id)}. {w.reason}")
     if recap.report.running_jokes:
         out.append("**Running jokes**: " + "; ".join(recap.report.running_jokes[:2]))
     s = by.get("next_adventure")
     if s:
         out.append(f"**Where next?** {s.subtitle}")
-    art = sum(1 for s in recap.slides if s.background_art) + len(recap.award_badges)
-    if art:
-        out.append(f"\n_{art} pieces of AI-generated art (Runware): slide backgrounds and badges in the story view._")
     if parsed.notes:
         out.append("_" + " ".join(parsed.notes[:3]) + "_")
     out.append("\nPaste more of the chat (with timestamps) for a fuller story, or ask for the full JSON via "

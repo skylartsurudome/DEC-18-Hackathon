@@ -5,7 +5,7 @@ Jump is a social coordination platform powered by four autonomous Fetch.ai agent
 friends throw around in a group chat into real, scheduled, affordable experiences, then turns those
 experiences into memories people want to share.
 
-Built by **Skylar** and **Jared** at the **Fetch.ai Agentverse Winterhack (San Francisco)**.
+Built by **Skylar** and **Jared**.
 
 > **If you are a Claude Code session:** read this file, then [`CLAUDE.md`](CLAUDE.md), then your assignment in
 > [`prompts/`](prompts/). The launch scripts do this for you (see [Quick start](#3-quick-start)).
@@ -26,9 +26,6 @@ Built by **Skylar** and **Jared** at the **Fetch.ai Agentverse Winterhack (San F
 10. [Development commands](#10-development-commands)
 11. [Testing](#11-testing)
 12. [Integration](#12-integration)
-13. [Publishing to Agentverse and ASI:One](#13-publishing-to-agentverse-and-asione)
-14. [Marketplace and hackathon strategy](#14-marketplace-and-hackathon-strategy)
-15. [Hackathon priorities](#15-hackathon-priorities)
 16. [The demo](#16-the-demo)
 17. [Design direction](#17-design-direction)
 18. [Rules we never break](#18-rules-we-never-break)
@@ -83,7 +80,6 @@ This table is updated on `main` during integration. Live per-agent status is in 
 | Conductor (end-to-end over uAgents) | **Done (basic)** | `backend/conductor/conductor.py` |
 | Frontend (Next.js 16) | **Scaffold** | Routes per agent + API proxy; builds clean |
 | Agentverse registration / ASI:One | **Not yet** | Requires each owner to connect the mailbox (see §13) |
-| External marketplace agents (3 creators) | **Not yet** | Adapter points in `integrations/`, log in `docs/EXTERNAL_AGENTS.md` |
 
 Baseline numbers on the Tahoe fixture today (sample data): Synapse picks cozy cabin + skiing + photography with
 a $240 strictest hard cap; Ordinal's top window is Fri Jan 15 4 PM to Sun Jan 17 3 PM (6/6 available);
@@ -177,8 +173,7 @@ skiing + cozy cabin night · no major academic conflicts
 
 ## 5. The four agents
 
-Each agent is a real Fetch.ai uAgent with its own identity, address, README, tests, marketplace listing and
-standalone demo. Each must be useful **on its own** to other developers (we compete on marketplace adoption too).
+Each agent is a standalone engine with its own README, tests and demo.
 
 ### 5.1 SYNAPSE: social intelligence and group decision-making
 *Owner: Skylar · branch `skylar/synapse` · port 8101 · prompt [`prompts/SKYLAR_SYNAPSE.md`](prompts/SKYLAR_SYNAPSE.md)*
@@ -199,8 +194,6 @@ Understands what a group actually wants to do together.
 - **Forgotten plans:** "You've discussed Yosemite 7 times in 4 months..." (optional, respectful).
 - **Outputs:** `ExperienceBrief` (+ `SchedulingRequest` for Ordinal): categories, ranked destinations, member
   preferences, constraints, budget bounds, dates, confidence, evidence, unresolved questions, consensus explanation.
-- **Marketplace:** "Turn messy group conversations and conflicting preferences into one recommendation that
-  balances everyone's needs." (team decisions, survey consensus, group purchasing, community management...)
 
 ### 5.2 ORDINAL: scheduling and personal time intelligence
 *Owner: Jared · branch `jared/ordinal` · port 8102 · prompt [`prompts/JARED_ORDINAL.md`](prompts/JARED_ORDINAL.md)*
@@ -213,15 +206,13 @@ An empty calendar does not mean someone is free.
   difficulty and buffers; always visible, editable, and marked estimated vs confirmed.
 - **Personalized scheduling:** learns (with consent) that someone studies Sunday nights, avoids early mornings,
   protects the day before exams, prefers weekend trips.
-- **Agent-to-agent negotiation (BAND / A2A showcase):** each person has a personal Ordinal agent; agents
+- **Agent-to-agent negotiation:** each person has a personal Ordinal agent; agents
   propose, reject and counter windows over uAgents, sharing only availability and public reasons, never
   event titles, grades or medical details.
 - **Optimization:** participants, duration, travel, prep, academic conflicts, sleep, buffers, reliability ->
   top 3 windows with explanations, or the smallest change that improves attendance.
 - **Outputs:** `SchedulingResult`: ranked windows, availability, feasibility, protected time, conflict reasons,
   alternatives, confidence, travel buffers. Accepts `SchedulingRequest`, `OrdinalInput`, `AvailabilityRevisionRequest`.
-- **Marketplace:** "Discover genuine availability by accounting for calendars, invisible workloads, personal
-  preferences and competing obligations."
 
 ### 5.3 ATLAS: autonomous experience planning and optimization
 *Owner: Skylar · branch `skylar/atlas` · port 8103 · prompt [`prompts/SKYLAR_ATLAS.md`](prompts/SKYLAR_ATLAS.md)*
@@ -241,8 +232,6 @@ Turns interests + time into a realistic plan. Not an LLM itinerary: a structured
   candidates only. Visualize the real process (candidate stream, rejections, cost-vs-satisfaction scatter).
 - **Commitment:** event card, one-tap RSVP, live attendance, cost recalculation as people join, calendar
   invites, itinerary, responsibilities, re-planning on cancellations. No purchases without explicit approval.
-- **Marketplace:** "Evaluate hundreds of experience configurations and get the three best options for your
-  group's preferences, schedule and budget."
 
 ### 5.4 NOSTALGIA: personalized memory intelligence
 *Owner: Jared · branch `jared/nostalgia` · port 8104 · prompt [`prompts/JARED_NOSTALGIA.md`](prompts/JARED_NOSTALGIA.md)*
@@ -265,8 +254,6 @@ The emotional climax and the growth loop.
   for *feel*, not a template to copy).
 - **Sharing:** private by default; approve/remove/reorder/pin before export; image cards, vertical stories,
   embeds, recap data. Never auto-publish private media.
-- **Marketplace:** "Transform photos, videos, conversations and shared experiences into a personalized recap
-  people actually want to share."
 
 ---
 
@@ -371,7 +358,7 @@ to `bash scripts/sync.sh`. Details: [`docs/INTEGRATION.md`](docs/INTEGRATION.md)
 README.md  CLAUDE.md  .env.example  .gitignore
 agents/
   synapse/ ordinal/ atlas/ nostalgia/   agent.py · src/jump_<agent>/ · tests/ · fixtures/ · ui/ ·
-                                        requirements.txt · README.md · MARKETPLACE.md · CLAUDE.md
+                                        README.md
 shared/
   jump_shared/      contracts · envelope · runtime · llm · config · ids · fixtures loader (python package)
   contracts/        exported JSON Schemas
@@ -380,7 +367,6 @@ shared/
   tests/
 backend/conductor/  end-to-end pipeline agent (integration)
 frontend/           Next.js app (per-agent routes, API proxy)
-integrations/       adapters for external marketplace agents and APIs
 prompts/            the four master build prompts
 scripts/            setup · launch-* · run-agent · run-demo · test-all · sync · build_fixtures · export_schemas ·
                     pipeline_offline · chat_test
@@ -430,56 +416,6 @@ See [`docs/INTEGRATION.md`](docs/INTEGRATION.md).
 
 ---
 
-## 13. Publishing to Agentverse and ASI:One
-
-Summary (full checklist in [`docs/PUBLISHING.md`](docs/PUBLISHING.md)):
-1. `bash scripts/setup.sh` (private seeds) and set `JUMP_MAILBOX=true` in `.env` (or per command).
-2. `JUMP_MAILBOX=true bash scripts/run-agent.sh <agent>`. Open the **Agent Inspector** link in the log, click
-   **Connect -> Mailbox -> Finish**. The agent is now registered on Agentverse with a mailbox.
-3. On agentverse.ai, open the agent and complete the profile: name, avatar, the README (`agents/<agent>/README.md`
-   is published automatically as the agent README), keywords/tags from `MARKETPLACE.md`.
-4. Verify: chat with the agent in Agentverse / ASI:One, and from another machine with
-   `python scripts/chat_test.py <agent1...address> "hi"`. Record the address in `docs/PUBLISHING.md`.
-5. Keep the process running (laptop awake, or deploy to a host) during judging.
-
-**An agent is only "published" when a live chat round-trip has been verified.** Do not claim otherwise.
-
----
-
-## 14. Marketplace and hackathon strategy
-
-- Four independently valuable agents, each demonstrable in 30 seconds via ASI:One with zero setup (send "hi"
-  and get a useful result on sample data; send JSON to use your own).
-- Each has `MARKETPLACE.md`: name, one-liner, long description, 3 example prompts, sample input/output,
-  connection instructions, suggested pricing, limitations, demo script, integration example, verification checklist.
-- Publish each agent as soon as its minimum version works. Don't wait for the full app.
-- Integrate **at least three external agents from three different creators** where they genuinely change our
-  output (weather, restaurants, transport pricing, captioning, transcription...). Record each in
-  [`docs/EXTERNAL_AGENTS.md`](docs/EXTERNAL_AGENTS.md).
-- Sponsor tracks to consider: Best Use of Fetch.ai, Most Popular Agent, BAND agent-to-agent communication
-  (Ordinal negotiation, the conductor pipeline), Finch Skills, AdaL, Runware (Nostalgia visuals). Verify each
-  track's current rules at the event before investing time.
-
----
-
-## 15. Hackathon priorities
-
-Check the submission deadline first and plan from the hours remaining.
-
-**Priority 0 (required):** four working uAgents · isolated branches · shared contracts · Agentverse compatibility ·
-marketplace docs · tests · sample data · end-to-end flow · real agent-to-agent messages · honest real-vs-mock labels.
-
-**Priority 1 (high impact):** Synapse reading natural chat · Ordinal visibly protecting study time · Atlas
-evaluating 100+ real candidates · three differentiated recommendations · one-tap RSVP · Nostalgia recap ·
-external agent integrations · polished standalone demos.
-
-**Priority 2 (if time):** live Google Calendar · live Canvas · social media import · advanced video · automated
-preference learning · auth · persistent social graph · full expense management · relationship intelligence.
-
-Never let an external integration block the core demo: every integration has a labeled fixture fallback.
-
----
-
 ## 16. The demo
 
 1. **The problem:** a realistic group chat with months of abandoned plans; "Bro are we ever actually going to Tahoe?"
@@ -510,7 +446,7 @@ Navigation (consumer app): Home · Groups · Upcoming · Discover · Memories ·
 ## 18. Rules we never break
 
 - Never commit API keys, agent seeds, OAuth tokens, personal data or `.env` files.
-- Never fabricate integrations, deployments, marketplace activity, simulation counts, stats or test results.
+- Never fabricate integrations, deployments, usage numbers, simulation counts, stats or test results.
 - Label mock data as mock (in payloads via `provenance`, and in the UI).
 - Never treat a reaction emoji as a commitment; never infer sensitive traits; no unauthorized face recognition.
 - Never share private calendar titles, grades or medical details between people.

@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Camera, ChefHat, Clock, Compass, Flame, Music, Sparkles, Sunrise, Trophy } from "lucide-react";
 
-import { PHOTO_SLIDES, artUrl, badgeFor, colorOf, isPlaceholderMedia, isVideoFile, mediaById, mediaUrl, nameOf, shownArt, splitSentences } from "./media";
-import type { Recap, RecapArt, RecapAward, RecapMedia, RecapSlide } from "./types";
+import { colorOf, isPlaceholderMedia, isVideoFile, mediaById, mediaUrl, nameOf, splitSentences } from "./media";
+import type { Recap, RecapAward, RecapMedia, RecapSlide } from "./types";
 
 type SlideProps = { slide: RecapSlide; recap: Recap; paused: boolean };
 
@@ -20,33 +20,6 @@ export function SampleBadge({ label = "Sample media" }: { label?: string }) {
     <span className="rounded-full bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white ring-1 ring-white/20 backdrop-blur">
       {label}
     </span>
-  );
-}
-
-/** Label for anything AI-generated on screen (Runware art). Never omitted when art is shown. */
-export function AiArtBadge() {
-  return (
-    <span
-      className="rounded-full bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white ring-1 ring-white/20 backdrop-blur"
-      title="Stylized background and badge art generated with Runware. Decoration only: no people, never a real photo."
-    >
-      AI art · Runware
-    </span>
-  );
-}
-
-function ArtImage({ art, kenBurns = false, className = "" }: { art: RecapArt; kenBurns?: boolean; className?: string }) {
-  return (
-    <motion.img
-      src={artUrl(art) ?? undefined}
-      alt=""
-      aria-hidden
-      className={`absolute inset-0 h-full w-full object-cover ${className}`}
-      initial={kenBurns ? { scale: 1.1 } : false}
-      animate={kenBurns ? { scale: 1 } : undefined}
-      transition={{ duration: 8, ease: "easeOut" }}
-      draggable={false}
-    />
   );
 }
 
@@ -73,21 +46,18 @@ export function MediaFill({
   kenBurns = false,
   paused = false,
   quiet = false,
-  art,
 }: {
   media?: RecapMedia;
   className?: string;
   kenBurns?: boolean;
   paused?: boolean;
   quiet?: boolean;
-  art?: RecapArt | null;
 }) {
   const url = media ? mediaUrl(media.uri) : null;
   const [broken, setBroken] = useState(false);
-  // Fixture placeholders are SVG cards with baked-in labels: show the slide's AI art if it has some (labeled by the
-  // player), else clean gradient sample art. A real contributed photo always wins over AI art.
+  // Fixture placeholders are SVG cards with baked-in labels: show clean gradient sample art instead.
   if (!media || !url || broken || isPlaceholderMedia(media)) {
-    return art && artUrl(art) && !broken ? <ArtImage art={art} kenBurns={kenBurns} /> : <Placeholder media={media} quiet={quiet} />;
+    return <Placeholder media={media} quiet={quiet} />;
   }
   if (isVideoFile(media.uri)) {
     return (
@@ -183,7 +153,7 @@ function Opening({ slide, recap }: SlideProps) {
   const p = slide.palette!;
   return (
     <div className="absolute inset-0">
-      <MediaFill media={media} kenBurns art={slide.background_art} />
+      <MediaFill media={media} kenBurns />
       <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 25%, ${p.background}EE 78%)` }} />
       <div className="absolute inset-x-0 bottom-0 space-y-4 p-7 pb-12">
         <Kicker color={p.accent}>{slide.kicker}</Kicker>
@@ -216,7 +186,7 @@ function HowItStarted({ slide, recap }: SlideProps) {
         animate={{ clipPath: "circle(120% at 50% 46%)" }}
         transition={{ delay: 2.1, duration: 1.4, ease }}
       >
-        <MediaFill media={media} kenBurns art={slide.background_art} />
+        <MediaFill media={media} kenBurns />
         <div className="absolute inset-0 bg-black/30" />
       </motion.div>
       <div className="absolute inset-x-0 top-0 p-7 pt-14">
@@ -251,7 +221,7 @@ function MadeItOut({ slide, recap }: SlideProps) {
   return (
     <div className="absolute inset-0 flex flex-col">
       <div className="relative flex-1 overflow-hidden">
-        <MediaFill media={media} kenBurns art={slide.background_art} />
+        <MediaFill media={media} kenBurns />
         <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${p.background}00 40%, ${p.background})` }} />
         {slide.body && (
           <motion.div
@@ -397,7 +367,6 @@ const AWARD_ICONS: Record<string, typeof Trophy> = {
 
 function AwardCard({ award, recap, index, accent }: { award: RecapAward; recap: Recap; index: number; accent: string }) {
   const Icon = AWARD_ICONS[award.award_id] ?? Trophy;
-  const badge = badgeFor(recap, award.award_id);
   const color = colorOf(recap, award.recipient_id);
   return (
     <div className="[perspective:900px]">
@@ -408,22 +377,13 @@ function AwardCard({ award, recap, index, accent }: { award: RecapAward; recap: 
         transition={{ opacity: { delay: index * 0.12 }, y: { delay: index * 0.12 }, rotateY: { delay: 0.8 + index * 0.55, duration: 0.7, ease } }}
       >
         <div className="absolute inset-0 flex items-center gap-3 rounded-2xl bg-white/10 px-4 ring-1 ring-white/15 [backface-visibility:hidden]">
-          {badge ? (
-            // eslint-disable-next-line @next/next/no-img-element -- local generated asset, sized by CSS
-            <img src={artUrl(badge)!} alt="" aria-hidden className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white/20" />
-          ) : (
-            <Icon className="h-6 w-6 shrink-0" style={{ color: accent }} />
-          )}
+          <Icon className="h-6 w-6 shrink-0" style={{ color: accent }} />
           <p className="nst-display text-lg font-black leading-tight">{award.title}</p>
         </div>
         <div
-          className={`absolute inset-0 flex flex-col justify-center rounded-2xl px-4 [backface-visibility:hidden] [transform:rotateY(180deg)] ${badge ? "pr-16" : ""}`}
+          className="absolute inset-0 flex flex-col justify-center rounded-2xl px-4 [backface-visibility:hidden] [transform:rotateY(180deg)]"
           style={{ background: color, color: "#0B0B10" }}
         >
-          {badge && (
-            // eslint-disable-next-line @next/next/no-img-element -- local generated asset, sized by CSS
-            <img src={artUrl(badge)!} alt="" aria-hidden className="absolute right-3 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full object-cover ring-2 ring-black/15" />
-          )}
           <p className="text-[10px] font-black uppercase tracking-widest opacity-70">{award.title}</p>
           <p className="nst-display text-xl font-black leading-none">{nameOf(recap, award.recipient_id)}</p>
           <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-tight">{award.reason}</p>
@@ -547,7 +507,7 @@ function Friendship({ slide, recap }: SlideProps) {
   const p = slide.palette!;
   return (
     <div className="absolute inset-0">
-      {(media || slide.background_art) && <MediaFill media={media} kenBurns art={slide.background_art} />}
+      {media && <MediaFill media={media} kenBurns />}
       <div className="absolute inset-0" style={{ background: `radial-gradient(120% 80% at 50% 30%, transparent 30%, ${p.background}F2 80%)` }} />
       <div className="absolute inset-x-0 bottom-0 space-y-3 p-7 pb-12">
         <Kicker color={p.accent}>{slide.kicker}</Kicker>
@@ -630,16 +590,8 @@ const COMPOSITIONS: Record<string, (p: SlideProps) => React.ReactElement> = {
 export function SlideView(props: SlideProps) {
   const C = COMPOSITIONS[props.slide.kind] ?? Opening;
   const p = props.slide.palette ?? { background: "#0B0B10", foreground: "#FFFFFF", accent: "#FF5A36" };
-  // Text-first slides get their AI art as a dimmed backdrop; the palette overlay keeps text contrast (WCAG-checked).
-  const backdrop = !PHOTO_SLIDES.has(props.slide.kind) ? shownArt(props.recap, props.slide) : null;
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ background: p.background, color: p.foreground }}>
-      {backdrop && (
-        <>
-          <ArtImage art={backdrop} kenBurns />
-          <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${p.background}C8, ${p.background}E6 45%, ${p.background}F2)` }} />
-        </>
-      )}
       <C {...props} slide={{ ...props.slide, palette: p }} />
     </div>
   );

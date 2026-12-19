@@ -22,17 +22,6 @@ export type RealityRow = {
   note?: string | null;
 };
 
-/** Decorative AI-generated art (Runware): stylized, no people, always labeled. */
-export type RecapArt = {
-  asset_id: string;
-  uri: string;
-  provider: string;
-  model?: string | null;
-  prompt?: string | null;
-  ai_generated: boolean;
-  label: string;
-};
-
 export type SlideKind =
   | "opening" | "how_it_started" | "made_it_out" | "numbers" | "funniest_moment" | "quote" | "awards"
   | "expectations_vs_reality" | "highlight_reel" | "friendship" | "next_adventure" | "custom";
@@ -58,7 +47,6 @@ export type RecapSlide = {
   caption?: string | null;
   rows?: RealityRow[];
   pinned?: boolean;
-  background_art?: RecapArt | null;
 };
 
 export type RecapMedia = {
@@ -92,7 +80,6 @@ export type Recap = {
   people?: RecapPerson[];
   viewer_user_id?: string | null;
   is_sample?: boolean;
-  award_badges?: Record<string, RecapArt>;
   report?: {
     approved_media: number;
     near_duplicate_clusters: string[][];

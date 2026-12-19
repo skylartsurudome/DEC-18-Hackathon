@@ -897,7 +897,7 @@
             }
           ],
           "default": null,
-          "description": "For external marketplace agents: the creator/team name.",
+          "description": "For external sources: the creator or team name.",
           "title": "Creator"
         },
         "agent_address": {

@@ -104,9 +104,8 @@ class Skeleton:
 class RunContext:
     """Everything derived once per run from the input + catalog."""
 
-    def __init__(self, inp: AtlasInput, cat: dict, external: Optional[dict] = None):
+    def __init__(self, inp: AtlasInput, cat: dict):
         self.inp = inp
-        self.external = external or {}
         self.brief = inp.brief
         self.cat = cat
         self.weights = normalize_weights(inp.weights)
@@ -123,11 +122,6 @@ class RunContext:
         lat, lon = _center(cat)
         self.weather = wx.load(cat, trip_days, lat, lon)
         self.notes += self.weather.notes
-        ext_sp = self.external.get("storm_prob") or {}
-        for d, p in ext_sp.items():   # external agent's call blended 50/50 with our prior
-            if d in self.weather.storm_prob:
-                self.weather.storm_prob[d] = round(0.5 * self.weather.storm_prob[d] + 0.5 * p, 3)
-        self.notes += self.external.get("notes", [])
         self.chain_days = {date.fromisoformat(d) for d in cat["transport"].get("chain_control_risk_days", [])}
         self.resorts_by_area: dict[str, list[dict]] = {}
         for r in cat["resorts"]:

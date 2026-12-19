@@ -113,7 +113,6 @@ optimization.
 | Event card, RSVP re-split, `.ics` | working via REST and the `/atlas` page |
 | Weather | Open-Meteo forecast when the trip is ≤ 15 days out; otherwise sample weather + Open-Meteo archive climatology (real observations) for storm odds |
 | Ordinal revision loop | Atlas sends `AvailabilityRevisionRequest`; Ordinal doesn't accept it yet (see `CHANGES_NEEDED.md`), so Atlas explains the binding constraint instead |
-| External marketplace agents | adapter built and tested offline; no live round-trip verified yet |
 | Agentverse mailbox / ASI:One | **not yet verified** |
 
 _Data honesty: every response says whether it used live data or sample data (`provenance.mode`)._
@@ -157,5 +156,3 @@ re-split. Without the agent running, the page shows a recorded real run, labeled
   memorable lodging, the text says so instead of claiming a higher score.
 - `AtlasPlan` with all scores is ~2.3 MB (under uAgents' 10 MB limit); the `/atlas/api` bridge compacts it for browsers.
 - Agent state (event RSVPs) lives in uAgents storage (`agent1…_data.json`, gitignored); delete it to reset a demo.
-- External agents: set `ATLAS_EXTERNAL_AGENTS="weather=<address>|<creator>"`. Candidates found on Agentverse
-  are listed in `adapters/external_agents.py`; add a row to `docs/EXTERNAL_AGENTS.md` only after a verified call.
