@@ -1,4 +1,4 @@
-"""Chat UX for ASI:One / Agentverse: intents over free text, JSON input, helpful errors. Replies < ~3,500 chars."""
+"""Text chat interface: intents over free text, JSON input, helpful errors. Replies < ~3,500 chars."""
 
 from __future__ import annotations
 
@@ -248,7 +248,7 @@ Want to see it first? Say **"sample"** for a fictional Tahoe trip, or **"format"
 
 
 def _flavor(recap, parsed) -> str:
-    """One optional AI-written line (ASI:One / Claude via get_llm), from facts already in the recap. Never required."""
+    """One optional AI-written line (Claude via get_llm), from facts already in the recap. Never required."""
     import os
     from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutTimeout
 

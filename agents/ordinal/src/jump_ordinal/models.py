@@ -1,4 +1,4 @@
-"""Ordinal-specific payloads (pydantic v2, carried in the shared envelope like any contract).
+"""Ordinal-specific payloads (pydantic v2, sent as JSON like any contract).
 
 These are additive and owned by Ordinal; the shared contracts are untouched.
 """

@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[2]
 TEXT_SUFFIXES = {".py", ".ts", ".tsx", ".js", ".mjs", ".md", ".json", ".toml", ".sh", ".yaml", ".yml", ".txt",
                  ".css", ".example"}
 SKIP_PREFIXES = ("docs/superpowers/",)
-SKIP_FILES = {"frontend/package-lock.json", "shared/tests/test_repo_hygiene.py"}
+# test_llm.py names the removed provider on purpose, to prove it falls back to the mock.
+SKIP_FILES = {"frontend/package-lock.json", "shared/tests/test_repo_hygiene.py", "shared/tests/test_llm.py"}
 
 SPONSOR_PATTERNS = [re.compile(p) for p in [
     r"(?i)runware", r"(?i)shelled", r"(?i)\bfinch\b", r"\bBAND\b", r"(?i)band[_-]sdk", r"(?i)band\.ai",
@@ -45,4 +46,15 @@ def scan(patterns: list[re.Pattern]) -> list[str]:
 
 def test_no_sponsor_references():
     hits = scan(SPONSOR_PATTERNS)
+    assert hits == [], "\n".join(hits[:40])
+
+
+FETCH_PATTERNS = [re.compile(p) for p in [
+    r"(?i)uagents", r"(?i)agentverse", r"(?i)\balmanac\b", r"(?i)asi:?one", r"(?i)\basi1\b", r"(?i)asi_one",
+    r"(?i)fetch\.ai", r"(?i)innovationlab", r"\bagent1q[a-z0-9]{20,}",
+]]
+
+
+def test_no_fetch_runtime_references():
+    hits = scan(FETCH_PATTERNS)
     assert hits == [], "\n".join(hits[:40])

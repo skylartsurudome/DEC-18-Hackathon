@@ -1,5 +1,5 @@
 {
- "_note": "Recorded run of the real Ordinal agent (live personal-agent negotiation) on the fictional Tahoe sample; shown only when the agent is offline.",
+ "_note": "Recorded in-process run of the Ordinal engine on the fictional Tahoe sample; shown only when the backend is offline.",
  "request": {
   "experience_id": "exp_tahoe_winter_2027",
   "group_id": "grp_the_group_chat",
@@ -149,105 +149,105 @@
    },
    {
     "round": 1,
-    "actor": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
+    "actor": "personal-agent:usr_maya",
     "action": "reject",
     "window_id": "win_0ce05c70daea",
     "public_reason": "prior commitment"
    },
    {
     "round": 1,
-    "actor": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
+    "actor": "personal-agent:usr_maya",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 124 of 159 proposed windows"
    },
    {
     "round": 1,
-    "actor": "agent1qwrtmfc8dttrnt7h0ullnyv0eedrf48wk5cadvxx4nhvvk9kp5227menzcf",
+    "actor": "personal-agent:usr_theo",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 159 of 159 proposed windows"
    },
    {
     "round": 1,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "counter",
     "window_id": "win_d3163004737b",
     "public_reason": "class: could do it if we leave at 4:00 PM instead of 2:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "counter",
     "window_id": "win_0ce05c70daea",
     "public_reason": "class: could do it if we leave at 4:00 PM instead of 2:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 129 of 159 proposed windows"
    },
    {
     "round": 1,
-    "actor": "agent1qvyckmcyegvfee2aycy84lflfamtn94t9shz0e2jf94k4f5lxhqkksxau7v",
+    "actor": "personal-agent:usr_jordan",
     "action": "counter",
     "window_id": "win_6fb6b5e3cbd6",
     "public_reason": "protected study time: could do it if we come back Sun Jan 17, 3:00 PM instead of Mon Jan 18, 3:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1qvyckmcyegvfee2aycy84lflfamtn94t9shz0e2jf94k4f5lxhqkksxau7v",
+    "actor": "personal-agent:usr_jordan",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 90 of 159 proposed windows"
    },
    {
     "round": 1,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "counter",
     "window_id": "win_9955383edad4",
     "public_reason": "work shift: could do it if we leave Sat Jan 9, 4:00 PM instead of Fri Jan 8, 2:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "reject",
     "window_id": "win_0ce05c70daea",
     "public_reason": "work shift"
    },
    {
     "round": 1,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 87 of 159 proposed windows"
    },
    {
     "round": 1,
-    "actor": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7",
+    "actor": "personal-agent:usr_leo",
     "action": "counter",
     "window_id": "win_9955383edad4",
     "public_reason": "work shift: could do it if we leave at 3:00 PM instead of 2:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7",
+    "actor": "personal-agent:usr_leo",
     "action": "counter",
     "window_id": "win_d3163004737b",
     "public_reason": "work shift: could do it if we leave at 3:00 PM instead of 2:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7",
+    "actor": "personal-agent:usr_leo",
     "action": "counter",
     "window_id": "win_0ce05c70daea",
     "public_reason": "work shift: could do it if we leave at 3:00 PM instead of 2:00 PM"
    },
    {
     "round": 1,
-    "actor": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7",
+    "actor": "personal-agent:usr_leo",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 117 of 159 proposed windows"
@@ -303,91 +303,91 @@
    },
    {
     "round": 2,
-    "actor": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
+    "actor": "personal-agent:usr_maya",
     "action": "reject",
     "window_id": "win_d8f10259cff1",
     "public_reason": "prior commitment"
    },
    {
     "round": 2,
-    "actor": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
+    "actor": "personal-agent:usr_maya",
     "action": "reject",
     "window_id": "win_cc8ac73c241e",
     "public_reason": "prior commitment"
    },
    {
     "round": 2,
-    "actor": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
+    "actor": "personal-agent:usr_maya",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 5 of 7 proposed windows"
    },
    {
     "round": 2,
-    "actor": "agent1qwrtmfc8dttrnt7h0ullnyv0eedrf48wk5cadvxx4nhvvk9kp5227menzcf",
+    "actor": "personal-agent:usr_theo",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 7 of 7 proposed windows"
    },
    {
     "round": 2,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "counter",
     "window_id": "win_71d1083a8ae6",
     "public_reason": "class: could do it if we leave at 4:00 PM instead of 3:00 PM"
    },
    {
     "round": 2,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "counter",
     "window_id": "win_cc8ac73c241e",
     "public_reason": "class: could do it if we leave at 4:00 PM instead of 3:00 PM"
    },
    {
     "round": 2,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 5 of 7 proposed windows"
    },
    {
     "round": 2,
-    "actor": "agent1qvyckmcyegvfee2aycy84lflfamtn94t9shz0e2jf94k4f5lxhqkksxau7v",
+    "actor": "personal-agent:usr_jordan",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 7 of 7 proposed windows"
    },
    {
     "round": 2,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "counter",
     "window_id": "win_ae7ebc1821e2",
     "public_reason": "work shift: could do it if we leave Sat Jan 9, 5:00 PM instead of Fri Jan 8, 3:00 PM"
    },
    {
     "round": 2,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "reject",
     "window_id": "win_d8f10259cff1",
     "public_reason": "work shift"
    },
    {
     "round": 2,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "reject",
     "window_id": "win_cc8ac73c241e",
     "public_reason": "work shift"
    },
    {
     "round": 2,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 4 of 7 proposed windows"
    },
    {
     "round": 2,
-    "actor": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7",
+    "actor": "personal-agent:usr_leo",
     "action": "info",
     "window_id": null,
     "public_reason": "accepts 7 of 7 proposed windows"
@@ -401,42 +401,42 @@
    },
    {
     "round": 3,
-    "actor": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
+    "actor": "personal-agent:usr_maya",
     "action": "accept",
     "window_id": "win_4fd6462706e2",
     "public_reason": "free"
    },
    {
     "round": 3,
-    "actor": "agent1qwrtmfc8dttrnt7h0ullnyv0eedrf48wk5cadvxx4nhvvk9kp5227menzcf",
+    "actor": "personal-agent:usr_theo",
     "action": "accept",
     "window_id": "win_4fd6462706e2",
     "public_reason": "free"
    },
    {
     "round": 3,
-    "actor": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
+    "actor": "personal-agent:usr_priya",
     "action": "accept",
     "window_id": "win_4fd6462706e2",
     "public_reason": "free"
    },
    {
     "round": 3,
-    "actor": "agent1qvyckmcyegvfee2aycy84lflfamtn94t9shz0e2jf94k4f5lxhqkksxau7v",
+    "actor": "personal-agent:usr_jordan",
     "action": "accept",
     "window_id": "win_4fd6462706e2",
     "public_reason": "free"
    },
    {
     "round": 3,
-    "actor": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
+    "actor": "personal-agent:usr_sam",
     "action": "accept",
     "window_id": "win_4fd6462706e2",
     "public_reason": "free"
    },
    {
     "round": 3,
-    "actor": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7",
+    "actor": "personal-agent:usr_leo",
     "action": "accept",
     "window_id": "win_4fd6462706e2",
     "public_reason": "free"
@@ -467,23 +467,14 @@
      "agent_address": null,
      "retrieved_at": null,
      "is_mock": true
-    },
-    {
-     "name": "Ordinal personal agents (uAgents)",
-     "kind": "agent",
-     "url": null,
-     "creator": null,
-     "agent_address": null,
-     "retrieved_at": null,
-     "is_mock": false
     }
    ],
    "generated_by": "ordinal@0.1.0",
-   "generated_at": "2026-12-18T22:10:02.582164Z",
+   "generated_at": "2026-12-19T22:23:23.278283Z",
    "contract_version": "1.0.0",
    "notes": [
     "Sample data: fictional people and calendars (Tahoe fixture).",
-    "Negotiation: 2 round(s) between 6 personal agents (real uAgent messages), 160 ms."
+    "Negotiation: 2 round(s) between 6 personal agents (in-process), 72 ms."
    ]
   }
  },
@@ -1310,21 +1301,13 @@
     ],
     "reserved_today_hours": 12.0
    },
-   "agents": {
-    "usr_maya": "agent1qtuj6zv3v6hxprhep4v54k4cz6pyrsw7ht7vruezy5zkuwr5yk3dxmjv376",
-    "usr_theo": "agent1qwrtmfc8dttrnt7h0ullnyv0eedrf48wk5cadvxx4nhvvk9kp5227menzcf",
-    "usr_priya": "agent1qdq343lvt22r4agvx7v9crq8yf8pvqvsvsxx8v2pda0v7spsew2jjk25cf2",
-    "usr_jordan": "agent1qvyckmcyegvfee2aycy84lflfamtn94t9shz0e2jf94k4f5lxhqkksxau7v",
-    "usr_sam": "agent1q0a9t07va2lrlfldecp8edvn9krgx6n224mzjv44ucs5eepfqpxggprg4vx",
-    "usr_leo": "agent1qtryjzaw5m3n2cwdv2kvksyfxvl64lcnsteuky23n3lenpq3lf0mjlxyvh7"
-   },
    "provenance_mode": "mock"
   },
   "provenance": {
    "mode": "mock",
    "sources": [],
    "generated_by": "ordinal@0.1.0",
-   "generated_at": "2026-12-18T22:10:02.604557Z",
+   "generated_at": "2026-12-19T22:23:23.296382Z",
    "contract_version": "1.0.0",
    "notes": [
     "Public labels only: no titles, courses or reasons."

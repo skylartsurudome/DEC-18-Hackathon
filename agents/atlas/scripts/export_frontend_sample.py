@@ -19,7 +19,7 @@ ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE.parent / "src"), str(ROOT / "shared")]
 os.environ.setdefault("ATLAS_OFFLINE", "1")   # reproducible: catalog weather + fixed storm priors
 
-from jump_shared.envelope import to_payload  # noqa: E402
+from jump_shared.contracts import to_payload  # noqa: E402
 from jump_atlas import commit, core  # noqa: E402
 from jump_atlas.compact import compact_plan  # noqa: E402
 

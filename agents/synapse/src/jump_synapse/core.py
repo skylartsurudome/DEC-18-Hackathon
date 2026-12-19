@@ -1,11 +1,11 @@
-"""Synapse core: the entry points used by agent.py, the REST API, the conductor and tests.
+"""Synapse core: the entry points used by the backend API, the offline pipeline and tests.
 
     run(inp: SynapseInput) -> ExperienceBrief          (the engine; deterministic without API keys)
     run_payload(payload: dict) -> ExperienceBrief
     analyze_payload(payload: dict) -> SynapseAnalysis  (brief + per-person signals for the UI)
     demo_input() -> SynapseInput                       (the shared Tahoe sample)
     summarize(brief) -> str                            (chat-sized markdown)
-    handle_chat(text) -> str                           (ASI:One / Agent Chat Protocol)
+    handle_chat(text) -> str                           (text chat interface)
 """
 
 from __future__ import annotations
@@ -144,7 +144,7 @@ def _priorities_from_text(text: str) -> dict[str, float]:
 
 
 async def handle_chat(text: str) -> str:
-    """ASI:One chat entry point.
+    """Text chat entry point.
 
     * a JSON object matching SynapseInput -> run on it
     * a pasted chat log ("Name: message" lines) -> run on it

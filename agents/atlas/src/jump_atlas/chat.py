@@ -1,4 +1,4 @@
-"""Chat UX (ASI:One / Agentverse): free text -> run on labeled sample data with the user's tweaks; JSON -> real run.
+"""Text chat interface: free text -> run on labeled sample data with the user's tweaks; JSON -> real run.
 
 Free text is parsed deterministically (regex) for: budget cap, number of people, nights, departure city is NOT
 supported (sample catalog is Berkeley -> Tahoe), and emphasis (value / memorable / weather / cooking). An LLM is

@@ -1,31 +1,20 @@
 """Personal Ordinal agents.
 
 ``PersonalEvaluator`` is the private brain: it holds one person's calendar, workloads and preferences and turns a
-``WindowProposal`` into a ``WindowVote`` with public fields only. The same evaluator runs inside a real uAgent
-(``make_personal_agent``) and in the in-process fallback, so both paths give identical answers.
-
-Seeds are derived deterministically from ``ORDINAL_SEED`` + user_id with HMAC, so personal-agent addresses are
-stable and private; nothing is hardcoded.
+window proposal into votes with public fields only. The coordinator talks to it through ``LocalTransport``.
 """
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
-import hmac
 import json
-import os
 from datetime import date, datetime
 from typing import Any, Optional
 
 from jump_shared.contracts import AcademicWorkload, CalendarEvent, PersonalSchedulingPrefs, SchedulingConstraint
-from jump_shared.runtime import agent_seed
 
 from ..personal import PersonalCalendar, Vote, WindowSpec
 from ..timegrid import Grid
-from .protocol import NegotiationDone, WindowProposal, WindowVote, negotiation_protocol
-
-PERSONAL_PORT = int(os.getenv("ORDINAL_PERSONAL_PORT", "8110"))
 
 
 def spec_to_dict(spec: WindowSpec) -> dict[str, Any]:
@@ -78,41 +67,3 @@ class PersonalEvaluator:
             votes.append(d)
         return {"negotiation_id": proposal["negotiation_id"], "round": proposal["round"], "user_id": self.user_id,
                 "has_data": pc.has_data, "hidden_workload_hours": pc.hidden_workload_hours, "votes": votes}
-
-
-# ---------------------------------------------------------------------------
-# Real uAgents
-# ---------------------------------------------------------------------------
-
-
-def personal_seed(user_id: str) -> str:
-    """HMAC(ORDINAL_SEED, user_id): stable, private, never hardcoded."""
-    base = agent_seed("ordinal", quiet=True)
-    return "ordinal-personal-" + hmac.new(base.encode(), user_id.encode(), hashlib.sha256).hexdigest()
-
-
-def personal_address(user_id: str) -> str:
-    from uagents.crypto import Identity
-    return Identity.from_seed(personal_seed(user_id), 0).address
-
-
-def make_personal_agent(evaluator: PersonalEvaluator, port: int = PERSONAL_PORT):
-    """A real uAgent with its own address that answers WindowProposal with WindowVote."""
-    from uagents import Agent, Context
-
-    agent = Agent(name=f"ordinal-personal-{evaluator.user_id}", seed=personal_seed(evaluator.user_id),
-                  port=port, endpoint=[f"http://127.0.0.1:{port}/submit"], publish_agent_details=False,
-                  enable_agent_inspector=False)
-    proto = negotiation_protocol()
-
-    @proto.on_message(WindowProposal, replies={WindowVote})
-    async def _on_proposal(ctx: Context, sender: str, msg: WindowProposal) -> None:
-        data = await asyncio.to_thread(evaluator.vote, msg.dict())
-        await ctx.send(sender, WindowVote(**data))
-
-    @proto.on_message(NegotiationDone)
-    async def _on_done(ctx: Context, sender: str, msg: NegotiationDone) -> None:
-        ctx.logger.info("negotiation %s settled on %s", msg.negotiation_id, msg.window_id)
-
-    agent.include(proto, publish_manifest=False)
-    return agent

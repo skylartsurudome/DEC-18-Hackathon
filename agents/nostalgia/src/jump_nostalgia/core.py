@@ -1,4 +1,4 @@
-"""Nostalgia core: the entry points used by agent.py, the REST API, the conductor and tests.
+"""Nostalgia core: the entry points used by the backend API, the offline pipeline and tests.
 
 ``run(inp: NostalgiaInput) -> ExperienceRecap`` (returns a ``NostalgiaRecap``, a subclass with optional extras).
 """
@@ -147,7 +147,7 @@ def summarize(result: ExperienceRecap) -> str:
 
 
 async def handle_chat(text: str) -> str:
-    """ASI:One chat entry point (free text intents or a NostalgiaInput JSON object)."""
+    """Text chat entry point (free text intents or a NostalgiaInput JSON object)."""
     from .chat import respond
 
     return respond(text)

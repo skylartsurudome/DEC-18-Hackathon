@@ -1,4 +1,4 @@
-"""Atlas core: the entry points used by agent.py, the REST API, the conductor and tests.
+"""Atlas core: the entry points used by the backend API, the offline pipeline and tests.
 
 ``run`` is the full simulation engine (``planner``). ``baseline.py`` is kept only as a reference.
 """
@@ -60,7 +60,7 @@ def summarize(result: AtlasPlan) -> str:
 
 
 async def handle_chat(text: str) -> str:
-    """ASI:One chat entry point.
+    """Text chat entry point.
 
     * a JSON object matching AtlasInput -> run on it
     * anything else -> run the labeled Tahoe sample (with tweaks read from the text) so people see value fast

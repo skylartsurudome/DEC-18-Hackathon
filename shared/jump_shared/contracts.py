@@ -1,24 +1,24 @@
 """Jump shared data contracts (pydantic v2).
 
-These models are the single source of truth for every handoff between the
-four Jump agents and for every external developer who calls them.
+These models are the single source of truth for every handoff between Jump's
+four engines (Synapse, Ordinal, Atlas, Nostalgia) and for anyone calling the API.
 
 Rules
 -----
-* Never rename or remove a field without updating ``docs/INTEGRATION.md`` and
-  bumping ``CONTRACT_VERSION``. Adding optional fields is always safe.
+* Never rename or remove a field without bumping ``CONTRACT_VERSION`` and
+  re-exporting the JSON Schemas (``python scripts/export_schemas.py``). Adding optional fields is always safe.
 * Every top-level payload carries ``experience_id`` so one experience can be
   traced from the first group-chat message to the final Nostalgia recap.
-* Every agent output carries ``provenance`` so real vs. mock data is explicit.
+* Every engine output carries ``provenance`` so real vs. mock data is explicit.
 * Timestamps are timezone-aware ISO-8601 strings (``datetime`` with tzinfo).
 * Money is USD floats rounded to cents unless ``currency`` says otherwise.
 
-uAgents 0.27 messages use pydantic v1, so these v2 models travel inside
-``jump_shared.envelope.AgentRequest/AgentResponse`` as JSON dicts.
+Over HTTP, contracts travel as plain JSON (``to_payload``).
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date, datetime, timezone
 from typing import Literal, Optional
 
@@ -31,6 +31,11 @@ class Contract(BaseModel):
     """Base class: tolerant of unknown fields so additive changes never break peers."""
 
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
+
+
+def to_payload(obj: "Contract") -> dict:
+    """JSON-compatible dict of a contract (datetimes as ISO strings), e.g. for HTTP responses or fixtures."""
+    return json.loads(obj.model_dump_json())
 
 
 def utcnow() -> datetime:

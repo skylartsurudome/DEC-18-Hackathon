@@ -1,4 +1,4 @@
-"""Ordinal core: the entry points used by agent.py, the REST API, the conductor, the frontend and tests.
+"""Ordinal core: the entry points used by the backend API, the offline pipeline and tests.
 
 Stable entry points (other agents depend on them): ``run``, ``run_payload``, ``run_request_payload``, ``demo_input``,
 ``summarize``, ``handle_chat``. Extra: ``run_revision_payload`` (Atlas), ``insights_payload`` (UI),
@@ -329,7 +329,7 @@ def nl_reply(built: "nl.Built", result: SchedulingResult, method: str,
 
 
 async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str:
-    """ASI:One chat entry point.
+    """Text chat entry point.
 
     * JSON matching OrdinalInput / SchedulingRequest / AvailabilityRevisionRequest -> run on it
     * a question -> the labeled Tahoe sample, shaped by the question (trip length, event hours, group size, day)

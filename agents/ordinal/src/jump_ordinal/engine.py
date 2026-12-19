@@ -155,12 +155,9 @@ def build_result(inp: OrdinalInput, outcome: Outcome, top: list[Scored], extra_n
         mods.insert(0, f"No window reaches the minimum of {req.min_participants} people in this range; "
                        f"try a wider date range or a shorter trip.")
     mode, sources, notes = data_mode(inp)
-    neg_note = (f"Negotiation: {outcome.rounds} round(s) between {n} personal agents "
-                f"({'real uAgent messages' if outcome.mode == 'agents' else 'in-process personal agents (simulated messaging)'}), "
+    neg_note = (f"Negotiation: {outcome.rounds} round(s) between {n} personal agents (in-process), "
                 f"{outcome.elapsed_s * 1000:.0f} ms.")
     notes = notes + [neg_note] + outcome.notes + extra_notes
-    if outcome.mode == "agents":
-        sources.append(SourceRef(name="Ordinal personal agents (uAgents)", kind="agent"))
     result = SchedulingResult(
         experience_id=req.experience_id, windows=windows, suggested_modifications=mods,
         negotiation_log=outcome.log,
@@ -217,15 +214,7 @@ def insights(inp: OrdinalInput, first: date, last: date, focus_user: Optional[st
                 best = (gap, p["user_id"], d)
     if best:
         reveal = {"user_id": best[1], **best[2]}
-    from .negotiation.personal_agent import personal_address
-    agents = {}
-    for uid in req.participants:
-        try:
-            agents[uid] = personal_address(uid)  # public addresses of the personal agents (not secrets)
-        except Exception:  # pragma: no cover
-            pass
-    out = {"first": first.isoformat(), "last": last.isoformat(), "timezone": tz, "people": people, "reveal": reveal,
-           "agents": agents}
+    out = {"first": first.isoformat(), "last": last.isoformat(), "timezone": tz, "people": people, "reveal": reveal}
     privacy.assert_no_leaks(out, private_strings(inp))
     return out
 

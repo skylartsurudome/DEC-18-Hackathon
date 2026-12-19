@@ -1,10 +1,10 @@
 """Contract tests for synapse. Keep these green: they guarantee the other three agents can integrate."""
 
+import json
 import asyncio
 
 from jump_shared import fixtures as fx
 from jump_shared.contracts import SynapseInput, ExperienceBrief
-from jump_shared.envelope import pack_request, unpack
 from jump_synapse import core
 
 
@@ -18,10 +18,9 @@ def test_demo_input_produces_valid_contract():
     assert out.participants and len(out.consensus.inclusion) == len(out.participants)
 
 
-def test_envelope_round_trip():
+def test_json_round_trip():
     inp = core.demo_input()
-    req = pack_request("SynapseInput", inp)
-    out = core.run_payload(req.payload)
+    out = core.run_payload(json.loads(inp.model_dump_json()))
     assert out.experience_id == fx.EXPERIENCE_ID
 
 

@@ -1,4 +1,4 @@
-"""Agent-local persistence (uAgents ``ctx.storage``): approved feedback preferences, keyed by user_id.
+"""Persistence for approved feedback preferences, keyed by user_id (any object with ``get``/``set``).
 
 Only preferences the user approved (ExperienceFeedback.approved_by_user) are stored. No messages are stored.
 """

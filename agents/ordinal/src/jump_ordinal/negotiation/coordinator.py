@@ -1,4 +1,4 @@
-"""Coordinator: runs negotiation rounds over a transport (real uAgent messages or in-process evaluators).
+"""Coordinator: runs negotiation rounds over a transport (in-process personal evaluators).
 
 Round 1  propose every public candidate window; personal agents accept / reject privately. For the "focus" windows
          (one default variant per date range with the preferred length), a rejecting agent also counter-proposes
@@ -310,3 +310,17 @@ class Coordinator:
                 continue
             self._step(rnd, self.transport.actor(u), "accept", "free", best.cand.window_id)
 
+
+def fixture_evaluators(user_ids: Optional[list[str]] = None) -> dict[str, PersonalEvaluator]:
+    """Personal agents for the people whose data Ordinal holds (the labeled sample fixture + any ICS files)."""
+    from datetime import date
+
+    from jump_shared import fixtures as fx
+    from jump_shared.contracts import DateRange
+
+    from .. import adapters
+
+    ids = user_ids or [m.user_id for m in fx.group().members]
+    data = adapters.load_for(ids, DateRange(start=date(2027, 1, 1), end=date(2027, 1, 31)))
+    prefs = {p.user_id: p for p in data.prefs}
+    return {u: PersonalEvaluator(u, data.calendars, data.workloads, prefs.get(u)) for u in ids}

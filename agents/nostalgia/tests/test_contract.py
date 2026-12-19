@@ -1,10 +1,10 @@
 """Contract tests for nostalgia. Keep these green: they guarantee the other three agents can integrate."""
 
+import json
 import asyncio
 
 from jump_shared import fixtures as fx
 from jump_shared.contracts import NostalgiaInput, ExperienceRecap
-from jump_shared.envelope import pack_request, unpack
 from jump_nostalgia import core
 
 
@@ -20,10 +20,9 @@ def test_demo_input_produces_valid_contract():
             assert st.derived_from, "every stat must say how it was computed"
 
 
-def test_envelope_round_trip():
+def test_json_round_trip():
     inp = core.demo_input()
-    req = pack_request("NostalgiaInput", inp)
-    out = core.run_payload(req.payload)
+    out = core.run_payload(json.loads(inp.model_dump_json()))
     assert out.experience_id == fx.EXPERIENCE_ID
 
 

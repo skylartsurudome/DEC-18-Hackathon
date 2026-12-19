@@ -1,8 +1,6 @@
 """BASELINE Ordinal engine: candidate windows + calendar overlap + naive workload protection.
 
-Created by the lead session so the pipeline works on day one. The Ordinal owner
-session replaces/extends it (workload estimation model, per-person agents that
-negotiate over uAgents, learned preferences). Keep the signature
+Kept as the day-one reference; the real engine lives in ``engine.py``. Keep the signature
 ``run(inp: OrdinalInput) -> SchedulingResult``.
 
 Privacy rule already enforced here: calendar titles never appear in output.
