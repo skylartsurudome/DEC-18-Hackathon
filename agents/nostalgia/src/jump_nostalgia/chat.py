@@ -266,7 +266,7 @@ def _flavor(recap, parsed) -> str:
                   "only the facts given. No new events, numbers, names or places. No hashtags, no quotes, no emojis.")
         with ThreadPoolExecutor(max_workers=1) as ex:
             line = ex.submit(llm.text, system, "\n".join(facts)[:2500], 120).result(
-                timeout=float(os.getenv("NOSTALGIA_LLM_TIMEOUT", "12")))
+                timeout=float(os.getenv("NOSTALGIA_LLM_TIMEOUT", "20")))
         line = " ".join((line or "").split()).strip('"“” ')
         if not line or line.startswith("[mock") or len(line) > 220:
             return ""

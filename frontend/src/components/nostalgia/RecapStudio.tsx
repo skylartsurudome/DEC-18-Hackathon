@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   ArrowDown, ArrowUp, Check, CheckCheck, Code2, Download, Eye, EyeOff, FileJson, Image as ImageIcon, Link2, Loader2,
-  MessageSquareOff, Pin, PinOff, Play, Share2, SlidersHorizontal, Trash2, Undo2,
+  MessageSquareOff, MessagesSquare, Pin, PinOff, Play, Share2, SlidersHorizontal, Sparkles, Trash2, Undo2,
 } from "lucide-react";
 
 import cachedHackathon from "./cached/hackathon.recap.json";
@@ -16,6 +16,19 @@ import { StoryPlayer } from "./StoryPlayer";
 import { emptyApprovals, type Approvals, type Recap, type RecapSlide } from "./types";
 
 type SampleKey = "tahoe" | "hackathon";
+type ExpKey = SampleKey | "pasted";
+// Fictional example chat (also agents/nostalgia/fixtures/pasted/): shows the paste flow end to end.
+const EXAMPLE_CHAT = `Dates: Mar 6-8 2027
+[2/1/27, 9:14 PM] Ana: ok are we actually doing Joshua Tree or is this another group chat trip
+[2/1/27, 9:15 PM] Ben: I'm in if someone else drives
+[2/1/27, 9:16 PM] Dee: LET'S GO 🔥🔥
+[3/6/27, 11:40 AM] Cy: we made it. Ben drove 40 under the whole way
+[3/6/27, 11:41 AM] Ana: lmaooo
+[3/6/27, 11:41 AM] Dee: 💀💀
+[3/7/27, 6:45 AM] Cy: nobody got up for sunrise lol
+[3/7/27, 6:46 AM] Ben: hahaha
+[3/7/27, 9:00 PM] Ben: Ana's chili was elite
+[3/8/27, 4:31 PM] Dee: can we do Big Sur next??`;
 const SAMPLES: Record<SampleKey, { label: string; memoryUrl: string; cached: Recap }> = {
   tahoe: { label: "Tahoe trip (6 friends)", memoryUrl: "/fixtures/tahoe/completed_trip.json", cached: cachedTahoe as unknown as Recap },
   hackathon: { label: "Hackathon team (4)", memoryUrl: "/nostalgia/assets/hackathon.sample.json", cached: cachedHackathon as unknown as Recap },
@@ -30,7 +43,10 @@ type Source = "agent" | "cached";
 type Tab = "play" | "edit" | "share";
 
 export function RecapStudio({ embed = false }: { embed?: boolean }) {
-  const [sample, setSample] = useState<SampleKey>("tahoe");
+  const [sample, setSample] = useState<ExpKey>("tahoe");
+  const [pasteDraft, setPasteDraft] = useState("");
+  const [pasteText, setPasteText] = useState<string | null>(null);
+  const [pasteError, setPasteError] = useState<string | null>(null);
   const [viewer, setViewer] = useState<string>("");
   const [memory, setMemory] = useState<Record<string, unknown> | null>(null);
   const [memoryFailed, setMemoryFailed] = useState(false);
@@ -56,7 +72,7 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || sample === "pasted") return;
     let cancelled = false;
     fetch(SAMPLES[sample].memoryUrl)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -68,10 +84,40 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
   }, [sample, ready]);
 
   const mediaKey = `${approvals.removed_media_ids.join(",")}|${approvals.pinned_media_ids.join(",")}`;
-  const requestKey = `${sample}|${viewer}|${mediaKey}|${memory ? "m" : memoryFailed ? "x" : "-"}`;
-  const loading = loadedKey !== requestKey;
+  const pasted = sample === "pasted";
+  const requestKey = pasted
+    ? `pasted|${viewer}|${pasteText?.length ?? 0}|${pasteText?.slice(0, 64) ?? ""}|${pasteText?.slice(-64) ?? ""}`
+    : `${sample}|${viewer}|${mediaKey}|${memory ? "m" : memoryFailed ? "x" : "-"}`;
+  const loading = pasted && !pasteText ? false : loadedKey !== requestKey;
+
+  // Pasted chat -> NostalgiaChatPaste (needs the live agent; there is no offline fallback for someone's own chat).
   useEffect(() => {
-    if (!ready || (memory === null && !memoryFailed)) return;
+    if (!ready || !pasted || !pasteText) return;
+    let cancelled = false;
+    const key = requestKey;
+    const body = JSON.stringify({ contract: "NostalgiaChatPaste", payload: { text: pasteText, viewer_user_id: viewer || null, max_slides: 12 } });
+    fetch("/api/agents/nostalgia", { method: "POST", headers: { "content-type": "application/json" }, body })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!data.ok) throw new Error(data.error ?? "agent error");
+        if (cancelled) return;
+        setRecap(data.payload as Recap);
+        setSource("agent");
+        setPasteError(null);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setRecap(null);
+        setPasteError(/fetch|502|ECONN|offline/i.test(String(err)) ? "The Nostalgia agent is offline, so your chat can't be read right now. Start it with bash scripts/run-agent.sh nostalgia." : `Couldn't read that chat: ${String(err).slice(0, 160)}`);
+      })
+      .finally(() => !cancelled && setLoadedKey(key));
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, pasted, pasteText, requestKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!ready || pasted || (memory === null && !memoryFailed)) return;
     let cancelled = false;
     const key = requestKey;
     const body = JSON.stringify({
@@ -95,7 +141,7 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
       })
       .catch(() => {
         if (cancelled) return;
-        setRecap(SAMPLES[sample].cached);
+        setRecap(SAMPLES[sample as SampleKey].cached);
         setSource("cached");
       })
       .finally(() => !cancelled && setLoadedKey(key));
@@ -104,8 +150,14 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
     };
   }, [ready, memory, memoryFailed, requestKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const chooseSample = (k: SampleKey) => {
+  const chooseSample = (k: ExpKey) => {
     setSample(k);
+    setViewer("");
+    if (k === "pasted") {
+      setRecap(null);
+      setPasteText(null);
+      setPasteError(null);
+    }
     setMemory(null);
     setMemoryFailed(false);
     setApprovals(emptyApprovals());
@@ -153,7 +205,15 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
             <StoryPlayer recap={recap} slides={slides} index={index} onIndex={setIndex} externalPause={tab !== "play"} frameRef={frameRef} />
           ) : (
             <div className="grid aspect-[9/16] w-full place-items-center rounded-[28px] bg-neutral-900">
-              <Loader2 className="h-6 w-6 animate-spin text-neutral-400" />
+              {pasted && !loading ? (
+                <div className="space-y-3 p-8 text-center">
+                  <MessagesSquare className="mx-auto h-10 w-10 text-[#FF5A36]" />
+                  <p className="nst-display text-2xl font-black">Paste your group chat</p>
+                  <p className="text-sm text-neutral-400">Your recap is built from your own messages: how it started, the funniest moment, awards and where you go next.</p>
+                </div>
+              ) : (
+                <Loader2 className="h-6 w-6 animate-spin text-neutral-400" />
+              )}
             </div>
           )}
         </div>
@@ -170,7 +230,7 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className={`rounded-full px-2.5 py-1 font-bold ${source === "agent" ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}`}>
-              {loading ? "Generating…" : source === "agent" ? "Live from the Nostalgia agent" : "Agent offline: cached engine output"}
+              {loading ? "Generating…" : pasted ? (recap ? "Built from your chat by the live agent" : "Waiting for your chat") : source === "agent" ? "Live from the Nostalgia agent" : "Agent offline: cached engine output"}
             </span>
             {recap?.is_sample && <span className="rounded-full bg-white/10 px-2.5 py-1 font-bold">Sample data · fictional people · placeholder media</span>}
           </div>
@@ -180,12 +240,13 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
               <span>Experience</span>
               <select
                 value={sample}
-                onChange={(e) => chooseSample(e.target.value as SampleKey)}
+                onChange={(e) => chooseSample(e.target.value as ExpKey)}
                 className="w-full rounded-xl bg-neutral-900 px-3 py-2 text-sm text-white ring-1 ring-white/10"
               >
+                <option value="pasted">Your group chat (paste)</option>
                 {Object.entries(SAMPLES).map(([k, v]) => (
                   <option key={k} value={k}>
-                    {v.label}
+                    Sample: {v.label}
                   </option>
                 ))}
               </select>
@@ -207,6 +268,41 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
               </select>
             </label>
           </div>
+
+          {pasted && (
+            <section className="space-y-2 rounded-2xl bg-neutral-900 p-3 ring-1 ring-white/10">
+              <textarea
+                value={pasteDraft}
+                onChange={(e) => setPasteDraft(e.target.value)}
+                rows={8}
+                spellCheck={false}
+                placeholder={"Ana: ok are we actually doing this trip?\nBen: I'm in if someone else drives\n…\n\n(Optional) Dates: Mar 6-8 2027"}
+                className="w-full resize-y rounded-xl bg-black/40 p-3 font-mono text-xs text-white ring-1 ring-white/10 placeholder:text-neutral-600 focus:outline-none focus:ring-[#FF5A36]/60"
+                aria-label="Paste your group chat"
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={pasteDraft.trim().length < 10 || loading}
+                  onClick={() => {
+                    setPasteText(pasteDraft.trim());
+                    setApprovals(emptyApprovals());
+                    setIndex(0);
+                  }}
+                  className="flex items-center gap-1.5 rounded-full bg-[#FF5A36] px-4 py-2 text-sm font-black text-black disabled:opacity-40"
+                >
+                  <Sparkles className="h-4 w-4" /> Build my recap
+                </button>
+                <button type="button" onClick={() => setPasteDraft(EXAMPLE_CHAT)} className="rounded-full px-3 py-2 text-xs font-bold text-neutral-300 ring-1 ring-white/15 hover:bg-white/5">
+                  Use an example chat
+                </button>
+              </div>
+              <p className="text-[11px] leading-snug text-neutral-500">
+                Paste lines like <code>Name: message</code> (WhatsApp/iMessage exports work; timestamps optional). Sent only to the Nostalgia agent to build your private recap, not stored. Reactions count only if the paste shows them.
+              </p>
+              {pasteError && <p className="text-xs font-semibold text-amber-300">{pasteError}</p>}
+            </section>
+          )}
 
           <nav className="flex gap-1 rounded-2xl bg-neutral-900 p-1 ring-1 ring-white/10">
             {([
@@ -246,6 +342,7 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
               allApproved={allApproved}
               sample={sample}
               viewer={viewer}
+              pasted={pasted}
               onApproveAll={() => setApprovals((a) => ({ ...a, approved_slide_ids: Array.from(new Set([...a.approved_slide_ids, ...slides.map((s) => s.slide_id)])) }))}
               flash={flash}
             />
@@ -432,7 +529,7 @@ function EditPanel({
 }
 
 function SharePanel({
-  recap, slides, cur, allApproved, sample, viewer, onApproveAll, flash,
+  recap, slides, cur, allApproved, sample, viewer, pasted, onApproveAll, flash,
 }: {
   recap: Recap;
   slides: RecapSlide[];
@@ -440,6 +537,7 @@ function SharePanel({
   allApproved: boolean;
   sample: string;
   viewer: string;
+  pasted: boolean;
   onApproveAll: () => void;
   flash: (m: string) => void;
 }) {
@@ -478,6 +576,12 @@ function SharePanel({
             flash("JSON saved");
           }}
         />
+        {pasted ? (
+          <p className="rounded-xl bg-neutral-900 px-4 py-3 text-xs text-neutral-400 ring-1 ring-white/10">
+            Links and embeds aren&apos;t offered for pasted chats: your chat isn&apos;t stored anywhere, so there is nothing to link to. Download the slides or JSON instead.
+          </p>
+        ) : (
+          <>
         <ShareBtn
           icon={<Link2 className="h-4 w-4" />}
           label="Copy private link"
@@ -494,6 +598,8 @@ function SharePanel({
             flash("Embed code copied");
           }}
         />
+          </>
+        )}
       </div>
       <p className="flex items-center gap-1.5 text-[11px] text-neutral-500">
         <Download className="h-3 w-3" /> Server-side exports (all cards + vertical story video): python agents/nostalgia/scripts/export_recap.py

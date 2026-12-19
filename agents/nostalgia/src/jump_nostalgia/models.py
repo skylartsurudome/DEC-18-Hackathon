@@ -107,3 +107,14 @@ class Approvals(Contract):
 
 class NostalgiaRequest(NostalgiaInput):
     approvals: Optional[Approvals] = None
+
+
+class PastedChatRequest(Contract):
+    """Contract ``NostalgiaChatPaste``: a group chat pasted by a participant (+ optional notes lines)."""
+
+    text: str = Field(min_length=10, max_length=200_000,
+                      description="'Name: message' lines or a WhatsApp/iMessage-style export; optional 'Dates:' line.")
+    viewer_user_id: Optional[str] = None
+    max_slides: int = Field(12, ge=2, le=20)
+    approvals: Optional[Approvals] = None
+

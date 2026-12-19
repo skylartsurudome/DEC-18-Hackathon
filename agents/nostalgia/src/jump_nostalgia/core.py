@@ -132,16 +132,25 @@ def _scrub_times(recap: NostalgiaRecap, timeline_known: bool, trip_known: bool) 
         s.order = i
 
 
-def run_pasted(text: str, viewer_user_id: Optional[str] = None, max_slides: int = 12):
+def run_pasted(text: str, viewer_user_id: Optional[str] = None, max_slides: int = 12, approvals=None):
     """A recap built from a pasted group chat (+ optional notes). Returns (recap, parsed)."""
     from . import paste
 
     parsed = paste.parse(text)
     viewer = viewer_user_id if viewer_user_id in {p.user_id for p in parsed.memory.participants} else None
-    recap, _ = build(NostalgiaInput(memory=parsed.memory, viewer_user_id=viewer, max_slides=max_slides))
+    recap, _ = build(NostalgiaRequest(memory=parsed.memory, viewer_user_id=viewer, max_slides=max_slides,
+                                      approvals=approvals))
     _scrub_times(recap, parsed.timeline_known, parsed.trip_known)
     recap.provenance.notes = parsed.notes + recap.provenance.notes
     return recap, parsed
+
+
+def run_paste_payload(payload: dict) -> ExperienceRecap:
+    """Structured/REST entry for contract ``NostalgiaChatPaste``."""
+    from .models import PastedChatRequest
+
+    req = PastedChatRequest.model_validate(payload)
+    return run_pasted(req.text, req.viewer_user_id, req.max_slides, req.approvals)[0]
 
 
 def summarize(result: ExperienceRecap) -> str:

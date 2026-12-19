@@ -83,3 +83,12 @@ def test_flavor_line_is_optional(monkeypatch):
     monkeypatch.setattr(llm, "_instance", None)
     out = chat.respond(LISBON)
     assert "AI-written" not in out and "Lisbon" in out
+
+
+def test_structured_contract_nostalgia_chat_paste():
+    r = core.run_paste_payload({"text": LISBON, "viewer_user_id": "usr_jules", "max_slides": 6})
+    assert r.provenance.mode == "live" and not r.is_sample
+    assert len(r.slides) <= 6 and r.slides[0].kind == "opening" and r.slides[-1].kind == "next_adventure"
+    assert r.viewer_user_id == "usr_jules"
+    with pytest.raises(Exception):
+        core.run_paste_payload({"text": "hi"})
