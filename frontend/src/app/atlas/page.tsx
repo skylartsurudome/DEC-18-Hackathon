@@ -1,11 +1,23 @@
-// Owned by the Atlas session. Build the standalone Atlas demo here (components in src/components/atlas/).
+// Atlas standalone demo: the simulation replay, three recommendations, and the event card.
+import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
+import AtlasExperience from "@/components/atlas/AtlasExperience";
+import type { CompactRun } from "@/components/atlas/types";
+import recorded from "./recorded-run.json";
+import "./atlas.css";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+
+export const metadata: Metadata = {
+  title: "Atlas by Jump: thousands of trips simulated, three worth taking",
+  description: "Atlas evaluates thousands of trip configurations against everyone's budget, schedule and preferences.",
+};
+
 export default function AtlasPage() {
   return (
-    <main className="min-h-dvh grid place-items-center bg-neutral-950 text-white p-8">
-      <div className="max-w-md text-center space-y-3">
-        <p className="text-sm uppercase tracking-[0.3em] text-orange-400">Jump · Atlas</p>
-        <h1 className="text-4xl font-black">Coming together.</h1>
-        <p className="text-neutral-400">The Atlas demo lives on this route.</p>
+    <main className={`atlas-root ${archivo.variable} min-h-dvh bg-[#0D1117] text-[#EEF2F5] px-5 py-10 sm:px-10`}>
+      <div className="mx-auto max-w-6xl">
+        <AtlasExperience recorded={recorded as unknown as CompactRun} />
       </div>
     </main>
   );

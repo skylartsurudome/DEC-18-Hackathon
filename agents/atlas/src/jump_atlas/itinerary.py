@@ -125,14 +125,14 @@ def weather_for(ctx: RunContext, rec: Record) -> list[WeatherSummary]:
     out = []
     for day in rec.skeleton.trip_days:
         w = ctx.weather.get(day)
-        src = ctx.weather.source + (" (sample)" if ctx.weather.is_mock else "")
+        src = ctx.weather.source + (" (sample)" if ctx.weather.is_mock and "sample" not in ctx.weather.source else "")
         p = ctx.weather.p_storm(day)
         if w:
-            out.append(WeatherSummary(day=day, summary=f"{w.get('summary', '')} · storm odds {p:.0%}",
+            out.append(WeatherSummary(day=day, summary=f"{w.get('summary', '')}, storm odds {p:.0%}",
                                       high_f=w.get("high_f"), low_f=w.get("low_f"), snow_in=w.get("snow_in"),
                                       source=src))
         else:
-            out.append(WeatherSummary(day=day, summary=f"No forecast yet · storm odds {p:.0%}",
+            out.append(WeatherSummary(day=day, summary=f"No forecast yet, storm odds {p:.0%}",
                                       source=ctx.weather.prior_source))
     return out
 

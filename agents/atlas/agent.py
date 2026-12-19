@@ -9,6 +9,7 @@ Interfaces:
   * Agent Chat Protocol (ASI:One): free text or a AtlasInput JSON object
   * jump-atlas structured protocol + REST (POST /atlas/run, body = AgentRequest):
       contract="AtlasInput"      -> AtlasPlan        (asks Ordinal for new windows once if nothing is feasible)
+      contract="AtlasDemo"       -> AtlasPlan        payload {"weights"?}: the labeled Tahoe sample
       contract="EventProposal"   -> EventProposal    payload {"plan": AtlasPlan} | {"input": AtlasInput}, "label"?
       contract="RSVP"            -> EventProposal    payload {"event_id","user_id","status"} (+ "proposal" if unknown)
       contract="ConfirmedEvent"  -> ConfirmedEvent   payload {"event_id"} (+ "proposal" if unknown), includes .ics
@@ -109,11 +110,17 @@ async def on_confirm(ctx: Context, payload: dict):
     return ev
 
 
+async def on_demo(ctx: Context, payload: dict):
+    """Run on the labeled Tahoe sample with optional weights (used by the /atlas weight sliders)."""
+    inp = core.demo_input().model_copy(update={"weights": dict(payload.get("weights") or {})})
+    return await asyncio.to_thread(core.run, inp)
+
+
 async def on_chat(ctx: Context, sender: str, text: str) -> str:
     return await core.handle_chat(text)
 
 
-HANDLERS = {"AtlasInput": on_atlasinput, "EventProposal": on_proposal, "RSVP": on_rsvp,
+HANDLERS = {"AtlasInput": on_atlasinput, "AtlasDemo": on_demo, "EventProposal": on_proposal, "RSVP": on_rsvp,
             "ConfirmedEvent": on_confirm}
 attach_chat(agent, "atlas", on_chat)
 attach_structured(agent, "atlas", HANDLERS)
