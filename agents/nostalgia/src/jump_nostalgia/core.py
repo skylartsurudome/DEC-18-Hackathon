@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import os
+import re
 from typing import Optional
 
 from jump_shared import fixtures as fx
@@ -106,6 +107,41 @@ def run_payload(payload: dict) -> ExperienceRecap:
 def demo_input(viewer_user_id: Optional[str] = None) -> NostalgiaInput:
     """The shared Tahoe sample input (fictional people, illustrative prices, placeholder media)."""
     return NostalgiaInput(memory=fx.completed_trip(), viewer_user_id=viewer_user_id)
+
+
+_DATE_STAT = ("start date", "experience.start")
+
+
+def _scrub_times(recap: NostalgiaRecap, timeline_known: bool, trip_known: bool) -> None:
+    """Remove every date/duration claim the pasted text can't support."""
+    for s in recap.slides:
+        if not trip_known:
+            s.stats = [st for st in s.stats if not any(k in st.derived_from for k in _DATE_STAT)]
+            if s.kind == "opening" and s.subtitle and " · " in s.subtitle:
+                s.subtitle = s.subtitle.split(" · ", 1)[1]
+        if not timeline_known and s.kind in ("how_it_started", "funniest_moment", "quote", "friendship") \
+                and s.subtitle and " · " in s.subtitle:
+            parts = s.subtitle.split(" · ")
+            s.subtitle = " · ".join(p for p in parts if not any(ch.isdigit() for ch in p) or "😂" in p or "❤" in p)
+        if not trip_known:
+            for w in s.awards:
+                w.reason = re.sub(r"\s*\d+ days? later, everyone was there\.", " And then everyone actually went.",
+                                  w.reason)
+    recap.slides = [s for s in recap.slides if s.kind != "numbers" or len(s.stats) >= 2]
+    for i, s in enumerate(recap.slides):
+        s.order = i
+
+
+def run_pasted(text: str, viewer_user_id: Optional[str] = None, max_slides: int = 12):
+    """A recap built from a pasted group chat (+ optional notes). Returns (recap, parsed)."""
+    from . import paste
+
+    parsed = paste.parse(text)
+    viewer = viewer_user_id if viewer_user_id in {p.user_id for p in parsed.memory.participants} else None
+    recap, _ = build(NostalgiaInput(memory=parsed.memory, viewer_user_id=viewer, max_slides=max_slides))
+    _scrub_times(recap, parsed.timeline_known, parsed.trip_known)
+    recap.provenance.notes = parsed.notes + recap.provenance.notes
+    return recap, parsed
 
 
 def summarize(result: ExperienceRecap) -> str:

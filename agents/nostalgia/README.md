@@ -83,6 +83,8 @@ community platforms, hackathon organizers, creators, corporate retreats.
 | Engine (moments, humor, running jokes, expectations vs reality, stats, awards, story planner) | **working**, deterministic, ~0.3 s on the sample |
 | Multimodal: EXIF time/GPS, dHash near-duplicates, dominant-color palettes (Pillow); ffprobe duration + keyframes (ffmpeg) | **working** (tested with generated images/clips; fixture media are SVG placeholders, so dedupe falls back to a labeled metadata grouping) |
 | Claude vision captions/tags | implemented and guarded; **not verified live** (no Anthropic key on this machine); falls back to the group's captions |
+| **Pasted group chat → recap** (chat protocol): `paste.py` parses `Name: message` lines, WhatsApp iOS/Android and timestamped exports, date headers, iMessage tapbacks, inline `(😂 x3)` counts and laughing replies; optional `Dates:`/`Trip:`/`Spent:`/`Miles:` notes | **working** (2 fixture chats in `fixtures/pasted/`, `tests/test_paste.py`); no dates/durations claimed without timestamps or trip dates; sample only when nothing is pasted, and labeled |
+| Optional AI intro line for pasted chats via `get_llm()` (ASI:One) | working, verified live with `asi1` 2026-12-18; labeled "AI-written"; 12 s timeout; skipped when no key (`NOSTALGIA_LLM=off` to disable) |
 | Personalized cut (`viewer_user_id`) | working |
 | Approvals (approve/remove/reorder/pin/reject caption/remove award) | working (engine + UI) |
 | Exports: PNG 1080x1920 cards (Pillow + in-browser), recap JSON, vertical story video (ffmpeg), private link, embed route | working locally |
@@ -91,7 +93,7 @@ community platforms, hackathon organizers, creators, corporate retreats.
 | uAgent + chat protocol + structured protocol + REST | working; **local** chat round-trip verified (`scripts/chat_test.py`) |
 | Agentverse mailbox | **connected and verified** 2026-12-18 14:17 PT: a chat message sent to `agent1q0htk3…kj7whp` over the Agentverse mailbox route (`https://agentverse.ai/v2/agents/mailbox/submit`, resolved via the Almanac, `JUMP_LOCAL=false`) got the full recap reply (Claude Code session, mailbox connected by Jared) |
 | ASI:One | **not yet verified** (ask a `MARKETPLACE.md` example prompt at asi1.ai) |
-| Tests | 41 passing (Runware mocked, network blocked in `test_art.py`) (`bash scripts/test-all.sh nostalgia`) |
+| Tests | 47 passing (Runware mocked, network blocked in `test_art.py`; LLM off in `test_paste.py`) (`bash scripts/test-all.sh nostalgia`) |
 
 _Data honesty: every response says whether it used live or sample data (`provenance.mode`), the UI badges sample
 media, and the chat labels sample results._

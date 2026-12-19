@@ -184,6 +184,37 @@ def compute(memory: ExperienceMemory, media: list[MediaContribution], messages: 
             add("mvp", "Group Chat MVP", uid, f"Collected {n} reactions on trip messages, the most of anyone.",
                 [Evidence(source_type="chat_message", source_id=m.message_id) for m in messages if m.sender_id == uid],
                 0.55)
+    # Chat-only awards (useful when a group shares just its chat): strict maximum, minimum counts, cited messages.
+    def strict_top(counter: Counter, minimum: int) -> Optional[tuple[str, int]]:
+        ranked = counter.most_common()
+        if not ranked or ranked[0][1] < minimum or (len(ranked) > 1 and ranked[0][1] == ranked[1][1]):
+            return None
+        return ranked[0]
+
+    def cite(pred) -> list[Evidence]:
+        return [Evidence(source_type="chat_message", source_id=m.message_id, quote=m.text[:120])
+                for m in messages if pred(m)][:4]
+
+    if len(messages) >= 8:
+        sent = Counter(m.sender_id for m in messages)
+        top = strict_top(sent, 4)
+        if top and top[1] / len(messages) >= 0.3:
+            uid, n = top
+            add("chat_engine", "The Group Chat Engine", uid, f"Sent {n} of {len(messages)} messages. The chat ran on them.",
+                cite(lambda m, u=uid: m.sender_id == u), 0.42)
+    is_q = lambda m: m.text.rstrip().endswith("?")  # noqa: E731
+    top = strict_top(Counter(m.sender_id for m in messages if is_q(m)), 3)
+    if top:
+        uid, n = top
+        add("questions", "Asked the Real Questions", uid, f"{n} questions, the most of anyone.",
+            cite(lambda m, u=uid: m.sender_id == u and is_q(m)), 0.4)
+    hype_rx = re.compile(r"(!{2,}|🔥|🙌|🎉|\b(let'?s go+|lfg|yes+s|so (hyped|excited)|can'?t wait)\b)", re.I)
+    top = strict_top(Counter(m.sender_id for m in messages if hype_rx.search(m.text)), 3)
+    if top:
+        uid, n = top
+        add("hype", "Chief Hype Officer", uid, f"{n} all-caps-energy messages (“let's go”, 🔥, !!).",
+            cite(lambda m, u=uid: m.sender_id == u and bool(hype_rx.search(m.text))), 0.38)
+
     out.sort(key=lambda c: -c.strength)
     return out
 

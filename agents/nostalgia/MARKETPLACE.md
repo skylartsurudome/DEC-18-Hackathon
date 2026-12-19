@@ -35,7 +35,15 @@ What makes it different from prompting an LLM:
 For travel and event apps, wedding and family photo products, universities, sports teams, festivals,
 hackathon organizers and creators.
 
-## Example prompts (all answer on the sample data in a few seconds)
+## Example prompts
+- **Paste your group chat** (`Name: message` lines, or a WhatsApp/iMessage export; add `Dates: Mar 6-8 2027` if you
+  like) → your recap from YOUR lines: how it started, days from first mention to the trip, the numbers, the funniest
+  moment and quote of the trip (picked from the pasted lines, with reasons), evidence-backed awards per person, and
+  where you're going next. Reactions count only if the paste shows them (tapbacks, `(😂 x3)`, laughing replies).
+  Without timestamps, no dates or durations are claimed. One optional AI-written intro line (ASI:One), labeled.
+- "hi" → how to paste your chat. "sample" → the same recap on a fictional Tahoe trip, labeled as sample data.
+
+Sample-data prompts (answer on the fictional Tahoe trip in a few seconds):
 - "Make a recap of our trip" → an 11-slide story outline with computed numbers
 - "What was the funniest moment?" → the winner, plus the scored ranking and why it won
 - "Give us group awards" → seven evidence-backed awards

@@ -202,21 +202,125 @@ def respond(text: str) -> str:
             recap = core.run(req)
             return render_recap(recap) + "\n\n_Want the full JSON (media, evidence, palettes)? Call me with "\
                 "`AgentRequest(contract=\"NostalgiaInput\")` or `POST /nostalgia/run`._"
+        from . import paste
+        if paste.looks_like_chat(stripped):
+            return render_pasted(stripped)
         intent = next((name for rx, name in INTENTS if rx.search(stripped)), "recap")
-        if intent == "help":
-            return _clip("## Send your own memories\n" + HOW_TO + "\n\nMinimal example:\n```json\n"
+        if intent == "help" and re.search(r"\b(json|schema|format)\b", stripped, re.I):
+            return _clip("## Send your own memories as JSON\n" + HOW_TO + "\n\nMinimal example:\n```json\n"
                          + json.dumps(MINIMAL_EXAMPLE, ensure_ascii=False)[:1800] + "\n```\nOnly media with "
                          "`approved_for_recap: true` and quotes with `approved: true` are used. People are known only "
                          "by explicit tags (no face recognition).")
+        wants_sample = re.search(r"\b(sample|demo|example|show me|tahoe|hackathon)\b", stripped, re.I)
+        if intent in ("help", "recap") and len(stripped) < 60 and not wants_sample:
+            return _clip(PASTE_HOWTO)
         inp, what = _sample_for(stripped)
         recap = core.run(inp)
         body = {"funniest": render_funniest, "awards": render_awards, "numbers": render_numbers,
                 "reality": render_reality, "jokes": render_jokes, "highlights": render_highlights}.get(
             intent, render_recap)(recap)
-        intro = f"Here's what I do, shown on {what} (sample data):\n\n"
-        return _clip(intro + body + "\n\n" + HOW_TO)
+        intro = (f"_Sample data: no chat was pasted, so this is shown on {what}. Paste your own group chat "
+                 f"(`Name: message` lines) to get yours._\n\n")
+        return _clip(intro + body)
     except Exception as exc:  # never a stack trace in chat
         return f"Nostalgia couldn't finish that one ({type(exc).__name__}). Send \"format\" to see the expected input."
+
+
+PASTE_HOWTO = """## Nostalgia turns your group chat into a story recap
+**Paste the chat** (copy it from WhatsApp, iMessage or anywhere) as `Name: message` lines. Timestamps are optional,
+and a `Dates:` line helps:
+
+```
+Dates: Mar 6-8 2027
+[2/1/27, 9:14 PM] Ana: ok are we actually doing Joshua Tree or is this another group chat trip
+[2/1/27, 9:15 PM] Ben: I'm in if someone else drives
+[3/6/27, 11:40 AM] Cy: we made it. Ben drove 40 under the whole way
+[3/6/27, 11:41 AM] Ana: lmaooo
+...
+```
+
+I'll give you back: how it started, how long it took to make it out of the group chat, the numbers, the funniest
+moment and the quote of the trip (picked from your lines, with the reasons), awards per person (each one cites
+messages), and where you're going next. It's deterministic: nothing is invented, and reactions only count if the
+paste shows them (tapbacks, `(😂 x3)`, or laughing replies). Your recap stays private.
+
+Want to see it first? Say **"sample"** for a fictional Tahoe trip, or **"format"** for the JSON API."""
+
+
+def _flavor(recap, parsed) -> str:
+    """One optional AI-written line (ASI:One / Claude via get_llm), from facts already in the recap. Never required."""
+    import os
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutTimeout
+
+    if os.getenv("NOSTALGIA_LLM", "on").lower() in {"0", "off", "false", "no"}:
+        return ""
+    try:
+        from jump_shared.llm import get_llm
+
+        llm = get_llm()
+        if getattr(llm, "is_mock", False):
+            return ""
+        facts = [f"title: {recap.title}"] + [f"{s.kind}: {s.title} ({s.subtitle or ''})" for s in recap.slides]
+        facts += [f"award: {w.title} -> {_names(recap).get(w.recipient_id, '')}" for s in recap.slides for w in s.awards]
+        system = ("You write ONE short, warm, funny sentence (max 25 words) to open a friend group's trip recap. Use "
+                  "only the facts given. No new events, numbers, names or places. No hashtags, no quotes, no emojis.")
+        with ThreadPoolExecutor(max_workers=1) as ex:
+            line = ex.submit(llm.text, system, "\n".join(facts)[:2500], 120).result(
+                timeout=float(os.getenv("NOSTALGIA_LLM_TIMEOUT", "12")))
+        line = " ".join((line or "").split()).strip('"“” ')
+        if not line or line.startswith("[mock") or len(line) > 220:
+            return ""
+        return f"_{line}_ (AI-written intro line, {getattr(llm, 'name', 'llm')})\n"
+    except (FutTimeout, Exception):  # optional flavor: never block or fail the recap
+        return ""
+
+
+def render_pasted(text: str) -> str:
+    from . import core
+
+    recap, parsed = core.run_pasted(text)
+    names = _names(recap)
+    n, people = len(parsed.memory.chat_messages), len(parsed.memory.participants)
+    out = [f"## {recap.title}", f"Built from the {n} messages you pasted ({people} people). Not sample data; private "
+           "preview.\n"]
+    flavor = _flavor(recap, parsed)
+    if flavor:
+        out.append(flavor)
+    by = {s.kind: s for s in recap.slides}
+    if "how_it_started" in by:
+        s = by["how_it_started"]
+        out.append(f"**How it started**: {s.title} ({s.subtitle})")
+    if "made_it_out" in by:
+        out.append(f"**Made it out of the group chat**: {by['made_it_out'].subtitle}")
+    nums = [st for s in recap.slides for st in s.stats if s.kind == "numbers"]
+    if nums:
+        out.append("**The numbers**: " + " · ".join(f"**{st.value}** {st.label}" for st in nums))
+    if "funniest_moment" in by:
+        s = by["funniest_moment"]
+        out.append(f"**Funniest moment**: {s.title} ({s.subtitle})" + (f" {s.body}" if s.body else ""))
+        if recap.report.funniest_ranking:
+            out.append(f"  _why: {recap.report.funniest_ranking[0].split(': ', 1)[-1]}_")
+    if "quote" in by and by["quote"].quote:
+        s = by["quote"]
+        out.append(f"**Quote of the trip**: “{s.quote.text}” ({s.subtitle})")
+    if "awards" in by:
+        out.append("**Awards**:")
+        for w in by["awards"].awards:
+            badge = " 🏅" if w.award_id in recap.award_badges else ""
+            out.append(f"- **{w.title}**{badge}: {names.get(w.recipient_id, w.recipient_id)}. {w.reason}")
+    if recap.report.running_jokes:
+        out.append("**Running jokes**: " + "; ".join(recap.report.running_jokes[:2]))
+    s = by.get("next_adventure")
+    if s:
+        out.append(f"**Where next?** {s.subtitle}")
+    art = sum(1 for s in recap.slides if s.background_art) + len(recap.award_badges)
+    if art:
+        out.append(f"\n_{art} pieces of AI-generated art (Runware): slide backgrounds and badges in the story view._")
+    if parsed.notes:
+        out.append("_" + " ".join(parsed.notes[:3]) + "_")
+    out.append("\nPaste more of the chat (with timestamps) for a fuller story, or ask for the full JSON via "
+               "`AgentRequest(contract=\"NostalgiaInput\")`.")
+    return _clip("\n".join(out))
 
 
 def memory_from(obj: dict) -> ExperienceMemory:
