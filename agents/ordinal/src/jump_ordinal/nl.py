@@ -254,7 +254,7 @@ def regex_scenario(text: str, today: Optional[date] = None) -> Scenario:
     if m:
         sc.nights = int(m.group(1)) if m.group(1).isdigit() else NUM.get(m.group(1), 2)
         sc.nights_explicit = True
-    hours_m = re.search(r"\b(\d+(?:\.\d+)?|one|two|three|four|a|an)[- ]?(?:hours?|hrs?)\b(?!\s+(?:of\s+)?(?:prep|study|studying|work))", tl)
+    hours_m = re.search(r"\b(\d+(?:\.\d+)?|one|two|three|four|a|an)[- ]?(?:hours?|hrs?)\b(?!\s+of\s+(?:prep|study|studying|work)|\s+(?:prep|studying|left))", tl)
     trip_words = re.search(r"\b(trip|getaway|cabin|ski|skiing|camping|vacation|road ?trip|weekend away|go away|nights?|airbnb|retreat)\b", tl)
     if hours_m and not trip_words and not sc.nights:
         sc.kind = "event"
@@ -272,6 +272,11 @@ def regex_scenario(text: str, today: Optional[date] = None) -> Scenario:
         or re.search(r"\b(?:group|party|team) of\s+(\d+|two|three|four|five|six|seven|eight|nine|ten)\b", tl)
     if m:
         sc.group_size = int(m.group(1)) if m.group(1).isdigit() else NUM[m.group(1)]
+        if re.search(rf"\b(?:me|i)\s+and\s+{m.group(1)}\s+(?:friends|people|others|roommates)\b|"
+                     rf"\b{m.group(1)}\s+(?:friends|people|others|roommates)\s+and\s+(?:me|i)\b", tl):
+            sc.group_size += 1  # "me and 3 friends" = 4 people
+    if re.search(r"\b(i|me|my|we|us|our)\b", tl):
+        sc.people.append("You")
 
     mm = re.search(r"\b(breakfast|brunch|lunch|dinner|drinks)\b", tl)
     if mm:
@@ -427,12 +432,58 @@ def llm_scenario(text: str, today: date) -> Optional[Scenario]:
         return None
 
 
+_SELF = {"i", "me", "myself", "you", "user", "requester", "self"}
+
+
+def _norm_person(name: str) -> str:
+    n = (name or "").strip()
+    return "You" if n.lower() in _SELF else (n[:1].upper() + n[1:])
+
+
+def normalize(sc: Scenario, text: str) -> Scenario:
+    """Code-side checks on an LLM scenario: canonical names/days, numbers must appear in the message."""
+    sc.people = list(dict.fromkeys(_norm_person(p) for p in sc.people if p))
+    sc.preferred_days = [d.lower()[:3] for d in sc.preferred_days if d and d.lower()[:3] in DAYS]
+    nums = set(re.findall(r"\d+(?:\.\d+)?", text))
+    for b in sc.busy:
+        b.person = _norm_person(b.person)
+        b.note = re.sub(rf"^\s*{re.escape(b.person)}\s+(?:is\s+|has\s+)?", "", b.note or "", flags=re.I)
+        if b.start.tzinfo is None:
+            b.start = b.start.replace(tzinfo=ZoneInfo(TZ))
+        if b.end.tzinfo is None:
+            b.end = b.end.replace(tzinfo=ZoneInfo(TZ))
+    for d in sc.deadlines:
+        d.person = _norm_person(d.person)
+        if d.due.tzinfo is None:
+            d.due = d.due.replace(tzinfo=ZoneInfo(TZ))
+        if d.hours is not None and f"{d.hours:g}" not in nums:
+            d.hours = None  # the LLM may not invent effort numbers
+    sc.busy = [b for b in sc.busy if b.end > b.start]
+    if sc.nights is not None and str(sc.nights) not in nums and "weekend" not in text.lower():
+        sc.nights = None
+    return sc
+
+
+_HINT = re.compile(rf"\b(busy|away|work|works|shift|class|exam|midterm|final|due|can't|cannot|only|free|"
+                   rf"out of town|traveling|deadline|essay|paper|project|{MONTH_RE}|{DAY_RE})\b|\d", re.I)
+
+
+def looks_like_scheduling(text: str) -> bool:
+    """Cheap gate so 'hi' or 'what can you do' never waits on an LLM call."""
+    return len(text.split()) >= 6 and len(_HINT.findall(text)) >= 2
+
+
 def extract(text: str, today: Optional[date] = None, use_llm: bool = True) -> tuple[Scenario, str]:
     """(scenario, method). The LLM result is used only if it found at least as many constraints as the regex."""
     today = today or date.today()
     rx = regex_scenario(text, today)
-    if use_llm:
+    if use_llm and looks_like_scheduling(text):
         lm = llm_scenario(text, today)
+        if lm is not None:
+            try:
+                lm = normalize(lm, text)
+            except Exception:
+                lm = None
         if lm is not None and lm.start and lm.end and len(lm.busy) + len(lm.deadlines) >= len(rx.busy) + len(rx.deadlines) \
                 and lm.has_constraints:
             lm.group_size = lm.group_size or rx.group_size

@@ -268,6 +268,13 @@ def _intent_input(it: ChatIntent) -> OrdinalInput:
     return inp
 
 
+def _within_range(result: SchedulingResult, last: date, keep: int = 3) -> SchedulingResult:
+    """Plain-English requests mean 'back by the end of the range': drop windows that run past it, re-rank."""
+    inside = [w for w in result.windows if w.end.date() <= last] or result.windows
+    ranked = [w.model_copy(update={"rank": i + 1}) for i, w in enumerate(inside[:keep])]
+    return result.model_copy(update={"windows": ranked})
+
+
 def _nights(w) -> int:
     return (w.end.date() - w.start.date()).days
 
@@ -354,7 +361,7 @@ async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str
             if sc.has_constraints:
                 built = nl.build_input(sc)
                 # caller-described people run in-process on exactly what they said (never the sample agents)
-                result = run(built.inp)
+                result = _within_range(run(built.inp, max_windows=8), built.inp.request.search_range.end)
                 meal = getattr(built.scenario, "meal", None)
                 if meal and built.scenario.kind == "event":
                     lo, hi = {"breakfast": (7, 10), "lunch": (11, 14), "dinner": (17, 21)}[meal]
@@ -369,7 +376,10 @@ async def handle_chat(text: str, transport_factory: Optional[Any] = None) -> str
                     r2 = built.inp.request.model_copy(update={
                         "duration": DurationSpec(min_nights=pref, max_nights=pref, preferred_nights=pref),
                         "min_participants": min(2, len(built.inp.request.participants))})
-                    full = engine.solve_sync(built.inp.model_copy(update={"request": r2}), max_windows=1)
+                    alt = engine.solve_sync(built.inp.model_copy(update={"request": r2}), max_windows=3)
+                    days = built.inp.request.preferred_days
+                    keep = [w for w in alt.windows if not days or w.start.strftime("%a").lower() in days] or alt.windows
+                    full = alt.model_copy(update={"windows": keep[:1]})
                 return nl_reply(built, result, method, full)
         it = parse_with_llm(stripped) if stripped else ChatIntent()
         if it.intent == "about":
