@@ -91,7 +91,7 @@ community platforms, hackathon organizers, creators, corporate retreats.
 | Runware generative art (sponsor): 8 slide backgrounds + 6 award badges | **working**: generated once with the shared `integrations/runware` generator (14 images, $0.0168 total, 2026-12-18), cached in `frontend/public/generated/nostalgia/`; engine attaches `background_art` / `award_badges` (labeled "AI-generated art (Runware)", `provenance` source); UI shows an "AI art · Runware" chip; never replaces a real photo; no people in prompts |
 | Second sample (fictional hackathon team) | working: `fixtures/hackathon.sample.json` |
 | uAgent + chat protocol + structured protocol + REST | working; **local** chat round-trip verified (`scripts/chat_test.py`) |
-| Agentverse mailbox | **connected and verified** 2026-12-18 14:17 PT: a chat message sent to `agent1q0htk3…kj7whp` over the Agentverse mailbox route (`https://agentverse.ai/v2/agents/mailbox/submit`, resolved via the Almanac, `JUMP_LOCAL=false`) got the full recap reply (Claude Code session, mailbox connected by Jared) |
+| Agentverse mailbox | **connected and verified** 2026-12-18 14:17 PT: a chat message sent to `agent1q0htk3…kj7whp` over the Agentverse mailbox route (`https://agentverse.ai/v2/agents/mailbox/submit`, resolved via the Almanac, `JUMP_LOCAL=false`) got the full recap reply (Claude Code session, mailbox connected by Jared). 19:50 PT: a 10-line pasted chat sent through the mailbox came back as a recap built from those lines in ~13 s |
 | ASI:One | **not yet verified** (ask a `MARKETPLACE.md` example prompt at asi1.ai) |
 | Tests | 47 passing (Runware mocked, network blocked in `test_art.py`; LLM off in `test_paste.py`) (`bash scripts/test-all.sh nostalgia`) |
 
