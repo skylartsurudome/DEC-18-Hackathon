@@ -1,12 +1,14 @@
-// Owned by the Nostalgia session. Build the standalone Nostalgia demo here (components in src/components/nostalgia/).
+// Nostalgia standalone demo: story player + edit/approve + share. Components live in src/components/nostalgia/.
+import type { Metadata } from "next";
+
+import { RecapStudio } from "@/components/nostalgia/RecapStudio";
+import "@/components/nostalgia/nostalgia.css";
+
+export const metadata: Metadata = {
+  title: "Nostalgia by Jump: the trip, remembered",
+  description: "Turn photos, videos and the group chat into a story recap people actually want to share.",
+};
+
 export default function NostalgiaPage() {
-  return (
-    <main className="min-h-dvh grid place-items-center bg-neutral-950 text-white p-8">
-      <div className="max-w-md text-center space-y-3">
-        <p className="text-sm uppercase tracking-[0.3em] text-orange-400">Jump · Nostalgia</p>
-        <h1 className="text-4xl font-black">Coming together.</h1>
-        <p className="text-neutral-400">The Nostalgia demo lives on this route.</p>
-      </div>
-    </main>
-  );
+  return <RecapStudio />;
 }

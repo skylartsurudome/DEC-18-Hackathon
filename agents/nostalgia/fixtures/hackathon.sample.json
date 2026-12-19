@@ -1,0 +1,626 @@
+{
+  "experience_id": "exp_hackathon_fog_2026",
+  "group_id": "grp_team_semicolon",
+  "title": "Hack the Fog, survived.",
+  "destination": {
+    "name": "Hack the Fog hackathon (fictional)",
+    "region": "San Francisco"
+  },
+  "start": "2026-11-14T09:00:00-08:00",
+  "end": "2026-11-15T18:00:00-08:00",
+  "participants": [
+    {
+      "user_id": "u_ines",
+      "display_name": "Ines Okafor",
+      "role": "organizer"
+    },
+    {
+      "user_id": "u_rafa",
+      "display_name": "Rafa Lindqvist",
+      "role": "member"
+    },
+    {
+      "user_id": "u_mei",
+      "display_name": "Mei Tanaka",
+      "role": "member"
+    },
+    {
+      "user_id": "u_dev",
+      "display_name": "Dev Arora",
+      "role": "member"
+    }
+  ],
+  "origin_message": {
+    "message_id": "hm_00",
+    "group_id": "grp_team_semicolon",
+    "sender_id": "u_ines",
+    "sent_at": "2026-10-20T22:14:00-07:00",
+    "text": "should we actually do a hackathon this time or just talk about it again",
+    "reactions": [
+      {
+        "user_id": "u_dev",
+        "emoji": "😭"
+      },
+      {
+        "user_id": "u_mei",
+        "emoji": "😭"
+      }
+    ]
+  },
+  "planning_started_at": "2026-10-20T22:14:00-07:00",
+  "confirmed_at": "2026-10-24T12:00:00-07:00",
+  "planned_itinerary": [
+    {
+      "activity_id": "hp_1",
+      "name": "Opening + team formation",
+      "category": "event",
+      "start": "2026-11-14T09:00:00-08:00",
+      "end": "2026-11-14T10:00:00-08:00"
+    },
+    {
+      "activity_id": "hp_2",
+      "name": "Build sprint",
+      "category": "build",
+      "start": "2026-11-14T10:00:00-08:00",
+      "end": "2026-11-14T22:00:00-08:00"
+    },
+    {
+      "activity_id": "hp_3",
+      "name": "Sleep (seriously)",
+      "category": "rest",
+      "start": "2026-11-15T02:00:00-08:00",
+      "end": "2026-11-15T08:00:00-08:00"
+    },
+    {
+      "activity_id": "hp_4",
+      "name": "Polish + rehearse demo",
+      "category": "build",
+      "start": "2026-11-15T08:00:00-08:00",
+      "end": "2026-11-15T12:00:00-08:00"
+    },
+    {
+      "activity_id": "hp_5",
+      "name": "Demo to judges",
+      "category": "demo",
+      "start": "2026-11-15T14:00:00-08:00",
+      "end": "2026-11-15T14:10:00-08:00"
+    }
+  ],
+  "actual_itinerary": [
+    {
+      "activity_id": "ha_1",
+      "name": "Opening + team formation",
+      "category": "event",
+      "start": "2026-11-14T09:00:00-08:00",
+      "end": "2026-11-14T10:00:00-08:00",
+      "participants": []
+    },
+    {
+      "activity_id": "ha_2",
+      "name": "Build sprint (API never worked)",
+      "category": "build",
+      "start": "2026-11-14T10:00:00-08:00",
+      "end": "2026-11-14T23:30:00-08:00",
+      "participants": []
+    },
+    {
+      "activity_id": "ha_3",
+      "name": "Sleep (nobody slept)",
+      "category": "rest",
+      "start": "2026-11-15T02:00:00-08:00",
+      "end": "2026-11-15T02:00:00-08:00",
+      "participants": []
+    },
+    {
+      "activity_id": "ha_4",
+      "name": "3 AM pivot to study rooms",
+      "category": "pivot",
+      "start": "2026-11-15T02:50:00-08:00",
+      "end": "2026-11-15T07:30:00-08:00",
+      "participants": []
+    },
+    {
+      "activity_id": "ha_5",
+      "name": "Rehearsed the demo 9 times",
+      "category": "build",
+      "start": "2026-11-15T08:00:00-08:00",
+      "end": "2026-11-15T13:30:00-08:00",
+      "participants": []
+    },
+    {
+      "activity_id": "ha_6",
+      "name": "Demo to judges (it worked)",
+      "category": "demo",
+      "start": "2026-11-15T14:15:00-08:00",
+      "end": "2026-11-15T14:25:00-08:00",
+      "participants": []
+    }
+  ],
+  "chat_messages": [
+    {
+      "message_id": "hm_01",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_dev",
+      "sent_at": "2026-11-14T10:05:00-08:00",
+      "text": "ok the idea is an app that tells you which dining hall has the shortest line",
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "🔥"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "🔥"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_02",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_rafa",
+      "sent_at": "2026-11-14T16:40:00-08:00",
+      "text": "the API is down. the API was never up",
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "💀"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "💀"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "💀"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_03",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_mei",
+      "sent_at": "2026-11-14T21:15:00-08:00",
+      "text": "dinner was 40 slices of pizza for 300 people. we got crusts",
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "😂"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_04",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_ines",
+      "sent_at": "2026-11-15T02:55:00-08:00",
+      "text": "PIVOT. we're doing study rooms instead. same code, different noun",
+      "reactions": [
+        {
+          "user_id": "u_rafa",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "🔥"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_05",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_dev",
+      "sent_at": "2026-11-15T06:10:00-08:00",
+      "text": "the sleep schedule was a lie. 0 hours. 4 people",
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "💀"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_06",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_rafa",
+      "sent_at": "2026-11-15T11:50:00-08:00",
+      "text": "demo works on my machine. that's the whole pitch",
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "😂"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "😂"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_07",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_mei",
+      "sent_at": "2026-11-15T14:20:00-08:00",
+      "text": "WE DEMOED. it worked. nobody touch anything",
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "🎉"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "🎉"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "🎉"
+        }
+      ]
+    },
+    {
+      "message_id": "hm_08",
+      "group_id": "grp_team_semicolon",
+      "sender_id": "u_ines",
+      "sent_at": "2026-11-15T17:30:00-08:00",
+      "text": "best 30 hours ever. same team next year?",
+      "reactions": [
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "media_id": "hack_01",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_mei",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_01.svg",
+      "captured_at": "2026-11-14T09:40:00-08:00",
+      "caption": "team formed at table 12",
+      "duration_s": null,
+      "tagged_user_ids": [
+        "u_ines",
+        "u_rafa",
+        "u_mei",
+        "u_dev"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_02",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_dev",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_02.svg",
+      "captured_at": "2026-11-14T16:45:00-08:00",
+      "caption": "the API is down",
+      "duration_s": null,
+      "tagged_user_ids": [
+        "u_rafa"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_03",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_mei",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_03.svg",
+      "captured_at": "2026-11-14T21:20:00-08:00",
+      "caption": "our share of the pizza (crusts)",
+      "duration_s": null,
+      "tagged_user_ids": [],
+      "reactions": [
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_04",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_mei",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_04.svg",
+      "captured_at": "2026-11-15T02:58:00-08:00",
+      "caption": "the 3 AM pivot whiteboard",
+      "duration_s": null,
+      "tagged_user_ids": [
+        "u_ines",
+        "u_dev"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_ines",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_05",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_rafa",
+      "kind": "video",
+      "uri": "agents/nostalgia/fixtures/media/hack_05.svg",
+      "captured_at": "2026-11-15T06:15:00-08:00",
+      "caption": "sunrise from the hacker lounge, 0 hours of sleep",
+      "duration_s": 9.0,
+      "tagged_user_ids": [
+        "u_ines",
+        "u_rafa",
+        "u_mei",
+        "u_dev"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_ines",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_06",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_mei",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_06.svg",
+      "captured_at": "2026-11-15T14:22:00-08:00",
+      "caption": "demo done, everyone laughing",
+      "duration_s": null,
+      "tagged_user_ids": [
+        "u_ines",
+        "u_rafa",
+        "u_mei",
+        "u_dev"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_ines",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_07",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_mei",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_07.svg",
+      "captured_at": "2026-11-15T14:23:00-08:00",
+      "caption": "demo done (one more)",
+      "duration_s": null,
+      "tagged_user_ids": [
+        "u_ines",
+        "u_rafa",
+        "u_mei",
+        "u_dev"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_ines",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": false,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_08",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_ines",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_08.svg",
+      "captured_at": "2026-11-15T17:00:00-08:00",
+      "caption": "the four of us, finally outside",
+      "duration_s": null,
+      "tagged_user_ids": [
+        "u_ines",
+        "u_rafa",
+        "u_mei",
+        "u_dev"
+      ],
+      "reactions": [
+        {
+          "user_id": "u_dev",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_ines",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_rafa",
+          "emoji": "❤️"
+        },
+        {
+          "user_id": "u_mei",
+          "emoji": "❤️"
+        }
+      ],
+      "is_favorite": true,
+      "approved_for_recap": true,
+      "is_demo_placeholder": true
+    },
+    {
+      "media_id": "hack_99",
+      "experience_id": "exp_hackathon_fog_2026",
+      "contributed_by": "u_dev",
+      "kind": "photo",
+      "uri": "agents/nostalgia/fixtures/media/hack_99_not_approved.svg",
+      "caption": "NOT APPROVED",
+      "tagged_user_ids": [
+        "u_dev"
+      ],
+      "approved_for_recap": false,
+      "is_demo_placeholder": true
+    }
+  ],
+  "quotes": [
+    {
+      "quote_id": "hq_1",
+      "speaker_id": "u_ines",
+      "text": "same code, different noun",
+      "said_at": "2026-11-15T02:55:00-08:00",
+      "context": "The 3 AM pivot.",
+      "source_message_id": "hm_04",
+      "approved": true
+    },
+    {
+      "quote_id": "hq_2",
+      "speaker_id": "u_rafa",
+      "text": "demo works on my machine. that's the whole pitch",
+      "said_at": "2026-11-15T11:50:00-08:00",
+      "source_message_id": "hm_06",
+      "approved": true
+    },
+    {
+      "quote_id": "hq_3",
+      "speaker_id": "u_mei",
+      "text": "dinner was 40 slices of pizza for 300 people",
+      "said_at": "2026-11-14T21:15:00-08:00",
+      "source_message_id": "hm_03",
+      "approved": false
+    }
+  ],
+  "user_memories": [
+    "Dev explained the pivot to a judge using only hand gestures"
+  ],
+  "provenance": {
+    "mode": "mock",
+    "generated_by": "nostalgia-sample-builder",
+    "sources": [
+      {
+        "name": "nostalgia hackathon sample",
+        "kind": "fixture",
+        "is_mock": true
+      }
+    ],
+    "notes": [
+      "FICTIONAL hackathon team and event. Media are labeled placeholders."
+    ]
+  }
+}

@@ -1,0 +1,1469 @@
+{
+ "recap_id": "rcp_edc1202e3b83",
+ "experience_id": "exp_tahoe_winter_2027",
+ "group_id": "grp_the_group_chat",
+ "title": "Tahoe, finally.",
+ "slides": [
+  {
+   "slide_id": "sld_f88cf72d27f3",
+   "order": 0,
+   "kind": "opening",
+   "title": "Your Lake Tahoe trip, remembered.",
+   "subtitle": "Jan 15–17, 2027 · Maya, Theo, Priya, Jordan, Sam and Leo",
+   "body": null,
+   "media_ids": [
+    "med_09"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#20064B",
+    "foreground": "#FFFFFF",
+    "accent": "#F6A723",
+    "secondary": "#F59E0B"
+   },
+   "layout": "cover",
+   "duration_ms": 6870,
+   "evidence": [
+    {
+     "source_type": "media",
+     "source_id": "med_09",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Tahoe, finally.",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_opening",
+    "uri": "/generated/nostalgia/bg_opening.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "sunrise over snowy mountains and a lake, cinematic, hopeful, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_55d32bba30bd",
+   "order": 1,
+   "kind": "how_it_started",
+   "title": "“Bro are we ever actually going to Tahoe?”",
+   "subtitle": "Theo · Fri Dec 18, 2026, 1:02 PM",
+   "body": null,
+   "media_ids": [
+    "med_01"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#520F00",
+    "foreground": "#FFFFFF",
+    "accent": "#FF5A36",
+    "secondary": "#10B981"
+   },
+   "layout": "chat-reveal",
+   "duration_ms": 6420,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "msg_025",
+     "quote": "Bro are we ever actually going to Tahoe?",
+     "timestamp": "2026-12-18T13:02:00-08:00",
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "How it started",
+   "caption": "How it's going: Tahoe, finally.",
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_how_it_started",
+    "uri": "/generated/nostalgia/bg_how_it_started.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract chat bubbles floating into a mountain sky, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_222685e5613e",
+   "order": 2,
+   "kind": "made_it_out",
+   "title": "You made it out of the group chat.",
+   "subtitle": "153 days from the first idea to the trip.",
+   "body": "“Bro are we ever actually going to Tahoe?”",
+   "media_ids": [
+    "med_13"
+   ],
+   "quote": null,
+   "stats": [
+    {
+     "label": "days from the first idea to the real thing",
+     "value": "153",
+     "unit": null,
+     "derived_from": "floor((experience.start - planning_started_at) / 1 day)"
+    },
+    {
+     "label": "days from the message that started it",
+     "value": "28",
+     "unit": null,
+     "derived_from": "floor((experience.start - origin_message[msg_025].sent_at) / 1 day)"
+    }
+   ],
+   "awards": [],
+   "palette": {
+    "background": "#4B0728",
+    "foreground": "#FFFFFF",
+    "accent": "#8446EE",
+    "secondary": "#8446EE"
+   },
+   "layout": "split",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "msg_025",
+     "quote": "Bro are we ever actually going to Tahoe?",
+     "timestamp": "2026-12-18T13:02:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_13",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Made it out",
+   "caption": "group photo (blurry, everyone laughing)",
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_made_it_out",
+    "uri": "/generated/nostalgia/bg_made_it_out.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "a car driving out of a giant phone screen onto a snowy mountain road, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_0791aa00fb8f",
+   "order": 3,
+   "kind": "numbers",
+   "title": "By the numbers",
+   "subtitle": null,
+   "body": null,
+   "media_ids": [],
+   "quote": null,
+   "stats": [
+    {
+     "label": "days together",
+     "value": "3",
+     "unit": null,
+     "derived_from": "local end date - local start date + 1"
+    },
+    {
+     "label": "miles traveled",
+     "value": "380",
+     "unit": null,
+     "derived_from": "miles_traveled (input)"
+    },
+    {
+     "label": "photos shared",
+     "value": "12",
+     "unit": null,
+     "derived_from": "count(approved media where kind in {photo, screenshot})"
+    },
+    {
+     "label": "things you actually did",
+     "value": "4",
+     "unit": null,
+     "derived_from": "count(actual_itinerary where category != travel and end > start)"
+    },
+    {
+     "label": "group spend",
+     "value": "$2,014",
+     "unit": "USD",
+     "derived_from": "expenses.total (USD), 7 line items"
+    },
+    {
+     "label": "reactions",
+     "value": "85",
+     "unit": null,
+     "derived_from": "sum(reactions on approved messages and media)"
+    }
+   ],
+   "awards": [],
+   "palette": {
+    "background": "#FF5A36",
+    "foreground": "#0B0B10",
+    "accent": "#FFFFFF",
+    "secondary": "#FFD3C7"
+   },
+   "layout": "big-numbers",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "computed",
+     "source_id": "days",
+     "quote": "local end date - local start date + 1",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "miles",
+     "quote": "miles_traveled (input)",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "photos",
+     "quote": "count(approved media where kind in {photo, screenshot})",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "activities",
+     "quote": "count(actual_itinerary where category != travel and end > start)",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "spend",
+     "quote": "expenses.total (USD), 7 line items",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "reactions",
+     "quote": "sum(reactions on approved messages and media)",
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The numbers",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_numbers",
+    "uri": "/generated/nostalgia/bg_numbers.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract geometric snowflakes and mountain contour lines, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_316c8241f227",
+   "order": 4,
+   "kind": "funniest_moment",
+   "title": "Four weeks of planning. Six alarms. Zero people awake for sunrise.",
+   "subtitle": "Leo · Sat Jan 16, 9:02 AM · 5 😂",
+   "body": "“6 alarms. zero survivors. including me”",
+   "media_ids": [
+    "med_03"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#04374D",
+    "foreground": "#FFFFFF",
+    "accent": "#27B3F2",
+    "secondary": "#EC4899"
+   },
+   "layout": "media-caption",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_05",
+     "quote": "6 alarms. zero survivors. including me",
+     "timestamp": "2027-01-16T09:02:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_03",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "plan_2",
+     "quote": "planned: Emerald Bay sunrise photo walk 6:15 AM",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "weeks",
+     "quote": "(2027-01-16 - confirmed_at 2026-12-18) // 7 = 4",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "count",
+     "quote": "message tmsg_05: '6 alarms'",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "nobody",
+     "quote": "actual itinerary / message says nobody made it",
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Funniest moment",
+   "caption": "the 6 alarms",
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_41fc1b54d67d",
+   "order": 5,
+   "kind": "quote",
+   "title": "Quote of the trip",
+   "subtitle": "Sam · Sat Jan 16",
+   "body": null,
+   "media_ids": [],
+   "quote": {
+    "quote_id": "q_03",
+    "speaker_id": "usr_sam",
+    "text": "chili is served. michelin who?",
+    "said_at": "2027-01-16T19:30:00-08:00",
+    "context": null,
+    "source_message_id": "tmsg_07",
+    "approved": true
+   },
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#0B0B10",
+    "foreground": "#FFFFFF",
+    "accent": "#FF5A36",
+    "secondary": "#FFB199"
+   },
+   "layout": "oversized-quote",
+   "duration_ms": 5190,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_07",
+     "quote": "chili is served. michelin who?",
+     "timestamp": "2027-01-16T19:30:00-08:00",
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Quote of the trip",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_6dec5d84c029",
+   "order": 6,
+   "kind": "awards",
+   "title": "The awards",
+   "subtitle": "7 awards, all backed by receipts.",
+   "body": null,
+   "media_ids": [],
+   "quote": null,
+   "stats": [],
+   "awards": [
+    {
+     "award_id": "award_photographer",
+     "title": "The Designated Photographer",
+     "recipient_id": "usr_leo",
+     "reason": "Shared 4 of the 14 photos and videos. Most of this recap exists because of them.",
+     "evidence": [
+      {
+       "source_type": "media",
+       "source_id": "med_03",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "med_09",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "med_10",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "med_13",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_made_it_happen",
+     "title": "The Person Who Made It Happen",
+     "recipient_id": "usr_theo",
+     "reason": "Sent “Bro are we ever actually going to Tahoe?”. 28 days later, everyone was there.",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "msg_025",
+       "quote": "Bro are we ever actually going to Tahoe?",
+       "timestamp": "2026-12-18T13:02:00-08:00",
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_optimist",
+     "title": "Most Optimistic Planner",
+     "recipient_id": "usr_theo",
+     "reason": "“ETA 3 hours trust”. The drive took 5 h 5 min.",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "tmsg_01",
+       "quote": "ETA 3 hours trust",
+       "timestamp": "2027-01-15T17:30:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "itinerary",
+       "source_id": "act_1",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_chef",
+     "title": "Head Chef",
+     "recipient_id": "usr_sam",
+     "reason": "Cooked for the group. The chili got 5 reactions.",
+     "evidence": [
+      {
+       "source_type": "itinerary",
+       "source_id": "act_4",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "tmsg_07",
+       "quote": "chili is served. michelin who?",
+       "timestamp": "2027-01-16T19:30:00-08:00",
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_alarm",
+     "title": "The Human Alarm Clock",
+     "recipient_id": "usr_leo",
+     "reason": "First one awake: “alarm 1. who's up” at 5:40 AM.",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "tmsg_04",
+       "quote": "alarm 1. who's up",
+       "timestamp": "2027-01-16T05:40:00-08:00",
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_plan_b",
+     "title": "Plan B Champion",
+     "recipient_id": "usr_priya",
+     "reason": "Turned “Ski / snowboard day at Heavenly” into “Storm day: sledding behind the cabin” and called it: “storm day = sled day. best plan change ever”",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "tmsg_06",
+       "quote": "storm day = sled day. best plan change ever",
+       "timestamp": "2027-01-16T12:15:00-08:00",
+       "weight": 1.0
+      },
+      {
+       "source_type": "itinerary",
+       "source_id": "act_3",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_mvp",
+     "title": "Group Chat MVP",
+     "recipient_id": "usr_maya",
+     "reason": "Collected 9 reactions on trip messages, the most of anyone.",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "tmsg_02",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "tmsg_11",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    }
+   ],
+   "palette": {
+    "background": "#14123A",
+    "foreground": "#FFFFFF",
+    "accent": "#B8A9FF",
+    "secondary": "#FF5A36"
+   },
+   "layout": "flip-cards",
+   "duration_ms": 10000,
+   "evidence": [
+    {
+     "source_type": "media",
+     "source_id": "med_03",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_09",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "msg_025",
+     "quote": "Bro are we ever actually going to Tahoe?",
+     "timestamp": "2026-12-18T13:02:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_01",
+     "quote": "ETA 3 hours trust",
+     "timestamp": "2027-01-15T17:30:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "act_1",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "act_4",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_07",
+     "quote": "chili is served. michelin who?",
+     "timestamp": "2027-01-16T19:30:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_04",
+     "quote": "alarm 1. who's up",
+     "timestamp": "2027-01-16T05:40:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_06",
+     "quote": "storm day = sled day. best plan change ever",
+     "timestamp": "2027-01-16T12:15:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "act_3",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_02",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_11",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Group awards",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_awards",
+    "uri": "/generated/nostalgia/bg_awards.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract trophy shapes made of snow and pine branches, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_b90126a46e8f",
+   "order": 7,
+   "kind": "expectations_vs_reality",
+   "title": "Expectations vs reality",
+   "subtitle": "6 plans. 3 happened. 2 changed. 1 slept through.",
+   "body": null,
+   "media_ids": [],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#F6EFE6",
+    "foreground": "#16120E",
+    "accent": "#C2410C",
+    "secondary": "#0B0B10"
+   },
+   "layout": "two-columns",
+   "duration_ms": 10000,
+   "evidence": [
+    {
+     "source_type": "itinerary",
+     "source_id": "plan_1",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "plan_2",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "plan_3",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "plan_4",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "plan_5",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The plan vs what happened",
+   "caption": null,
+   "rows": [
+    {
+     "status": "happened",
+     "planned": "Drive up (two cars)",
+     "planned_time": "Fri Jan 15, 4:00 PM",
+     "actual": "Drive up (took 5 hours, chain control)",
+     "actual_time": "Fri Jan 15, 4:00 PM",
+     "note": "Planned 3 h 45 min. Took 5 h 5 min."
+    },
+    {
+     "status": "skipped",
+     "planned": "Emerald Bay sunrise photo walk",
+     "planned_time": "Sat Jan 16, 6:15 AM",
+     "actual": "Emerald Bay sunrise (everyone overslept)",
+     "actual_time": "Sat Jan 16, 6:15 AM",
+     "note": "Made it to Emerald Bay after all: Sun Jan 17, 9:00 AM."
+    },
+    {
+     "status": "changed",
+     "planned": "Ski / snowboard day at Heavenly",
+     "planned_time": "Sat Jan 16, 9:30 AM",
+     "actual": "Storm day: sledding behind the cabin",
+     "actual_time": "Sat Jan 16, 11:00 AM",
+     "note": null
+    },
+    {
+     "status": "happened",
+     "planned": "Cabin night: hot tub, cooking, board games",
+     "planned_time": "Sat Jan 16, 6:00 PM",
+     "actual": "Sam's chili + 4-hour board game marathon",
+     "actual_time": "Sat Jan 16, 5:00 PM",
+     "note": "Planned 5 hours. Took 6 h 30 min."
+    },
+    {
+     "status": "changed",
+     "planned": "Sledding + brunch",
+     "planned_time": "Sun Jan 17, 9:00 AM",
+     "actual": "Bluebird powder morning at Heavenly (Theo, Jordan, Maya) + Snowshoe to the Emerald Bay overlook (Leo, Priya, Sam)",
+     "actual_time": "Sun Jan 17, 8:30 AM",
+     "note": null
+    },
+    {
+     "status": "happened",
+     "planned": "Drive home",
+     "planned_time": "Sun Jan 17, 3:00 PM",
+     "actual": "Drive home",
+     "actual_time": "Sun Jan 17, 2:45 PM",
+     "note": null
+    }
+   ],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_expectations_vs_reality",
+    "uri": "/generated/nostalgia/bg_expectations_vs_reality.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "split composition, left a tidy plan with sunrise, right a cozy messy cabin morning, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_f5e54efaaca0",
+   "order": 8,
+   "kind": "highlight_reel",
+   "title": "The highlight reel",
+   "subtitle": "The 6 moments the group loved most.",
+   "body": null,
+   "media_ids": [
+    "med_04",
+    "med_08",
+    "med_05",
+    "med_10",
+    "med_06",
+    "med_14"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#064C35",
+    "foreground": "#FFFFFF",
+    "accent": "#2CEDAD",
+    "secondary": "#14B8A6"
+   },
+   "layout": "reel",
+   "duration_ms": 12000,
+   "evidence": [
+    {
+     "source_type": "media",
+     "source_id": "med_04",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_08",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_05",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_10",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_06",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_14",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Highlights",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_2e766e928ff0",
+   "order": 9,
+   "kind": "friendship",
+   "title": "“best weekend of the year. where are we going next”",
+   "subtitle": "Maya · 5 ❤️",
+   "body": "Also remembered: Priya taught everyone a card game nobody understood; Jordan studied chem in the car on the way home.",
+   "media_ids": [
+    "med_07"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#074A43",
+    "foreground": "#FFFFFF",
+    "accent": "#27B3F2",
+    "secondary": "#0EA5E9"
+   },
+   "layout": "warm-photo",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_11",
+     "quote": "best weekend of the year. where are we going next",
+     "timestamp": "2027-01-17T19:00:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "med_07",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The friendship",
+   "caption": "hot tub in the snow",
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_friendship",
+    "uri": "/generated/nostalgia/bg_friendship.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "six pairs of boots by a fireplace, warm cozy light, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_04915cb56c7d",
+   "order": 10,
+   "kind": "next_adventure",
+   "title": "Where are we going next?",
+   "subtitle": "Maya already asked.",
+   "body": "Plan the next one",
+   "media_ids": [],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#FF5A36",
+    "foreground": "#0B0B10",
+    "accent": "#FFFFFF",
+    "secondary": "#FFD3C7"
+   },
+   "layout": "cta",
+   "duration_ms": 6000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "tmsg_11",
+     "quote": "best weekend of the year. where are we going next",
+     "timestamp": "2027-01-17T19:00:00-08:00",
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The next adventure",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_next_adventure",
+    "uri": "/generated/nostalgia/bg_next_adventure.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "a winding road leading to many glowing destinations on a world map, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  }
+ ],
+ "visibility": "private",
+ "share_url": null,
+ "generated_at": "2026-12-18T22:09:09.621301Z",
+ "provenance": {
+  "mode": "mock",
+  "sources": [
+   {
+    "name": "experience memory input",
+    "kind": "fixture",
+    "url": null,
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": true
+   },
+   {
+    "name": "nostalgia engine (deterministic analysis)",
+    "kind": "computed",
+    "url": null,
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": false
+   },
+   {
+    "name": "Runware generative art (AI-generated, stylized, cached; decoration only)",
+    "kind": "api",
+    "url": "https://runware.ai",
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": false
+   }
+  ],
+  "generated_by": "nostalgia@0.2.0",
+  "generated_at": "2026-12-18T22:09:09.621291Z",
+  "contract_version": "1.0.0",
+  "notes": [
+   "Sample experience: fictional people, illustrative prices, placeholder media.",
+   "Backgrounds and award badges are AI-generated art (Runware): stylized decoration with no people, never a stand-in for a contributed photo.",
+   "Every stat carries derived_from; awards and humor lines are generated only from approved evidence."
+  ]
+ },
+ "media": [
+  {
+   "media_id": "med_01",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_01.svg",
+   "caption": "We made it (5 hours later)",
+   "contributed_by": "usr_maya",
+   "tagged_user_ids": [
+    "usr_maya",
+    "usr_theo",
+    "usr_priya",
+    "usr_jordan",
+    "usr_sam",
+    "usr_leo"
+   ],
+   "captured_at": "2027-01-15T21:10:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.925,
+   "vision_caption": null,
+   "colors": [
+    "#FF5A36",
+    "#10B981",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_02",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_02.svg",
+   "caption": "chain control at Echo Summit",
+   "contributed_by": "usr_theo",
+   "tagged_user_ids": [
+    "usr_theo"
+   ],
+   "captured_at": "2027-01-15T18:40:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.32,
+   "vision_caption": null,
+   "colors": [
+    "#7C3AED",
+    "#F59E0B",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_03",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_03.svg",
+   "caption": "the 6 alarms",
+   "contributed_by": "usr_leo",
+   "tagged_user_ids": [],
+   "captured_at": "2027-01-16T09:05:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.44,
+   "vision_caption": null,
+   "colors": [
+    "#0EA5E9",
+    "#EC4899",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_04",
+   "kind": "video",
+   "uri": "/fixtures/tahoe/media/med_04.svg",
+   "caption": "Sam vs the sled hill (sled won)",
+   "contributed_by": "usr_priya",
+   "tagged_user_ids": [
+    "usr_sam"
+   ],
+   "captured_at": "2027-01-16T12:20:00-08:00",
+   "duration_s": 12.0,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.835,
+   "vision_caption": null,
+   "colors": [
+    "#10B981",
+    "#14B8A6",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_05",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_05.svg",
+   "caption": "chili night",
+   "contributed_by": "usr_sam",
+   "tagged_user_ids": [
+    "usr_sam",
+    "usr_priya"
+   ],
+   "captured_at": "2027-01-16T19:31:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.55,
+   "vision_caption": null,
+   "colors": [
+    "#F59E0B",
+    "#FF5A36",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_06",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_06.svg",
+   "caption": "Catan war room",
+   "contributed_by": "usr_jordan",
+   "tagged_user_ids": [
+    "usr_theo",
+    "usr_jordan",
+    "usr_maya"
+   ],
+   "captured_at": "2027-01-16T23:00:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.455,
+   "vision_caption": null,
+   "colors": [
+    "#EC4899",
+    "#7C3AED",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_07",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_07.svg",
+   "caption": "hot tub in the snow",
+   "contributed_by": "usr_priya",
+   "tagged_user_ids": [
+    "usr_priya",
+    "usr_maya",
+    "usr_sam"
+   ],
+   "captured_at": "2027-01-16T21:40:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.615,
+   "vision_caption": null,
+   "colors": [
+    "#14B8A6",
+    "#0EA5E9",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_08",
+   "kind": "video",
+   "uri": "/fixtures/tahoe/media/med_08.svg",
+   "caption": "first chair powder run",
+   "contributed_by": "usr_theo",
+   "tagged_user_ids": [
+    "usr_theo",
+    "usr_jordan"
+   ],
+   "captured_at": "2027-01-17T09:45:00-08:00",
+   "duration_s": 12.0,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.54,
+   "vision_caption": null,
+   "colors": [
+    "#FF5A36",
+    "#10B981",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_09",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_09.svg",
+   "caption": "Emerald Bay. 11am sunrise.",
+   "contributed_by": "usr_leo",
+   "tagged_user_ids": [],
+   "captured_at": "2027-01-17T11:20:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.735,
+   "vision_caption": null,
+   "colors": [
+    "#7C3AED",
+    "#F59E0B",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_10",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_10.svg",
+   "caption": "snowshoe crew",
+   "contributed_by": "usr_leo",
+   "tagged_user_ids": [
+    "usr_leo",
+    "usr_priya",
+    "usr_sam"
+   ],
+   "captured_at": "2027-01-17T11:25:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.49,
+   "vision_caption": null,
+   "colors": [
+    "#0EA5E9",
+    "#EC4899",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_11",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_11.svg",
+   "caption": "goggle tan",
+   "contributed_by": "usr_maya",
+   "tagged_user_ids": [
+    "usr_maya"
+   ],
+   "captured_at": "2027-01-17T12:50:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.305,
+   "vision_caption": null,
+   "colors": [
+    "#10B981",
+    "#14B8A6",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_12",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_12.svg",
+   "caption": "group photo before the drive home",
+   "contributed_by": "usr_jordan",
+   "tagged_user_ids": [
+    "usr_maya",
+    "usr_theo",
+    "usr_priya",
+    "usr_jordan",
+    "usr_sam",
+    "usr_leo"
+   ],
+   "captured_at": "2027-01-17T14:30:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.825,
+   "vision_caption": null,
+   "colors": [
+    "#F59E0B",
+    "#FF5A36",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_13",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_13.svg",
+   "caption": "group photo (blurry, everyone laughing)",
+   "contributed_by": "usr_leo",
+   "tagged_user_ids": [
+    "usr_maya",
+    "usr_theo",
+    "usr_priya",
+    "usr_jordan",
+    "usr_sam",
+    "usr_leo"
+   ],
+   "captured_at": "2027-01-17T14:32:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 1.0,
+   "vision_caption": null,
+   "colors": [
+    "#EC4899",
+    "#7C3AED",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "med_14",
+   "kind": "photo",
+   "uri": "/fixtures/tahoe/media/med_14.svg",
+   "caption": "the snow fort",
+   "contributed_by": "usr_sam",
+   "tagged_user_ids": [
+    "usr_jordan",
+    "usr_sam"
+   ],
+   "captured_at": "2027-01-16T14:00:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.33,
+   "vision_caption": null,
+   "colors": [
+    "#14B8A6",
+    "#0EA5E9",
+    "#FFFFFF"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "user_id": "usr_maya",
+   "name": "Maya",
+   "color": "#FF5A36"
+  },
+  {
+   "user_id": "usr_theo",
+   "name": "Theo",
+   "color": "#FFB020"
+  },
+  {
+   "user_id": "usr_priya",
+   "name": "Priya",
+   "color": "#5EF2B5"
+  },
+  {
+   "user_id": "usr_jordan",
+   "name": "Jordan",
+   "color": "#7CC4FF"
+  },
+  {
+   "user_id": "usr_sam",
+   "name": "Sam",
+   "color": "#B8A9FF"
+  },
+  {
+   "user_id": "usr_leo",
+   "name": "Leo",
+   "color": "#FF8FC7"
+  }
+ ],
+ "viewer_user_id": null,
+ "is_sample": true,
+ "report": {
+  "approved_media": 14,
+  "excluded_media": 0,
+  "analyzed_media": 14,
+  "placeholder_media": 14,
+  "skipped_media": [],
+  "near_duplicate_clusters": [
+   [
+    "med_12",
+    "med_13"
+   ]
+  ],
+  "cluster_method": "metadata (same moment within 5 min, same tagged people) on 14 item(s)",
+  "running_jokes": [
+   "“hour” x3 (2 people, 10 reactions)",
+   "“first chair” x2 (2 people, 4 reactions)",
+   "“best” x2 (2 people, 6 reactions)",
+   "“catan” x2 (2 people, 6 reactions)",
+   "“snow” x2 (2 people, 6 reactions)"
+  ],
+  "reaction_outliers": [],
+  "funniest_ranking": [
+   "tmsg_05: 1.00 (5 reactions (5 laughing); linked to 1 photo/video; approved as a quote; tied to a plan-vs-reality moment)",
+   "tmsg_08: 0.79 (3 reactions (3 laughing); linked to 1 photo/video; approved as a quote)",
+   "tmsg_02: 0.68 (4 reactions (4 laughing); linked to 1 photo/video)",
+   "tmsg_07: 0.68 (5 reactions (0 laughing); linked to 1 photo/video; approved as a quote)"
+  ],
+  "candidate_slides": [
+   "opening: kept (strength 1.00)",
+   "how_it_started: kept (strength 0.95)",
+   "made_it_out: kept (strength 0.97)",
+   "numbers: kept (strength 0.80)",
+   "funniest_moment: kept (strength 0.90)",
+   "quote: kept (strength 0.85)",
+   "awards: kept (strength 0.85)",
+   "expectations_vs_reality: kept (strength 0.95)",
+   "highlight_reel: kept (strength 0.78)",
+   "friendship: kept (strength 0.88)",
+   "next_adventure: kept (strength 1.00)"
+  ],
+  "features": [
+   "media ingest (EXIF, dHash, dominant colors)",
+   "video probe + keyframes (ffmpeg)",
+   "moment ranking",
+   "humor + running jokes",
+   "expectations vs reality",
+   "evidence-backed stats",
+   "rule-based awards"
+  ]
+ },
+ "approvals_applied": false,
+ "award_badges": {
+  "award_photographer": {
+   "asset_id": "award_photographer",
+   "uri": "/generated/nostalgia/award_photographer.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a vintage camera, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_made_it_happen": {
+   "asset_id": "award_made_it_happen",
+   "uri": "/generated/nostalgia/award_made_it_happen.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a rocket made of a phone launching into the sky, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_chef": {
+   "asset_id": "award_chef",
+   "uri": "/generated/nostalgia/award_chef.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a steaming pot of chili, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_alarm": {
+   "asset_id": "award_alarm_clock",
+   "uri": "/generated/nostalgia/award_alarm_clock.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a ringing alarm clock in snow, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_plan_b": {
+   "asset_id": "award_planner",
+   "uri": "/generated/nostalgia/award_planner.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a rolled map with a star, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  }
+ }
+}
