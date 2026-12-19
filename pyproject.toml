@@ -13,6 +13,8 @@ dependencies = [
   "httpx>=0.27",
   "pillow>=10.0",
   "python-dateutil>=2.8",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +33,7 @@ packages = [
   "jump_atlas.adapters",
   "jump_nostalgia",
   "jump_nostalgia.export",
+  "jump_api",
 ]
 
 [tool.setuptools.package-dir]
@@ -39,6 +42,7 @@ jump_synapse = "agents/synapse/src/jump_synapse"
 jump_ordinal = "agents/ordinal/src/jump_ordinal"
 jump_atlas = "agents/atlas/src/jump_atlas"
 jump_nostalgia = "agents/nostalgia/src/jump_nostalgia"
+jump_api = "backend/jump_api"
 
 [tool.setuptools.package-data]
 jump_shared = ["py.typed"]
