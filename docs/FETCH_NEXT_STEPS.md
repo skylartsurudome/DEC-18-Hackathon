@@ -1,5 +1,26 @@
 # Jared's agents on Fetch.ai / ASI:One: status and next steps
 
+## Update, Fri Dec 18, ~8:45 PM PT
+
+The 6 PM submission deadline has passed; this is the current state for whatever comes next.
+
+- **Step 1 is done.** Both agents now answer from the user's own message, not sample data:
+  - Ordinal (`jared/ordinal`, PR #2): plain-English requests become ranked windows, who can come, protected study
+    time and "what I understood". Live Agentverse round-trip with a real request verified (~15 s). 40 tests pass.
+  - Nostalgia (`jared/nostalgia`, PR #3): a pasted group chat becomes a recap built only from those lines. Live
+    Agentverse round-trip with a pasted chat verified (~33 s), including an ASI:One-written intro line. 47 tests pass.
+  - The WIP branches `jared/ordinal-nl-wip` and `jared/nostalgia-paste-wip` are superseded; delete them anytime.
+- **ASI:One app: not working yet.** Asking asi1.ai (logged out) to "use agent1qvk5…" made ASI:One answer by itself
+  without calling Ordinal. To fix: sign in to asi1.ai, give each agent a handle, name, description and keywords in
+  its Agentverse profile, then `@handle` it in a chat, or enable agent communication in ASI:One settings.
+- **Still open:** steps 2 (ASI:One), 3 (SUBLET listings, need Jared's OK before publishing), 4 (buy creations),
+  5 (merge PRs #2 and #3: both merge cleanly into main), 6 (submission).
+- Agents still run on Jared's Mac only.
+
+---
+
+_Original plan (written ~2:55 PM PT) below._
+
 Written Fri Dec 18, 2026, ~2:55 PM PT. **Submission deadline: 6:00 PM PT.** Code freeze 5:15 PM.
 
 ## 1. Where things stand
