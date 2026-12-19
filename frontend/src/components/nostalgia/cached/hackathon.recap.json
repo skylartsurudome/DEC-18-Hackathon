@@ -1,0 +1,1074 @@
+{
+ "recap_id": "rcp_8d6abb6ce25e",
+ "experience_id": "exp_hackathon_fog_2026",
+ "group_id": "grp_team_semicolon",
+ "title": "Hack the Fog, survived.",
+ "slides": [
+  {
+   "slide_id": "sld_84b780a28bab",
+   "order": 0,
+   "kind": "opening",
+   "title": "Your San Francisco hackathon, remembered.",
+   "subtitle": "Nov 14–15, 2026 · Ines, Rafa, Mei and Dev",
+   "body": null,
+   "media_ids": [
+    "hack_04"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#04374D",
+    "foreground": "#FFFFFF",
+    "accent": "#27B3F2",
+    "secondary": "#597BDB"
+   },
+   "layout": "cover",
+   "duration_ms": 6660,
+   "evidence": [
+    {
+     "source_type": "media",
+     "source_id": "hack_04",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Hack the Fog, survived.",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_af8ed50b9aba",
+   "order": 1,
+   "kind": "how_it_started",
+   "title": "“should we actually do a hackathon this time or just talk about it again”",
+   "subtitle": "Ines · Tue Oct 20, 9:14 PM",
+   "body": null,
+   "media_ids": [
+    "hack_01"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#20064B",
+    "foreground": "#FFFFFF",
+    "accent": "#2AD5EF",
+    "secondary": "#22D3EE"
+   },
+   "layout": "chat-reveal",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_00",
+     "quote": "should we actually do a hackathon this time or just talk about it again",
+     "timestamp": "2026-10-20T22:14:00-07:00",
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "How it started",
+   "caption": "How it's going: Hack the Fog, survived.",
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_how_it_started",
+    "uri": "/generated/nostalgia/bg_how_it_started.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "abstract chat bubbles floating into a mountain sky, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  },
+  {
+   "slide_id": "sld_0df7d059e4e4",
+   "order": 2,
+   "kind": "made_it_out",
+   "title": "You made it out of the group chat.",
+   "subtitle": "24 days from the first idea to the hackathon.",
+   "body": "“should we actually do a hackathon this time or just talk about it again”",
+   "media_ids": [
+    "hack_08"
+   ],
+   "quote": null,
+   "stats": [
+    {
+     "label": "days from the first idea to the real thing",
+     "value": "24",
+     "unit": null,
+     "derived_from": "floor((experience.start - planning_started_at) / 1 day)"
+    }
+   ],
+   "awards": [],
+   "palette": {
+    "background": "#4C052A",
+    "foreground": "#FFFFFF",
+    "accent": "#F472B6",
+    "secondary": "#8A54DE"
+   },
+   "layout": "split",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_00",
+     "quote": "should we actually do a hackathon this time or just talk about it again",
+     "timestamp": "2026-10-20T22:14:00-07:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "hack_08",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Made it out",
+   "caption": "the four of us, finally outside",
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_088f7c265739",
+   "order": 3,
+   "kind": "numbers",
+   "title": "By the numbers",
+   "subtitle": null,
+   "body": null,
+   "media_ids": [],
+   "quote": null,
+   "stats": [
+    {
+     "label": "days together",
+     "value": "2",
+     "unit": null,
+     "derived_from": "local end date - local start date + 1"
+    },
+    {
+     "label": "photos shared",
+     "value": "7",
+     "unit": null,
+     "derived_from": "count(approved media where kind in {photo, screenshot})"
+    },
+    {
+     "label": "things you actually did",
+     "value": "5",
+     "unit": null,
+     "derived_from": "count(actual_itinerary where category != travel and end > start)"
+    },
+    {
+     "label": "reactions",
+     "value": "47",
+     "unit": null,
+     "derived_from": "sum(reactions on approved messages and media)"
+    },
+    {
+     "label": "video",
+     "value": "1",
+     "unit": null,
+     "derived_from": "count(approved media where kind = video)"
+    },
+    {
+     "label": "trip messages",
+     "value": "7",
+     "unit": null,
+     "derived_from": "count(approved trip chat messages)"
+    }
+   ],
+   "awards": [],
+   "palette": {
+    "background": "#FF5A36",
+    "foreground": "#0B0B10",
+    "accent": "#FFFFFF",
+    "secondary": "#FFD3C7"
+   },
+   "layout": "big-numbers",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "computed",
+     "source_id": "days",
+     "quote": "local end date - local start date + 1",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "photos",
+     "quote": "count(approved media where kind in {photo, screenshot})",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "activities",
+     "quote": "count(actual_itinerary where category != travel and end > start)",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "reactions",
+     "quote": "sum(reactions on approved messages and media)",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "videos",
+     "quote": "count(approved media where kind = video)",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "messages",
+     "quote": "count(approved trip chat messages)",
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The numbers",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_e3370c30a084",
+   "order": 4,
+   "kind": "funniest_moment",
+   "title": "Three weeks of planning. Zero hours of sleep.",
+   "subtitle": "Dev · Sun Nov 15, 6:10 AM · 3 😂",
+   "body": "“the sleep schedule was a lie. 0 hours. 4 people”",
+   "media_ids": [
+    "hack_05"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#502501",
+    "foreground": "#FFFFFF",
+    "accent": "#FB923C",
+    "secondary": "#DC3F7E"
+   },
+   "layout": "media-caption",
+   "duration_ms": 9000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_05",
+     "quote": "the sleep schedule was a lie. 0 hours. 4 people",
+     "timestamp": "2026-11-15T06:10:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "hack_05",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "hp_3",
+     "quote": "planned: Sleep (seriously) 2:00 AM",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "weeks",
+     "quote": "(2026-11-15 - confirmed_at 2026-10-24) // 7 = 3",
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "computed",
+     "source_id": "sleep",
+     "quote": "message hm_05: '0 hours'",
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Funniest moment",
+   "caption": "sunrise from the hacker lounge, 0 hours of sleep",
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_ce023571ec8c",
+   "order": 5,
+   "kind": "quote",
+   "title": "Quote of the hackathon",
+   "subtitle": "Ines · Sun Nov 15",
+   "body": null,
+   "media_ids": [],
+   "quote": {
+    "quote_id": "hq_1",
+    "speaker_id": "u_ines",
+    "text": "same code, different noun",
+    "said_at": "2026-11-15T02:55:00-08:00",
+    "context": "The 3 AM pivot.",
+    "source_message_id": "hm_04",
+    "approved": true
+   },
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#0B0B10",
+    "foreground": "#FFFFFF",
+    "accent": "#FF5A36",
+    "secondary": "#FFB199"
+   },
+   "layout": "oversized-quote",
+   "duration_ms": 5370,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_04",
+     "quote": "PIVOT. we're doing study rooms instead. same code, different noun",
+     "timestamp": "2026-11-15T02:55:00-08:00",
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Quote of the trip",
+   "caption": "The 3 AM pivot.",
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_4cb39f6e9a65",
+   "order": 6,
+   "kind": "awards",
+   "title": "The awards",
+   "subtitle": "3 awards, all backed by receipts.",
+   "body": null,
+   "media_ids": [],
+   "quote": null,
+   "stats": [],
+   "awards": [
+    {
+     "award_id": "award_photographer",
+     "title": "The Designated Photographer",
+     "recipient_id": "u_mei",
+     "reason": "Shared 5 of the 8 photos and videos. Most of this recap exists because of them.",
+     "evidence": [
+      {
+       "source_type": "media",
+       "source_id": "hack_01",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "hack_03",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "hack_04",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "hack_06",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "media",
+       "source_id": "hack_07",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_made_it_happen",
+     "title": "The Person Who Made It Happen",
+     "recipient_id": "u_ines",
+     "reason": "Sent “should we actually do a hackathon this time or just talk ab…”. 24 days later, everyone was there.",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "hm_00",
+       "quote": "should we actually do a hackathon this time or just talk about it again",
+       "timestamp": "2026-10-20T22:14:00-07:00",
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    },
+    {
+     "award_id": "award_mvp",
+     "title": "Group Chat MVP",
+     "recipient_id": "u_ines",
+     "reason": "Collected 7 reactions on trip messages, the most of anyone.",
+     "evidence": [
+      {
+       "source_type": "chat_message",
+       "source_id": "hm_04",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      },
+      {
+       "source_type": "chat_message",
+       "source_id": "hm_08",
+       "quote": null,
+       "timestamp": null,
+       "weight": 1.0
+      }
+     ],
+     "removable": true
+    }
+   ],
+   "palette": {
+    "background": "#14123A",
+    "foreground": "#FFFFFF",
+    "accent": "#B8A9FF",
+    "secondary": "#FF5A36"
+   },
+   "layout": "flip-cards",
+   "duration_ms": 8500,
+   "evidence": [
+    {
+     "source_type": "media",
+     "source_id": "hack_01",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "hack_03",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_00",
+     "quote": "should we actually do a hackathon this time or just talk about it again",
+     "timestamp": "2026-10-20T22:14:00-07:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_04",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_08",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Group awards",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_cf6901efa3a9",
+   "order": 7,
+   "kind": "expectations_vs_reality",
+   "title": "Expectations vs reality",
+   "subtitle": "5 plans. 4 happened. 1 slept through. 1 unplanned bonus.",
+   "body": null,
+   "media_ids": [],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#F6EFE6",
+    "foreground": "#16120E",
+    "accent": "#C2410C",
+    "secondary": "#0B0B10"
+   },
+   "layout": "two-columns",
+   "duration_ms": 10000,
+   "evidence": [
+    {
+     "source_type": "itinerary",
+     "source_id": "hp_2",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "hp_3",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "hp_4",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "itinerary",
+     "source_id": "hp_5",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The plan vs what happened",
+   "caption": null,
+   "rows": [
+    {
+     "status": "happened",
+     "planned": "Opening + team formation",
+     "planned_time": "Sat Nov 14, 9:00 AM",
+     "actual": "Opening + team formation",
+     "actual_time": "Sat Nov 14, 9:00 AM",
+     "note": null
+    },
+    {
+     "status": "happened",
+     "planned": "Build sprint",
+     "planned_time": "Sat Nov 14, 10:00 AM",
+     "actual": "Build sprint (API never worked)",
+     "actual_time": "Sat Nov 14, 10:00 AM",
+     "note": "Planned 12 hours. Took 13 h 30 min."
+    },
+    {
+     "status": "skipped",
+     "planned": "Sleep (seriously)",
+     "planned_time": "Sun Nov 15, 2:00 AM",
+     "actual": "Sleep (nobody slept)",
+     "actual_time": "Sun Nov 15, 2:00 AM",
+     "note": null
+    },
+    {
+     "status": "bonus",
+     "planned": null,
+     "planned_time": null,
+     "actual": "3 AM pivot to study rooms",
+     "actual_time": "Sun Nov 15, 2:50 AM",
+     "note": null
+    },
+    {
+     "status": "happened",
+     "planned": "Polish + rehearse demo",
+     "planned_time": "Sun Nov 15, 8:00 AM",
+     "actual": "Rehearsed the demo 9 times",
+     "actual_time": "Sun Nov 15, 8:00 AM",
+     "note": "Planned 4 hours. Took 5 h 30 min."
+    },
+    {
+     "status": "happened",
+     "planned": "Demo to judges",
+     "planned_time": "Sun Nov 15, 2:00 PM",
+     "actual": "Demo to judges (it worked)",
+     "actual_time": "Sun Nov 15, 2:15 PM",
+     "note": "Started 15 min late."
+    }
+   ],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_12655ff6147f",
+   "order": 8,
+   "kind": "highlight_reel",
+   "title": "The highlight reel",
+   "subtitle": "The 3 moments the group loved most.",
+   "body": null,
+   "media_ids": [
+    "hack_06",
+    "hack_02",
+    "hack_03"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#064C35",
+    "foreground": "#FFFFFF",
+    "accent": "#2CEDAD",
+    "secondary": "#0CA17A"
+   },
+   "layout": "reel",
+   "duration_ms": 6600,
+   "evidence": [
+    {
+     "source_type": "media",
+     "source_id": "hack_06",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "hack_02",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "hack_03",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "Highlights",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_a67a0f1e2270",
+   "order": 9,
+   "kind": "friendship",
+   "title": "“best 30 hours ever. same team next year?”",
+   "subtitle": "Ines · 3 ❤️",
+   "body": "Also remembered: Dev explained the pivot to a judge using only hand gestures.",
+   "media_ids": [
+    "hack_06"
+   ],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#064C35",
+    "foreground": "#FFFFFF",
+    "accent": "#2CEDAD",
+    "secondary": "#0CA17A"
+   },
+   "layout": "warm-photo",
+   "duration_ms": 7000,
+   "evidence": [
+    {
+     "source_type": "chat_message",
+     "source_id": "hm_08",
+     "quote": "best 30 hours ever. same team next year?",
+     "timestamp": "2026-11-15T17:30:00-08:00",
+     "weight": 1.0
+    },
+    {
+     "source_type": "media",
+     "source_id": "hack_06",
+     "quote": null,
+     "timestamp": null,
+     "weight": 1.0
+    }
+   ],
+   "approved": false,
+   "removable": true,
+   "kicker": "The friendship",
+   "caption": "demo done, everyone laughing",
+   "rows": [],
+   "pinned": false,
+   "background_art": null
+  },
+  {
+   "slide_id": "sld_7c5f24cc29e3",
+   "order": 10,
+   "kind": "next_adventure",
+   "title": "Where are we going next?",
+   "subtitle": "Same group. New plan.",
+   "body": "Plan the next one",
+   "media_ids": [],
+   "quote": null,
+   "stats": [],
+   "awards": [],
+   "palette": {
+    "background": "#FF5A36",
+    "foreground": "#0B0B10",
+    "accent": "#FFFFFF",
+    "secondary": "#FFD3C7"
+   },
+   "layout": "cta",
+   "duration_ms": 6060,
+   "evidence": [],
+   "approved": false,
+   "removable": true,
+   "kicker": "The next adventure",
+   "caption": null,
+   "rows": [],
+   "pinned": false,
+   "background_art": {
+    "asset_id": "bg_next_adventure",
+    "uri": "/generated/nostalgia/bg_next_adventure.webp",
+    "provider": "Runware",
+    "model": "bfl:flux@3-image-klein",
+    "prompt": "a winding road leading to many glowing destinations on a world map, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+    "ai_generated": true,
+    "label": "AI-generated art (Runware)"
+   }
+  }
+ ],
+ "visibility": "private",
+ "share_url": null,
+ "generated_at": "2026-12-18T22:09:09.627089Z",
+ "provenance": {
+  "mode": "mock",
+  "sources": [
+   {
+    "name": "experience memory input",
+    "kind": "fixture",
+    "url": null,
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": true
+   },
+   {
+    "name": "nostalgia engine (deterministic analysis)",
+    "kind": "computed",
+    "url": null,
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": false
+   },
+   {
+    "name": "Runware generative art (AI-generated, stylized, cached; decoration only)",
+    "kind": "api",
+    "url": "https://runware.ai",
+    "creator": null,
+    "agent_address": null,
+    "retrieved_at": null,
+    "is_mock": false
+   }
+  ],
+  "generated_by": "nostalgia@0.2.0",
+  "generated_at": "2026-12-18T22:09:09.627079Z",
+  "contract_version": "1.0.0",
+  "notes": [
+   "Sample experience: fictional people, illustrative prices, placeholder media.",
+   "1 media item(s) not approved for the recap were excluded.",
+   "Backgrounds and award badges are AI-generated art (Runware): stylized decoration with no people, never a stand-in for a contributed photo.",
+   "Every stat carries derived_from; awards and humor lines are generated only from approved evidence."
+  ]
+ },
+ "media": [
+  {
+   "media_id": "hack_01",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_01.svg",
+   "caption": "team formed at table 12",
+   "contributed_by": "u_mei",
+   "tagged_user_ids": [
+    "u_ines",
+    "u_rafa",
+    "u_mei",
+    "u_dev"
+   ],
+   "captured_at": "2026-11-14T09:40:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.85,
+   "vision_caption": null,
+   "colors": [
+    "#7C3AED",
+    "#22D3EE",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_02",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_02.svg",
+   "caption": "the API is down",
+   "contributed_by": "u_dev",
+   "tagged_user_ids": [
+    "u_rafa"
+   ],
+   "captured_at": "2026-11-14T16:45:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.3625,
+   "vision_caption": null,
+   "colors": [
+    "#111827",
+    "#EF4444",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_03",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_03.svg",
+   "caption": "our share of the pizza (crusts)",
+   "contributed_by": "u_mei",
+   "tagged_user_ids": [],
+   "captured_at": "2026-11-14T21:20:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.25,
+   "vision_caption": null,
+   "colors": [
+    "#F59E0B",
+    "#7C2D12",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_04",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_04.svg",
+   "caption": "the 3 AM pivot whiteboard",
+   "contributed_by": "u_mei",
+   "tagged_user_ids": [
+    "u_ines",
+    "u_dev"
+   ],
+   "captured_at": "2026-11-15T02:58:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.775,
+   "vision_caption": null,
+   "colors": [
+    "#0EA5E9",
+    "#1E3A8A",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_05",
+   "kind": "video",
+   "uri": "agents/nostalgia/fixtures/media/hack_05.svg",
+   "caption": "sunrise from the hacker lounge, 0 hours of sleep",
+   "contributed_by": "u_rafa",
+   "tagged_user_ids": [
+    "u_ines",
+    "u_rafa",
+    "u_mei",
+    "u_dev"
+   ],
+   "captured_at": "2026-11-15T06:15:00-08:00",
+   "duration_s": 9.0,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.61,
+   "vision_caption": null,
+   "colors": [
+    "#FB923C",
+    "#831843",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_06",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_06.svg",
+   "caption": "demo done, everyone laughing",
+   "contributed_by": "u_mei",
+   "tagged_user_ids": [
+    "u_ines",
+    "u_rafa",
+    "u_mei",
+    "u_dev"
+   ],
+   "captured_at": "2026-11-15T14:22:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 1.0,
+   "vision_caption": null,
+   "colors": [
+    "#10B981",
+    "#064E3B",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_07",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_07.svg",
+   "caption": "demo done (one more)",
+   "contributed_by": "u_mei",
+   "tagged_user_ids": [
+    "u_ines",
+    "u_rafa",
+    "u_mei",
+    "u_dev"
+   ],
+   "captured_at": "2026-11-15T14:23:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": false,
+   "moment_score": 0.475,
+   "vision_caption": null,
+   "colors": [
+    "#10B981",
+    "#065F46",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "media_id": "hack_08",
+   "kind": "photo",
+   "uri": "agents/nostalgia/fixtures/media/hack_08.svg",
+   "caption": "the four of us, finally outside",
+   "contributed_by": "u_ines",
+   "tagged_user_ids": [
+    "u_ines",
+    "u_rafa",
+    "u_mei",
+    "u_dev"
+   ],
+   "captured_at": "2026-11-15T17:00:00-08:00",
+   "duration_s": null,
+   "is_demo_placeholder": true,
+   "is_favorite": true,
+   "moment_score": 0.925,
+   "vision_caption": null,
+   "colors": [
+    "#F472B6",
+    "#4C1D95",
+    "#FFFFFF"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "user_id": "u_ines",
+   "name": "Ines",
+   "color": "#FF5A36"
+  },
+  {
+   "user_id": "u_rafa",
+   "name": "Rafa",
+   "color": "#FFB020"
+  },
+  {
+   "user_id": "u_mei",
+   "name": "Mei",
+   "color": "#5EF2B5"
+  },
+  {
+   "user_id": "u_dev",
+   "name": "Dev",
+   "color": "#7CC4FF"
+  }
+ ],
+ "viewer_user_id": null,
+ "is_sample": true,
+ "report": {
+  "approved_media": 8,
+  "excluded_media": 1,
+  "analyzed_media": 8,
+  "placeholder_media": 8,
+  "skipped_media": [],
+  "near_duplicate_clusters": [
+   [
+    "hack_06",
+    "hack_07"
+   ]
+  ],
+  "cluster_method": "metadata (same moment within 5 min, same tagged people) on 8 item(s)",
+  "running_jokes": [
+   "“hour” x3 (3 people, 10 reactions)",
+   "“demo” x3 (2 people, 9 reactions)",
+   "“pivot” x2 (2 people, 8 reactions)",
+   "“sleep” x2 (2 people, 7 reactions)",
+   "“team” x2 (2 people, 6 reactions)"
+  ],
+  "reaction_outliers": [],
+  "funniest_ranking": [
+   "hm_05: 0.82 (4 reactions (4 laughing); linked to 1 photo/video; tied to a plan-vs-reality moment)",
+   "hm_04: 0.76 (4 reactions (3 laughing); linked to 1 photo/video; approved as a quote)",
+   "hm_02: 0.66 (3 reactions (3 laughing); linked to 1 photo/video)",
+   "hm_06: 0.65 (2 reactions (2 laughing); linked to 2 photo/video; approved as a quote)"
+  ],
+  "candidate_slides": [
+   "opening: kept (strength 1.00)",
+   "how_it_started: kept (strength 0.95)",
+   "made_it_out: kept (strength 0.97)",
+   "numbers: kept (strength 0.80)",
+   "funniest_moment: kept (strength 0.90)",
+   "quote: kept (strength 0.83)",
+   "awards: kept (strength 0.85)",
+   "expectations_vs_reality: kept (strength 0.95)",
+   "highlight_reel: kept (strength 0.78)",
+   "friendship: kept (strength 0.88)",
+   "next_adventure: kept (strength 1.00)"
+  ],
+  "features": [
+   "media ingest (EXIF, dHash, dominant colors)",
+   "video probe + keyframes (ffmpeg)",
+   "moment ranking",
+   "humor + running jokes",
+   "expectations vs reality",
+   "evidence-backed stats",
+   "rule-based awards"
+  ]
+ },
+ "approvals_applied": false,
+ "award_badges": {
+  "award_photographer": {
+   "asset_id": "award_photographer",
+   "uri": "/generated/nostalgia/award_photographer.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a vintage camera, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  },
+  "award_made_it_happen": {
+   "asset_id": "award_made_it_happen",
+   "uri": "/generated/nostalgia/award_made_it_happen.webp",
+   "provider": "Runware",
+   "model": "bfl:flux@3-image-klein",
+   "prompt": "circular badge emblem of a rocket made of a phone launching into the sky, sticker style, bold modern travel poster illustration, flat shapes, grain texture, warm orange #FF5A36 accents, deep navy night tones, no text, no logos, no people's faces",
+   "ai_generated": true,
+   "label": "AI-generated art (Runware)"
+  }
+ }
+}

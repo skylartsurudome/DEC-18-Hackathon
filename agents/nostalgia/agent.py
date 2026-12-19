@@ -8,6 +8,8 @@ Run with Agentverse:  JUMP_MAILBOX=true python agents/nostalgia/agent.py
 Interfaces:
   * Agent Chat Protocol (ASI:One): free text or a NostalgiaInput JSON object
   * jump-nostalgia structured protocol: AgentRequest(contract="NostalgiaInput") -> AgentResponse(ExperienceRecap)
+  * jump-nostalgia structured protocol: AgentRequest(contract="NostalgiaChatPaste", payload={"text": ...})
+    -> a recap built from a pasted group chat
   * REST: GET /health, POST /nostalgia/run  (body = AgentRequest)
 """
 
@@ -26,7 +28,7 @@ from uagents import Context  # noqa: E402
 
 from jump_shared.runtime import attach_chat, attach_rest, attach_structured, build_agent  # noqa: E402
 from jump_nostalgia import VERSION  # noqa: E402
-from jump_nostalgia.core import handle_chat, run_payload  # noqa: E402
+from jump_nostalgia.core import handle_chat, run_paste_payload, run_payload  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -38,11 +40,15 @@ async def on_nostalgiainput(ctx: Context, payload: dict):
     return await asyncio.to_thread(run_payload, payload)
 
 
+async def on_chat_paste(ctx: Context, payload: dict):
+    return await asyncio.to_thread(run_paste_payload, payload)
+
+
 async def on_chat(ctx: Context, sender: str, text: str) -> str:
     return await handle_chat(text)
 
 
-HANDLERS = {"NostalgiaInput": on_nostalgiainput}
+HANDLERS = {"NostalgiaInput": on_nostalgiainput, "NostalgiaChatPaste": on_chat_paste}
 attach_chat(agent, "nostalgia", on_chat)
 attach_structured(agent, "nostalgia", HANDLERS)
 attach_rest(agent, "nostalgia", HANDLERS, version=VERSION)
