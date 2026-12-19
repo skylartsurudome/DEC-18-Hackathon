@@ -32,6 +32,9 @@ Nostalgia is one of Jump's four engines (see the [root README](../../README.md))
 - `demo_input(viewer_user_id=None)`, `summarize(recap)`, `handle_chat(text)`: the labeled samples and a text
   interface.
 
+Over HTTP, the backend serves this engine through `POST /v1/run` with the contracts `NostalgiaInput`, `NostalgiaChatPaste` (see
+`docs/ARCHITECTURE.md`).
+
 ## Code map (`src/jump_nostalgia/`)
 
 `core.py` entry points · `engine.py` pipeline · `ingest.py` media (EXIF, dHash, palettes, ffprobe) · `dedupe.py` ·

@@ -32,6 +32,9 @@ Paste a group chat (or send structured messages, shared TikTok/YouTube/Instagram
 - `apply_feedback(profiles, ExperienceFeedback)`: approved post-trip feedback updates preferences.
 - `demo_input()`, `summarize(brief)`, `handle_chat(text)`: the labeled Tahoe sample and a text interface.
 
+Over HTTP, the backend serves this engine through `POST /v1/run` with the contracts `SynapseInput`, `SynapseAnalyze`, `ExperienceFeedback` (see
+`docs/ARCHITECTURE.md`).
+
 ## Code map (`src/jump_synapse/`)
 
 `lexicon.py` (slang, intent, budgets, blockers, gazetteer) · `extract.py` (signals, optional batched LLM pass) ·

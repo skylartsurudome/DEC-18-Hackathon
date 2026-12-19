@@ -40,6 +40,9 @@ Atlas is one of Jump's four engines (see the [root README](../../README.md)).
   shared costs re-split among people who are in, personal costs stay personal, nothing is booked or paid.
 - `demo_input()`, `summarize(plan)`, `handle_chat(text)`: the labeled Tahoe sample and a text interface.
 
+Over HTTP, the backend serves this engine through `POST /v1/run` with the contracts `AtlasInput`, `AtlasDemo`, `EventProposal`, `RSVP`, `ConfirmedEvent` (see
+`docs/ARCHITECTURE.md`).
+
 ## Code map (`src/jump_atlas/`)
 
 `engine.py` (dimensions, costs, constraints, satisfaction) · `search.py` (generation, scoring, Monte Carlo

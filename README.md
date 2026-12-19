@@ -72,35 +72,60 @@ skiing + cozy cabin night · no major academic conflicts
   genuinely free), Atlas (thousands of trip configurations simulated, three picks), Nostalgia (the recap story).
   Each is a plain Python package; `python scripts/pipeline_offline.py` runs them end to end on a fictional sample
   group.
-- **Demo screens** for each engine in `frontend/`, running on clearly labeled sample data.
-- **Not built yet:** the API that serves the engines to the website, accounts-free plan links for real groups,
-  persistence and hosting. The plan for those is in `docs/superpowers/plans/`.
+- **A backend** (`backend/jump_api`, FastAPI) that serves all four engines over one endpoint.
+- **A website** (`frontend/`, Next.js) with a demo page per engine at `/demo`, on clearly labeled sample data.
+  Each demo falls back to a labeled recording when the backend is off.
+- **Not built yet:** plan links that real friend groups can use (join, answer, choose, RSVP, recap), a database,
+  and hosting. That is the next plan: `docs/superpowers/plans/2026-12-19-jump-plan-2-real-groups.md`.
 
 ## Quick start
 
 Requirements: Git, Python 3.10-3.13 (or [uv](https://docs.astral.sh/uv/)), Node 20+.
 
 ```bash
-bash scripts/setup.sh        # .venv, the four engines (editable), frontend deps, .env from .env.example
+bash scripts/setup.sh        # .venv, engines + backend (editable), frontend deps, .env from .env.example
+bash scripts/dev.sh          # backend on :8000 + website on :3000; open http://localhost:3000/demo
 bash scripts/test-all.sh     # every test suite + the offline pipeline
 ```
 
+Browser smoke check of the demos (with the site running on port 3100):
+`node scripts/smoke_demo.mjs --base=http://localhost:3100 --expect=live` (or `--expect=offline` with the backend
+stopped).
+
 No API keys are needed: every engine has a deterministic path. Set `ANTHROPIC_API_KEY` in `.env` to enable the
 optional language features.
+
+## How it fits together
+
+```
+browser ──> Next.js (frontend/, :3000) ──/api/agents/*──> FastAPI (backend/jump_api, :8000) ──> four engines
+                                                          POST /v1/run {contract, payload}      (agents/*/src)
+```
+
+The website never talks to the engines directly: its server routes call `POST /v1/run` on the backend with a
+contract name (`SynapseInput`, `AtlasInput`, `RSVP`, ...) and a JSON payload. Contracts are pydantic models in
+`shared/jump_shared/contracts.py`.
 
 ## Repository layout
 
 ```
 agents/<engine>/     src/jump_<engine>/ (engine) · tests/ · fixtures/ · scripts/ · README.md
+backend/jump_api/    FastAPI app: /health, /v1/run, the contract registry, a small key-value store
+backend/tests/       API tests
 shared/jump_shared/  contracts (source of truth) · llm · fixtures loader · ids · config
 shared/contracts/    exported JSON Schemas        shared/events/  example payload for every handoff
 shared/fixtures/     the fictional Tahoe sample group
 frontend/            Next.js 16 website
-scripts/             setup · test-all · pipeline_offline · build_fixtures · export_schemas
+scripts/             setup · dev · test-all · smoke_demo · pipeline_offline · build_fixtures · export_schemas
 docs/                ARCHITECTURE.md · superpowers/ (design and plans)
 ```
 
 More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Contributing
+
+Work on a branch, keep `bash scripts/test-all.sh` green, and write the failing test before the fix. Read
+`CLAUDE.md` for the rules every change follows (honesty, privacy, contracts, deterministic fallbacks).
 
 ## Design direction
 

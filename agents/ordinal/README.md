@@ -40,6 +40,9 @@ Ordinal is one of Jump's four engines (see the [root README](../../README.md)).
 - `nl.extract(text)` + `nl.build_input(...)`: plain-English availability ("I work Sat 9-5, midterm Jan 20").
 - `demo_input()`, `summarize(result)`, `handle_chat(text)`: the labeled Tahoe sample and a text interface.
 
+Over HTTP, the backend serves this engine through `POST /v1/run` with the contracts `OrdinalInput`, `SchedulingRequest`, `AvailabilityRevisionRequest`, `OrdinalInsightsRequest`, `OrdinalFeedback` (see
+`docs/ARCHITECTURE.md`).
+
 ## Code map (`src/jump_ordinal/`)
 
 `core.py` entry points · `engine.py` orchestration · `timegrid.py` · `workload.py` · `personal.py` (private
