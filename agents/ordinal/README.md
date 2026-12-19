@@ -95,6 +95,7 @@ and interview loops, personal assistants.
 | Canvas LMS (Planner API) | implemented, **not verified against a live Canvas account** (no token) |
 | Google Calendar OAuth | not built (use the Google "secret address in iCal format" with the ICS importer) |
 | Chat protocol (ASI:One-compatible) | working locally (`chat_test.py` round-trip) |
+| Plain-English requests in chat ("5 of us want a weekend trip in January. I have a midterm Jan 20; Sam works Sat 9-5; ...") | **working**: people, weekly shifts/classes, dates away, "only from Fri night", exams/deadlines extracted (ASI:One `asi1` when `ASI_ONE_API_KEY` is set, regex rules otherwise; code validates and does all scheduling). Verified through the Agentverse mailbox Dec 19 00:06 PT (~20 s incl. ~8 s extraction). The sample group is shown only when a message has no availability info, and says so |
 | BAND (Jump on BAND, `integrations/band/jump_band/`) | Ordinal is the scheduling hop: `core.run` locally or `SchedulingRequest` over REST with `JUMP_BAND_USE_AGENTS=true`. Real BAND members have no calendars, so availability is "unknown, not confirmed" and Christmas/Thanksgiving trips rank lower. Checked offline against the planner, not in a live BAND room from this session |
 | Agentverse mailbox | **live**: mailbox connected (Dec 18 14:17 PT), listed and active in Agentverse search, chat round-trip through the Agentverse mailbox verified (Dec 18 14:17 PT) |
 | ASI:One | not yet tested by a human in ASI:One or the Agentverse web chat |
