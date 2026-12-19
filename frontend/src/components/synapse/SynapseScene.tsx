@@ -56,7 +56,7 @@ export function SynapseScene() {
       } catch (e) {
         setError(
           `Couldn't reach the Synapse agent (${String(e).slice(0, 80)}). Showing the saved sample run. ` +
-            "Start it with: bash scripts/run-agent.sh synapse",
+            "Start the backend (see the README) and refresh.",
         );
       } finally {
         setBusy(false);
@@ -122,9 +122,9 @@ export function SynapseScene() {
             className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
               source === "agent" ? "bg-emerald-400/15 text-emerald-300" : "bg-white/5 text-neutral-400"
             }`}
-            title={source === "agent" ? "Computed live by the Synapse uAgent" : "Bundled snapshot of a real Synapse run"}
+            title={source === "agent" ? "Computed live by the Synapse engine" : "Bundled snapshot of a real Synapse run"}
           >
-            {busy ? "thinking…" : source === "agent" ? "● agent live" : "○ offline snapshot"}
+            {busy ? "thinking…" : source === "agent" ? "● live" : "○ offline snapshot"}
           </span>
         </div>
       </header>

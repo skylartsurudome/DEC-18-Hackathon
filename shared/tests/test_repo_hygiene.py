@@ -50,7 +50,7 @@ def test_no_sponsor_references():
 
 
 FETCH_PATTERNS = [re.compile(p) for p in [
-    r"(?i)uagents", r"(?i)agentverse", r"(?i)\balmanac\b", r"(?i)asi:?one", r"(?i)\basi1\b", r"(?i)asi_one",
+    r"(?i)\buagents?\b", r"(?i)agentverse", r"(?i)\balmanac\b", r"(?i)asi:?one", r"(?i)\basi1\b", r"(?i)asi_one",
     r"(?i)fetch\.ai", r"(?i)innovationlab", r"\bagent1q[a-z0-9]{20,}",
 ]]
 

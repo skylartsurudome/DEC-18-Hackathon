@@ -30,7 +30,7 @@ def main() -> None:
     out = compact_plan(to_payload(plan))
     out["proposal"] = to_payload(proposal)
     out["recorded"] = True
-    dest = ROOT / "frontend" / "src" / "app" / "atlas" / "recorded-run.json"
+    dest = ROOT / "frontend" / "src" / "app" / "demo" / "atlas" / "recorded-run.json"
     dest.write_text(json.dumps(out, separators=(",", ":")))
     print(f"wrote {dest} ({dest.stat().st_size // 1024} KB): {plan.simulation.generated} configurations")
 

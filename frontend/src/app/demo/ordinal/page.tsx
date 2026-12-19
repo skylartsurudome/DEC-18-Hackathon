@@ -1,5 +1,5 @@
 // Standalone Ordinal demo (owned by the Ordinal session). Data comes from the running agent through
-// /api/agents/ordinal; a recorded run of the same agent is shown (and labeled) when the agent is offline.
+// /api/agents/ordinal; a recorded run of the same engine is shown (and labeled) when the backend is offline.
 import type { Metadata } from "next";
 import OrdinalDemo from "@/components/ordinal/OrdinalDemo";
 

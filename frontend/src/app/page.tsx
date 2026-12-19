@@ -1,11 +1,11 @@
-// Jump home. Integration phase owns this file (see docs/INTEGRATION.md).
+// Jump home. Plan 2 replaces this with the product landing page; for now it points at the engine demos.
 import Link from "next/link";
 
 const agents = [
-  { href: "/synapse", name: "Synapse", line: "What does the group actually want?" },
-  { href: "/ordinal", name: "Ordinal", line: "When is everyone genuinely free?" },
-  { href: "/atlas", name: "Atlas", line: "Hundreds of plans, three great ones." },
-  { href: "/nostalgia", name: "Nostalgia", line: "The trip, remembered." },
+  { href: "/demo/synapse", name: "Synapse", line: "What does the group actually want?" },
+  { href: "/demo/ordinal", name: "Ordinal", line: "When is everyone genuinely free?" },
+  { href: "/demo/atlas", name: "Atlas", line: "Hundreds of plans, three great ones." },
+  { href: "/demo/nostalgia", name: "Nostalgia", line: "The trip, remembered." },
 ];
 
 export default function Home() {

@@ -1,14 +1,15 @@
 // POST /api/agents/<synapse|ordinal|atlas|nostalgia>  body: { contract, payload }
-// Server-side proxy so the browser never talks to agents directly (no CORS, no secrets).
-import { callAgent, isAgentKey } from "@/lib/agents";
+// Server-side proxy so the browser never talks to the backend directly (no CORS, no secrets).
+import { isAgentKey, runContract } from "@/lib/agents";
 
 export async function POST(request: Request, { params }: { params: Promise<{ agent: string }> }) {
   const { agent } = await params;
-  if (!isAgentKey(agent)) return Response.json({ error: `unknown agent ${agent}` }, { status: 404 });
+  if (!isAgentKey(agent)) return Response.json({ ok: false, error: `unknown engine ${agent}` }, { status: 404 });
   const body = (await request.json()) as { contract: string; payload: unknown };
   try {
-    return Response.json(await callAgent(agent, body.contract, body.payload));
+    const res = await runContract(body.contract, body.payload);
+    return Response.json(res, { status: res.status ?? 200 });
   } catch (err) {
-    return Response.json({ ok: false, error: String(err) }, { status: 502 });
+    return Response.json({ ok: false, error: `backend unreachable: ${String(err)}` }, { status: 502 });
   }
 }

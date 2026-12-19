@@ -5,7 +5,7 @@ export function mediaUrl(uri: string): string | null {
   if (/^(https?:|data:|blob:)/.test(uri)) return uri;
   if (uri.startsWith("/fixtures/")) return uri; // frontend/public/fixtures -> shared/fixtures
   const m = uri.match(/^(?:\.\/)?agents\/nostalgia\/fixtures\/(.+)$/);
-  if (m) return `/nostalgia/assets/${m[1]}`;
+  if (m) return `/demo/nostalgia/assets/${m[1]}`;
   return null; // local paths outside the app are never exposed to the browser
 }
 

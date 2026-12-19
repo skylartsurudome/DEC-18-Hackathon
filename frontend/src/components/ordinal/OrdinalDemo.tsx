@@ -50,7 +50,7 @@ export default function OrdinalDemo() {
   }, []);
 
   useEffect(() => {
-    // Fetch on mount; the offline snapshot is shown until (and unless) the agent answers.
+    // Fetch on mount; the offline snapshot is shown until (and unless) the backend answers.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void run();
   }, [run]);
@@ -70,7 +70,6 @@ export default function OrdinalDemo() {
 
   const reveal = insights.reveal;
   const revealPerson = insights.people.find((p) => p.user_id === reveal?.user_id);
-  const liveNeg = result.provenance.notes.some((n) => n.includes("real uAgent messages"));
   const counters = result.negotiation_log.filter((s) => s.action === "counter").length;
   const rounds = Math.max(0, ...result.negotiation_log.filter((s) => s.action !== "accept").map((s) => s.round));
 
@@ -82,7 +81,7 @@ export default function OrdinalDemo() {
             <span className="uppercase tracking-[0.3em] text-[#FF5A36] font-bold">Jump · Ordinal</span>
             <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 font-semibold text-amber-300">Sample data · fictional friends</span>
             <span className={`rounded-full px-2.5 py-0.5 font-semibold ${source === "live" ? "bg-emerald-400/15 text-emerald-300" : "bg-neutral-800 text-neutral-400"}`}>
-              {source === "live" ? (liveNeg ? "Live agent · real uAgent negotiation" : "Live agent") : source === "loading" ? "Connecting to agent…" : "Agent offline · recorded run"}
+              {source === "live" ? "Live engine" : source === "loading" ? "Connecting to the backend…" : "Backend offline · recorded run"}
             </span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-black leading-[0.95] tracking-tight">
@@ -123,7 +122,7 @@ export default function OrdinalDemo() {
                 <RefreshCw className={`size-3.5 ${busy ? "animate-spin" : ""}`} /> Run again
               </button>
             </div>
-            <NegotiationLog steps={result.negotiation_log} agents={insights.agents ?? {}} live={liveNeg} runKey={runKey} />
+            <NegotiationLog steps={result.negotiation_log} agents={insights.agents ?? {}} live={false} runKey={runKey} />
           </div>
           <div className="space-y-3">
             <h2 className="text-sm font-bold uppercase tracking-widest text-neutral-400">4 · Top 3 windows</h2>

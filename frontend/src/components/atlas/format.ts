@@ -46,7 +46,7 @@ export const REASON_COLORS = ["#8E7CC3", "#C9A227", "#5F9E8F", "#B5656B", "#6B8C
 const PERSONAL = new Set(["food", "tickets", "activities", "rentals"]);
 export const isPersonal = (it: ExpenseItem) => PERSONAL.has(it.category) || it.label.includes("per rider");
 
-// Same rule as agents/atlas/src/jump_atlas/commit.py::resplit (used only when the agent is offline).
+// Same rule as agents/atlas/src/jump_atlas/commit.py::resplit (used only when the backend is offline).
 export function resplit(base: ExpenseBreakdown, going: string[]): ExpenseBreakdown {
   const g = new Set(going);
   const items: ExpenseItem[] = [];

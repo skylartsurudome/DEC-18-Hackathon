@@ -31,7 +31,7 @@ const EXAMPLE_CHAT = `Dates: Mar 6-8 2027
 [3/8/27, 4:31 PM] Dee: can we do Big Sur next??`;
 const SAMPLES: Record<SampleKey, { label: string; memoryUrl: string; cached: Recap }> = {
   tahoe: { label: "Tahoe trip (6 friends)", memoryUrl: "/fixtures/tahoe/completed_trip.json", cached: cachedTahoe as unknown as Recap },
-  hackathon: { label: "Hackathon team (4)", memoryUrl: "/nostalgia/assets/hackathon.sample.json", cached: cachedHackathon as unknown as Recap },
+  hackathon: { label: "Hackathon team (4)", memoryUrl: "/demo/nostalgia/assets/hackathon.sample.json", cached: cachedHackathon as unknown as Recap },
 };
 const KIND_LABEL: Record<string, string> = {
   opening: "Opening", how_it_started: "How it started", made_it_out: "Made it out", numbers: "The numbers",
@@ -108,7 +108,7 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
       .catch((err) => {
         if (cancelled) return;
         setRecap(null);
-        setPasteError(/fetch|502|ECONN|offline/i.test(String(err)) ? "The Nostalgia agent is offline, so your chat can't be read right now. Start it with bash scripts/run-agent.sh nostalgia." : `Couldn't read that chat: ${String(err).slice(0, 160)}`);
+        setPasteError(/fetch|502|ECONN|offline/i.test(String(err)) ? "The backend is offline, so your chat can't be read right now. Start it (see the README) and try again." : `Couldn't read that chat: ${String(err).slice(0, 160)}`);
       })
       .finally(() => !cancelled && setLoadedKey(key));
     return () => {
@@ -230,7 +230,7 @@ export function RecapStudio({ embed = false }: { embed?: boolean }) {
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className={`rounded-full px-2.5 py-1 font-bold ${source === "agent" ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}`}>
-              {loading ? "Generating…" : pasted ? (recap ? "Built from your chat by the live agent" : "Waiting for your chat") : source === "agent" ? "Live from the Nostalgia agent" : "Agent offline: cached engine output"}
+              {loading ? "Generating…" : pasted ? (recap ? "Built from your chat by the live engine" : "Waiting for your chat") : source === "agent" ? "Live from the Nostalgia engine" : "Backend offline: cached engine output"}
             </span>
             {recap?.is_sample && <span className="rounded-full bg-white/10 px-2.5 py-1 font-bold">Sample data · fictional people · placeholder media</span>}
           </div>
@@ -488,7 +488,7 @@ function EditPanel({
         <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-neutral-400">
           Photos & videos · pin or remove {loading && <Loader2 className="h-3 w-3 animate-spin" />}
         </p>
-        {mediaDisabled && <p className="text-xs text-amber-300">Start the agent (bash scripts/run-agent.sh nostalgia) to re-run the story without a photo.</p>}
+        {mediaDisabled && <p className="text-xs text-amber-300">Start the backend (see the README) to re-run the story without a photo.</p>}
         <div className="grid grid-cols-4 gap-2">
           {(recap.media ?? []).concat([]).map((m) => {
             const pinned = approvals.pinned_media_ids.includes(m.media_id);
@@ -594,7 +594,7 @@ function SharePanel({
           icon={<Code2 className="h-4 w-4" />}
           label="Copy embed code"
           onClick={async () => {
-            await navigator.clipboard.writeText(`<iframe src="${origin}/nostalgia/embed?${params}" width="360" height="640" style="border:0;border-radius:24px" allow="autoplay"></iframe>`);
+            await navigator.clipboard.writeText(`<iframe src="${origin}/demo/nostalgia/embed?${params}" width="360" height="640" style="border:0;border-radius:24px" allow="autoplay"></iframe>`);
             flash("Embed code copied");
           }}
         />

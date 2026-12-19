@@ -11,13 +11,13 @@ import type { CompactRun, EventProposal, RSVPStatus, Ranked } from "./types";
 type Source = "connecting" | "live" | "recorded";
 
 async function post<T>(body: unknown): Promise<T> {
-  const res = await fetch("/atlas/api", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const res = await fetch("/demo/atlas/api", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok) throw new Error(data?.error ?? `HTTP ${res.status}`);
   return data as T;
 }
 
-// Offline only: same proposal shape the agent builds (agents/atlas/src/jump_atlas/commit.py::propose).
+// Offline only: same proposal shape the backend builds (agents/atlas/src/jump_atlas/commit.py::propose).
 function localProposal(run: CompactRun, rec: Ranked): EventProposal {
   const c = rec.candidate;
   const id = `evt_local_${c.candidate_id}`;
@@ -130,7 +130,7 @@ export default function AtlasExperience({ recorded }: { recorded: CompactRun }) 
           Atlas by Jump plans the Tahoe trip for six friends.{" "}
           <span className="rounded-full bg-[#161C24] px-2 py-0.5 text-xs text-[#EEF2F5]">Sample data: fictional people, illustrative prices</span>{" "}
           <span className="rounded-full bg-[#161C24] px-2 py-0.5 text-xs text-[#EEF2F5]">
-            {source === "live" ? `Live run from the agent (${run.plan.provenance.mode} data)` : source === "recorded" ? "Recorded run: agent offline" : "Connecting to the agent…"}
+            {source === "live" ? `Live run (${run.plan.provenance.mode} data)` : source === "recorded" ? "Recorded run: backend offline" : "Connecting to the backend…"}
           </span>
         </p>
         <SimulationReplay key={run.plan.simulation.duration_ms + (run.recorded ? "r" : "l")} run={run} selected={selected} onSelect={setSelected} />
@@ -153,7 +153,7 @@ export default function AtlasExperience({ recorded }: { recorded: CompactRun }) 
         </div>
         <div className="space-y-3">
           <WeightTuner weights={run.plan.simulation.weights} onRun={rerun} running={running}
-            disabled={source === "live" ? null : "Re-running needs the Atlas agent (bash scripts/run-agent.sh atlas)."} />
+            disabled={source === "live" ? null : "Re-running needs the backend (see the README to start it)."} />
           {rerunNote && <p role="status" className="text-sm">{rerunNote}</p>}
         </div>
       </div>
