@@ -881,7 +881,7 @@
           "type": "string"
         },
         "contract_version": {
-          "default": "1.0.0",
+          "default": "1.1.0",
           "title": "Contract Version",
           "type": "string"
         },
@@ -1291,6 +1291,20 @@
       "default": null,
       "description": "Override the destination catalog (accommodations, activities, transport).",
       "title": "Options Catalog"
+    },
+    "hide_budgets": {
+      "default": false,
+      "description": "Real groups: never name a person's budget cap or their margin to it in any text.",
+      "title": "Hide Budgets",
+      "type": "boolean"
+    },
+    "names": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "user_id -> display name used in explanations.",
+      "title": "Names",
+      "type": "object"
     }
   },
   "required": [

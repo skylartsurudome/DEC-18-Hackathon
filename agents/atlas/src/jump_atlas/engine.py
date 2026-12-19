@@ -112,7 +112,7 @@ class RunContext:
         self.cons = people.Constraints(inp.brief)
         self.prefs = people.preference_weights(inp.brief)
         self.skiers = people.skiers(self.prefs) if cat["resorts"] else set()
-        self.names = people.display_names(inp.brief.participants)
+        self.names = {**people.display_names(inp.brief.participants), **{u: n for u, n in inp.names.items() if n}}
         self.notes: list[str] = []
         self.windows = self._windows()
         self.transports = self._transports()
@@ -122,6 +122,11 @@ class RunContext:
         lat, lon = _center(cat)
         self.weather = wx.load(cat, trip_days, lat, lon)
         self.notes += self.weather.notes
+        t = cat["transport"]
+        if t.get("gas_price_per_gallon") is None and (t["owned_vehicles"] or t["rentals"]):
+            self.notes.append("Gas isn't included: no gas price was set.")
+        if cat.get("groceries_per_person_per_day") is None:
+            self.notes.append("Food isn't included: no food budget was set.")
         self.chain_days = {date.fromisoformat(d) for d in cat["transport"].get("chain_control_risk_days", [])}
         self.resorts_by_area: dict[str, list[dict]] = {}
         for r in cat["resorts"]:
@@ -210,6 +215,10 @@ class RunContext:
         cabin = tagged("cozy_cabin")
         if sled or cabin:
             plans.append(DayPlan("cozy", "Sledding + cabin night", sled[:1], cabin[:1]))
+        if self.cat.get("day_plan_mode") == "per_activity" or not plans:
+            # One day plan per activity (organizer-entered catalogs): each person's interests decide what they do.
+            plans = [DayPlan(f"act:{a['id']}", a.get("name", a["id"]), [a])
+                     for a in acts if not a.get("uses_resort")][:4]
         if not plans:
             plans.append(DayPlan("free", "Free time", []))
         return plans
@@ -424,7 +433,8 @@ def _fill_skeleton(ctx: RunContext, sk: Skeleton, t: dict) -> None:
     sk.car_riders = sk.people[:min(n, car_seats)] if not tr.transit else sk.people[:n - tr.transit_riders]
     sk.transit_riders = [u for u in sk.people if u not in sk.car_riders]
     miles = float(t["one_way_miles"].get(acc.get("area"), acc.get("one_way_miles", 0)) or 0) * 2
-    sk.fuel_total = round(sum(miles / c["mpg"] * float(t["gas_price_per_gallon"]) for c in tr.cars), 2)
+    gas = t.get("gas_price_per_gallon")
+    sk.fuel_total = round(sum(miles / c["mpg"] * float(gas) for c in tr.cars), 2) if gas is not None else 0.0
     sk.rental_total = round(sum(c["price_per_day"] for c in tr.cars) * (sk.nights + 1), 2)
     sk.lodging_total = round(float(acc["price_per_night"]) * sk.nights + float(acc.get("fees", 0)), 2)
     # days with time for skiing (09:00-15:00 on the slopes) and for a day activity (>= 4 h of daylight)
@@ -452,7 +462,7 @@ def variants(ctx: RunContext, sk: Skeleton):
                 if k <= max(1, len(sk.ski_days)):   # variants needing more ski days than exist aren't generated
                     skis.append((f"{r['id']}:{k}", r, k))
     for ski in skis:
-        for meals in MEALS:
+        for meals in (MEALS if ctx.cat["restaurants"] else ("groceries",)):
             for plan in ctx.plans:
                 yield ski, meals, plan
 
@@ -521,7 +531,8 @@ def evaluate(ctx: RunContext, sk: Skeleton, ski: tuple, meals: str, plan: DayPla
 
     # ---------------------------------------------------------------- costs (per member)
     days = sk.nights + 1
-    g = float(ctx.cat.get("groceries_per_person_per_day", 14))
+    g_raw = ctx.cat.get("groceries_per_person_per_day")
+    g = float(g_raw) if g_raw is not None else 0.0     # unknown grocery budget -> left out, never guessed
     rest_pp = float(rest["cost_per_person"]) if rest else 0.0
     # groceries cover 3 meals/day at g per day; a restaurant dinner replaces one cooked dinner (g / 3)
     if meals == "groceries" or not rest:
@@ -639,6 +650,9 @@ def evaluate(ctx: RunContext, sk: Skeleton, ski: tuple, meals: str, plan: DayPla
         if backup:
             f["cozy_cabin"] = min(1.0, f["cozy_cabin"] + 0.15)
         f["food"] = food_f
+        for key_ in ("skiing", "food", "cozy_cabin"):     # an activity tagged with the interest counts too
+            if key_ in plan_tags:
+                f[key_] = max(f[key_], 0.9)
         raw, pos = 0.0, 0.0
         for key_, wt in w.items():
             if wt > 0:
@@ -707,9 +721,10 @@ def _items(ctx, sk, resort, k, skiers, lift_pp, parking_total, acts, plan, membe
                            estimated=True, source=src)
     out = [it("lodging", f"{acc['name']}: {sk.nights} night{'s' * (sk.nights > 1)} x ${acc['price_per_night']:.0f} "
                          f"+ ${float(acc.get('fees', 0)):.0f} fees", sk.lodging_total, ppl)]
-    gas = float(ctx.cat["transport"]["gas_price_per_gallon"])
-    out.append(it("fuel", f"Gas, round trip ({len(sk.transport.cars)} car{'s' * (len(sk.transport.cars) > 1)}, "
-                          f"${gas:.2f}/gal)", sk.fuel_total, sk.car_riders))
+    gas = ctx.cat["transport"].get("gas_price_per_gallon")
+    if gas is not None:
+        out.append(it("fuel", f"Gas, round trip ({len(sk.transport.cars)} car{'s' * (len(sk.transport.cars) > 1)}, "
+                              f"${float(gas):.2f}/gal)", sk.fuel_total, sk.car_riders))
     if sk.rental_total:
         rented = [c["name"] for c in sk.transport.cars if not c["owned"]]
         out.append(it("transport", f"{', '.join(rented)} x {sk.nights + 1} days", sk.rental_total, sk.car_riders))
@@ -733,5 +748,6 @@ def _items(ctx, sk, resort, k, skiers, lift_pp, parking_total, acts, plan, membe
     food_label = {"groceries": "Groceries, cook every meal",
                   "mixed": f"Groceries + one dinner at {rest['name'] if rest else 'a restaurant'}",
                   "restaurants": f"Dinners out ({rest['name'] if rest else 'restaurants'}) + groceries"}[meals]
-    out.append(it("food", food_label, food_pp * len(ppl), ppl, food_pp))
+    if food_pp > 0:
+        out.append(it("food", food_label, food_pp * len(ppl), ppl, food_pp))
     return out

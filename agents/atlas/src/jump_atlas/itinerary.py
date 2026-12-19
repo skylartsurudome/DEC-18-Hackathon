@@ -90,7 +90,8 @@ def build_candidate(ctx: RunContext, rec: Record) -> ExperienceCandidate:
 
     meals: list[MealPlan] = []
     rest = d["restaurant"]
-    g = float(ctx.cat.get("groceries_per_person_per_day", 14))
+    g_raw = ctx.cat.get("groceries_per_person_per_day")
+    g = float(g_raw) if g_raw is not None else 0.0     # unknown grocery budget: no cost shown, never guessed
     for i, day in enumerate(sk.trip_days):
         if i > 0:
             meals.append(MealPlan(meal_id=f"{cid}_bf_{i}", label="Breakfast at the cabin", at=_at(day, "08:00", tz),
@@ -132,8 +133,7 @@ def weather_for(ctx: RunContext, rec: Record) -> list[WeatherSummary]:
                                       high_f=w.get("high_f"), low_f=w.get("low_f"), snow_in=w.get("snow_in"),
                                       source=src))
         else:
-            out.append(WeatherSummary(day=day, summary=f"No forecast yet, storm odds {p:.0%}",
-                                      source=ctx.weather.prior_source))
+            out.append(WeatherSummary(day=day, summary="No forecast available", source=ctx.weather.prior_source))
     return out
 
 

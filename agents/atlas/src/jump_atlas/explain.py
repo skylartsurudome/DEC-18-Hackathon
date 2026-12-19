@@ -118,6 +118,9 @@ def fact_for(res: SearchResult, rec: Record, dim: str, alt: Record) -> Fact | No
                              f"leave 9 AM-3 PM free for the slopes.", [a_lbl, str(n), "9", "3"], 1.1)
         return Fact(dim, f"{a_lbl} was ruled out: {why}.", [a_lbl], 0.4)
     if alt.reason == "over_budget":
+        if res.ctx.inp.hide_budgets:   # real groups: never reveal whose budget or by how much
+            return Fact(dim, f"{a_lbl[0].upper() + a_lbl[1:]} instead of {c_lbl} would put someone over their budget.",
+                        [a_lbl, c_lbl], 1.3)
         u, over = max(alt.ev.detail["over"].items(), key=lambda x: x[1])
         share, cap = alt.ev.per_member[u], res.ctx.cons.cap(u)
         return Fact(dim, f"{a_lbl[0].upper() + a_lbl[1:]} instead of {c_lbl} would put {names[u]} at {money(share)}, "
@@ -164,6 +167,8 @@ def budget_fact(res: SearchResult, rec: Record) -> Fact | None:
     margins = [(res.ctx.cons.cap(u) - s, u) for u, s in rec.ev.per_member.items() if res.ctx.cons.cap(u) is not None]
     if not margins:
         return None
+    if res.ctx.inp.hide_budgets:
+        return Fact("budget", "Fits everyone's budget.", [], 0)
     m, u = min(margins)
     s, cap = rec.ev.per_member[u], res.ctx.cons.cap(u)
     return Fact("budget", f"Tightest budget: {res.ctx.names[u]} pays {money(s)}, {money(m)} under their "
@@ -208,6 +213,8 @@ def binding_constraint(res: SearchResult) -> Fact | None:
             return None
         return Fact("binding", f"Most common blocker: {REASON_TEXT.get(top[0], top[0])} "
                                f"({top[1]} of {len(res.records)} configurations).", [str(top[1]), str(len(res.records))])
+    if res.ctx.inp.hide_budgets:
+        return Fact("binding", "Every option is over at least one person's budget.", [])
     closest = min(over, key=lambda r: max(r.ev.detail["over"].values()))
     u, amt = max(closest.ev.detail["over"].items(), key=lambda x: x[1])
     cap = res.ctx.cons.cap(u)

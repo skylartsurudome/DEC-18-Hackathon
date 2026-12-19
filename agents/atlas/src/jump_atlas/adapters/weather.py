@@ -110,7 +110,7 @@ class WeatherInfo:
 
 def _prior_from_day(w: Optional[dict]) -> float:
     if not w:
-        return 0.2
+        return 0.0     # no forecast: unknown, not a made-up storm chance
     s = w.get("snow_in") or 0
     return 0.75 if s >= STORM_IN else 0.35 if s >= LIGHT_IN else 0.1
 

@@ -24,7 +24,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"
 
 
 class Contract(BaseModel):
@@ -800,6 +800,8 @@ class AtlasInput(Contract):
     schedule: Optional[SchedulingResult] = None
     weights: dict[str, float] = Field(default_factory=dict)
     options_catalog: Optional[dict] = Field(None, description="Override the destination catalog (accommodations, activities, transport).")
+    hide_budgets: bool = Field(False, description="Real groups: never name a person's budget cap or their margin to it in any text.")
+    names: dict[str, str] = Field(default_factory=dict, description="user_id -> display name used in explanations.")
 
 
 class NostalgiaInput(Contract):

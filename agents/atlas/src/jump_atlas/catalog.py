@@ -48,7 +48,7 @@ def load(catalog: dict | None) -> dict:
     t.setdefault("owned_vehicles", [])
     t.setdefault("rentals", [])
     t.setdefault("transit", [])
-    t.setdefault("gas_price_per_gallon", 4.5)
+    t.setdefault("gas_price_per_gallon", None)      # unknown -> gas is left out, never guessed
     t.setdefault("one_way_miles", {})
     t.setdefault("chain_control_risk_days", [])
     t.setdefault("parking_per_day", {})
@@ -59,7 +59,7 @@ def load(catalog: dict | None) -> dict:
     cat.setdefault("activities", [])
     cat.setdefault("restaurants", [])
     cat.setdefault("weather", [])
-    cat.setdefault("groceries_per_person_per_day", 14)
+    cat.setdefault("groceries_per_person_per_day", None)   # unknown -> food is left out, never guessed
     cat.setdefault("origin", {"name": "origin"})
     cat.setdefault("destination", "destination")
     return cat

@@ -93,13 +93,14 @@ def _risks(res: SearchResult, rec: Record) -> tuple[list[str], list[str]]:
         risks.append(f"Simulated {rec.mc['draws']} weather/traffic scenarios: average satisfaction "
                      f"{rec.mc['mean_sat']:.0%}, worst case {rec.mc['worst_sat']:.0%}.")
     margins = sorted((ctx.cons.cap(u) - s, u) for u, s in rec.ev.per_member.items() if ctx.cons.cap(u) is not None)
-    if margins and margins[0][0] < 15:
+    if margins and margins[0][0] < 15 and not ctx.inp.hide_budgets:
         risks.append(f"{ctx.names[margins[0][1]]}'s share is within ${margins[0][0]:.2f} of their cap: "
                      "price changes could break it.")
     if sk.transit_riders:
         risks.append(f"{', '.join(ctx.names[u] for u in sk.transit_riders)} travels separately by transit.")
-    for u, acts in d["dropped"].items():
-        risks.append(f"{ctx.names[u]} skips {', '.join(acts)} to stay under their cap.")
+    if not ctx.inp.hide_budgets:   # with private budgets, who skipped what for money stays private
+        for u, acts in d["dropped"].items():
+            risks.append(f"{ctx.names[u]} skips {', '.join(acts)} to stay under their cap.")
     backups.append("If someone cancels, Atlas re-runs with the new group and shows the re-split costs.")
     return risks, backups
 
