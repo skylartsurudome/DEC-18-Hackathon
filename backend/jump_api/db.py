@@ -1,4 +1,5 @@
-"""Database engine and sessions. SQLite locally (``.jump-data/jump.db``), Postgres in production (``DATABASE_URL``).
+"""Database engine and sessions. SQLite locally (``$JUMP_DATA_DIR/jump.db``, default ``.jump-data``), Postgres in
+production (``DATABASE_URL``).
 
     python -m jump_api.db init     # create the tables (idempotent)
 """
@@ -10,19 +11,20 @@ import sys
 from pathlib import Path
 from typing import Iterator, Optional
 
+from fastapi import Request
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import NullPool, StaticPool
 
 from .models import Base
 
-DEFAULT_URL = "sqlite:///./.jump-data/jump.db"
 
-SessionFactory = sessionmaker(expire_on_commit=False)
+def default_url() -> str:
+    return f"sqlite:///{Path(os.getenv('JUMP_DATA_DIR', '.jump-data')) / 'jump.db'}"
 
 
 def make_engine(url: Optional[str] = None) -> Engine:
-    url = url or os.getenv("DATABASE_URL") or DEFAULT_URL
+    url = url or os.getenv("DATABASE_URL") or default_url()
     if url.startswith("sqlite"):
         if url in ("sqlite://", "sqlite:///:memory:"):
             engine = create_engine(url, connect_args={"check_same_thread": False}, poolclass=StaticPool)
@@ -47,9 +49,13 @@ def init_db(engine: Engine) -> None:
     Base.metadata.create_all(engine)
 
 
-def get_session() -> Iterator[Session]:
-    """FastAPI dependency: one session per request; commit on success, roll back on error."""
-    session = SessionFactory()
+def session_factory(engine: Engine) -> sessionmaker:
+    return sessionmaker(bind=engine, expire_on_commit=False)
+
+
+def get_session(request: Request) -> Iterator[Session]:
+    """FastAPI dependency: one session per request (bound to this app's engine); commit on success, roll back on error."""
+    session = request.app.state.sessions()
     try:
         yield session
         session.commit()
