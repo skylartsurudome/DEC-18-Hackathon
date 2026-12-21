@@ -58,6 +58,31 @@ def test_photo_upload_strips_gps(client):
     assert not exif.get_ifd(0x8825) and exif.get(0x0132) == "2027:03:13 10:15:00"
 
 
+def _png_header(width: int, height: int) -> bytes:
+    """A tiny file that claims to be a huge PNG (it would take gigabytes to decode)."""
+    import struct
+    import zlib
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"")) + chunk(b"IEND", b"")
+
+
+def test_huge_photos_are_refused_before_decoding(monkeypatch):
+    import pytest
+    from PIL import Image as PILImage
+
+    from jump_api.media import MediaError, clean_photo
+    loads = []
+    monkeypatch.setattr(PILImage.Image, "load", lambda self, *a: loads.append(self.size))
+    for w, h in ((10_000, 8_000), (16_000, 16_000)):   # 80 and 256 megapixels
+        with pytest.raises(MediaError) as err:
+            clean_photo(_png_header(w, h))
+        assert "too large" in str(err.value) and err.value.status == 422
+    assert loads == [], "nothing was decoded"
+
+
 def test_rejects_non_images(client):
     s = _event(client)
     assert _upload(client, s, "Ana", b"just some text, not a photo").status_code == 422

@@ -22,6 +22,8 @@ import httpx
 
 MAX_PHOTO_BYTES = 10 * 1024 * 1024
 MAX_SIDE = 3072                       # plenty for a full-screen story slide
+MAX_PIXELS = 50_000_000               # a 48-megapixel phone photo fits; bigger files are refused before decoding
+TOO_LARGE = "That photo is too large to process. Try a smaller copy (up to 50 megapixels)."
 FORMATS = {"JPEG": ("image/jpeg", "jpg"), "PNG": ("image/png", "png"), "WEBP": ("image/webp", "webp")}
 CONTENT_TYPES = {ext: ctype for ctype, ext in FORMATS.values()}
 GPS_IFD = 0x8825
@@ -61,10 +63,12 @@ def clean_photo(data: bytes) -> tuple[bytes, str, str]:
 
     if len(data) > MAX_PHOTO_BYTES:
         raise MediaError("Photos can be up to 10 MB.", 413)
-    Image.MAX_IMAGE_PIXELS = 60_000_000
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS     # Pillow itself refuses anything over twice this when opening
     try:
-        with Image.open(io.BytesIO(data)) as probe:
+        with Image.open(io.BytesIO(data)) as probe:   # reads the header only
             fmt = probe.format
+            if probe.size[0] * probe.size[1] > MAX_PIXELS:
+                raise MediaError(TOO_LARGE)
             probe.verify()
         if fmt not in FORMATS:
             raise MediaError("Photos must be JPEG, PNG or WebP.")
@@ -72,7 +76,9 @@ def clean_photo(data: bytes) -> tuple[bytes, str, str]:
         img.load()
     except MediaError:
         raise
-    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, SyntaxError, ValueError):
+    except Image.DecompressionBombError:
+        raise MediaError(TOO_LARGE)
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError):
         raise MediaError("That file isn't a photo we can read (JPEG, PNG or WebP).")
     exif = img.getexif()
     exif.pop(GPS_IFD, None)
