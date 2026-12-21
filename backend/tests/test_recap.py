@@ -243,3 +243,29 @@ def test_control_characters_are_rejected(client):
     assert client.post("/v1/plans", json={**PLAN, "organizer_name": "Ana\r\nATTENDEE:evil"}).status_code == 422
     org = create_plan(client)
     assert client.post(f"/v1/plans/{org['plan_id']}/join", json={"name": "Ben\u0007"}).status_code == 422
+
+
+def test_recap_downloads_photos_in_parallel(tmp_path):
+    import threading
+
+    from jump_api import recap as recap_mod
+    state = {"now": 0, "most": 0}
+    lock = threading.Lock()
+
+    class SlowStore:
+        def get(self, key):
+            with lock:
+                state["now"] += 1
+                state["most"] = max(state["most"], state["now"])
+            time.sleep(0.05)
+            with lock:
+                state["now"] -= 1
+            if key.endswith("bad.jpg"):
+                raise OSError("unreadable")
+            return b"bytes of " + key.encode()
+
+    photos = {f"m{i}": f"folder/p{i}.jpg" for i in range(12)} | {"m_bad": "folder/bad.jpg"}
+    files = recap_mod.download_photos(SlowStore(), photos, tmp_path)
+    assert state["most"] > 1, "downloads overlap"
+    assert set(files) == {f"m{i}" for i in range(12)}, "an unreadable photo is skipped, not fatal"
+    assert files["m3"].read_bytes() == b"bytes of folder/p3.jpg"

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { displayFont, quoteFont } from "@/components/nostalgia/fonts";
 import { StoryPlayer } from "@/components/nostalgia/StoryPlayer";
 import type { Recap } from "@/components/nostalgia/types";
-import { ApiError, getRecap } from "@/lib/plan-client";
+import { ApiError, getRecap, refreshLinksEvery } from "@/lib/plan-client";
 
 export default function RecapView({ planId, version }: { planId: string; version: number }) {
   const [recap, setRecap] = useState<Recap | null>(null);
@@ -15,11 +15,14 @@ export default function RecapView({ planId, version }: { planId: string; version
 
   useEffect(() => {
     let alive = true;
-    getRecap(planId).then(
-      (r) => { if (alive) { setRecap(r as unknown as Recap); setIndex(0); setError(null); } },
-      (err) => { if (alive) setError(err instanceof ApiError ? err.message : "Couldn't load the recap."); },
+    // `fresh`: a new recap starts from its first slide; a refresh (new photo links) keeps your place.
+    const load = (fresh: boolean) => getRecap(planId).then(
+      (r) => { if (alive) { setRecap(r as unknown as Recap); if (fresh) setIndex(0); setError(null); } },
+      (err) => { if (alive && fresh) setError(err instanceof ApiError ? err.message : "Couldn't load the recap."); },
     );
-    return () => { alive = false; };
+    void load(true);
+    const stop = refreshLinksEvery(() => void load(false));   // photo links expire after an hour
+    return () => { alive = false; stop(); };
   }, [planId, version]);
 
   return (

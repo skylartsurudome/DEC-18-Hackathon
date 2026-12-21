@@ -65,7 +65,8 @@ Skylar's accounts and explicit go-ahead.
 
 ## Each release
 
-1. **Preview:** `npx vercel@latest deploy` prints a preview URL.
+1. **Preview:** `npx vercel@latest deploy` prints a preview URL. `.vercelignore` keeps `.env`, local data and
+   photos, caches and installed dependencies out of the upload; deploying from a fresh clone is safer still.
 2. **Check it.** Previews are protected by Vercel Authentication. Create a *Protection Bypass for Automation*
    secret in the project's Deployment Protection settings, then:
 
@@ -81,7 +82,12 @@ Skylar's accounts and explicit go-ahead.
    node scripts/smoke_demo.mjs --base=<preview URL> --expect=live
    ```
 
-3. **Promote** the checked preview: `npx vercel@latest promote <preview URL>`.
+3. **Check the rate limits see each visitor** (first deploy, and after changing the proxy). From one network,
+   start 11 plans in a row on the preview: the 11th should say "Too many requests". Then start one from a
+   different network (a phone on cellular): it should work. If the second network is refused too, every visitor
+   is being counted as one; the website passes the visitor's address to the API in an `X-Jump-Client-IP` header,
+   so check that the API receives it.
+4. **Promote** the checked preview: `npx vercel@latest promote <preview URL>`.
 
 ## If the Python service doesn't build on Vercel
 
@@ -96,8 +102,12 @@ has not been tested (no Docker daemon was available).
 
 - **Legal:** a lawyer reviews `/privacy` and `/terms`; add a contact address to both (there is none yet).
 - **Domain:** attach the domain in Vercel.
-- **Abuse:** the API rate-limits every write per visitor IP and per plan. It trusts the first `X-Forwarded-For`
-  hop, which Vercel sets on incoming requests. Consider Vercel Firewall rate limits too.
+- **Abuse:** the API rate-limits every write per visitor IP, the expensive ones per IP and per plan (a plan's own
+  limits count only its members). It takes the visitor's IP from the website's `X-Jump-Client-IP` header, which
+  is safe because the API is private: only the website reaches it. Consider Vercel Firewall rate limits too.
+- **Long requests:** finding options takes a few seconds; making a recap reads every photo (up to 300, eight at a
+  time) and can take a minute or more. The website waits up to 90 seconds and 3 minutes respectively; Vercel's
+  default function limit is 300 seconds. If big recaps time out, raise the API's maximum duration.
 - **Uploads:** Vercel caps a request body at about 4.5 MB; the site shrinks photos over 4 MB in the browser before
   uploading (the server still checks each one and removes its location data).
 - **Weather:** keep `ATLAS_OFFLINE=1` until a commercial weather source is chosen; options then say there's no

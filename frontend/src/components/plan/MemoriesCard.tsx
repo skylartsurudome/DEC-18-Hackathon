@@ -3,7 +3,7 @@
 // After the trip: everyone adds photos and favorite messages (private to the plan); the organizer turns them into
 // the recap story. Photos lose their location data on upload.
 import { useCallback, useEffect, useState } from "react";
-import { ApiError, addMessage, addPhoto, deleteMemory, listMemories, type Memory } from "@/lib/plan-client";
+import { ApiError, addMessage, addPhoto, deleteMemory, listMemories, refreshLinksEvery, type Memory } from "@/lib/plan-client";
 import { ErrorLine, input, link, primary, secondary } from "./ui";
 
 type Props = { planId: string; isOrganizer: boolean; onRecap: () => Promise<void>; making: boolean; hasRecap: boolean };
@@ -15,7 +15,10 @@ export default function MemoriesCard({ planId, isOrganizer, onRecap, making, has
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(() => listMemories(planId).then(setItems, () => undefined), [planId]);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    return refreshLinksEvery(() => void load());   // photo links expire after an hour
+  }, [load]);
 
   async function run(what: string, fn: () => Promise<unknown>) {
     setBusy(what);

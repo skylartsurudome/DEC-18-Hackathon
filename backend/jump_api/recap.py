@@ -127,6 +127,28 @@ def build_memory(plan: Plan, memories: list[Memory], files: dict[str, Path]) -> 
                               sources=[SourceRef(name="the group's own photos and messages", kind="user")]))
 
 
+DOWNLOADS = 8   # photos fetched at once from storage
+
+
+def download_photos(store: MediaStore, photos: dict[str, str], work: Path) -> dict[str, Path]:
+    """Fetch the photos (memory id -> storage key) into ``work``, several at a time. A photo that can't be read is
+    skipped, not fatal."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def fetch(item: tuple[str, str]) -> Optional[tuple[str, Path]]:
+        mid, key = item
+        try:
+            data = store.get(key)
+        except Exception:
+            return None
+        path = work / key.rsplit("/", 1)[-1]
+        path.write_bytes(data)
+        return mid, path
+
+    with ThreadPoolExecutor(max_workers=DOWNLOADS) as pool:
+        return dict(x for x in pool.map(fetch, photos.items()) if x is not None)
+
+
 def make_recap(plan: Plan, store: MediaStore) -> dict[str, Any]:
     """Run Nostalgia on the plan's memories; returns the recap to store (photos referenced by storage key)."""
     from jump_nostalgia import core as nostalgia
@@ -135,15 +157,7 @@ def make_recap(plan: Plan, store: MediaStore) -> dict[str, Any]:
     work = RECAP_TMP / uuid.uuid4().hex
     work.mkdir(parents=True)
     try:
-        files: dict[str, Path] = {}
-        for mid, key in photos.items():
-            try:
-                data = store.get(key)
-            except Exception:   # a photo that can't be read is skipped, not fatal
-                continue
-            path = work / key.rsplit("/", 1)[-1]
-            path.write_bytes(data)
-            files[mid] = path
+        files = download_photos(store, photos, work)
         memory = build_memory(plan, list(plan.memories), files)
         recap = nostalgia.run(NostalgiaInput(memory=memory, max_slides=12), use_vision=vision_enabled())
     finally:

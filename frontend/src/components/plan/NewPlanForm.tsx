@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import { ApiError, createPlan } from "@/lib/plan-client";
 import { ErrorLine, Field, input, primary } from "./ui";
 
-const iso = (d: Date) => d.toISOString().slice(0, 10);
+// The visitor's own calendar date (toISOString would give the UTC date: tomorrow, on a US evening).
+const localDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const NIGHTS = Array.from({ length: 14 }, (_, i) => i + 1);
 
 export default function NewPlanForm() {
@@ -22,7 +24,7 @@ export default function NewPlanForm() {
     // Browser-only values, read after mount so the server render stays deterministic.
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     setTz(zone || "America/Los_Angeles"); // eslint-disable-line react-hooks/set-state-in-effect
-    setToday(iso(new Date()));
+    setToday(localDate(new Date()));
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {

@@ -1,0 +1,46 @@
+# Never uploaded by `vercel deploy`: secrets, local data and photos, working notes, caches and installed
+# dependencies (the platform installs its own). Mirrors .gitignore, so a deploy from a working copy sends what a
+# clean clone would.
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+client_secret*.json
+service-account*.json
+.agent-seeds*
+*_data.json
+agent_data/
+.uagents/
+
+# local data, photos and notes
+.jump-data/
+agents/nostalgia/output/
+media/private/
+exports/
+.superpowers/
+.logs/
+*.log
+
+# python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# node / frontend
+node_modules/
+.next/
+out/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/

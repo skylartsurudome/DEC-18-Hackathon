@@ -171,6 +171,17 @@ export async function preparePhoto(file: File): Promise<File> {
   return new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.jpg`, { type: "image/jpeg" });
 }
 
+/** Signed photo links stop working after an hour. Calls `reload` every 30 minutes while the tab is visible, and as
+ * soon as the tab comes back after being away that long. Returns the cleanup. */
+export function refreshLinksEvery(reload: () => void, ms = 30 * 60_000): () => void {
+  let last = Date.now();
+  const go = () => { last = Date.now(); reload(); };
+  const timer = setInterval(() => { if (document.visibilityState === "visible") go(); }, ms);
+  const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - last >= ms) go(); };
+  document.addEventListener("visibilitychange", onVisible);
+  return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+}
+
 export async function addPhoto(id: string, file: File) {
   const form = new FormData();
   form.set("file", await preparePhoto(file));
