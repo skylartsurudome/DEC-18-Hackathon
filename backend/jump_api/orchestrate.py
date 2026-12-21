@@ -201,7 +201,11 @@ def _private_points(compact: dict) -> tuple[list, dict, int]:
 def _blocker(plan: Plan, people: list[Participant], atlas: dict) -> Optional[str]:
     if atlas.get("recommendations"):
         return None
-    rejections = atlas.get("simulation", {}).get("rejection_reasons", {})
+    sim = atlas.get("simulation", {})
+    rejections = sim.get("rejection_reasons", {})
+    if not sim.get("generated"):   # dates exist, but no car comes along on any of them (a car comes with its owner)
+        return ("On the dates that work, nobody who's coming has a car with enough seats. Add a rental, or ask "
+                "someone who's coming to add their car's seats in their answers.")
     if all(x.sleeps < len(people) for x in plan.places) and rejections.get("lodging_capacity"):
         return f"No place on the list sleeps all {len(people)} of you."
     reason = (atlas.get("revision_request") or {}).get("reason") or "No trip setup passed every check."

@@ -107,6 +107,15 @@ def test_busy_dates_are_respected(client):
         assert opts["left_out"][rec["label"]] == ["Ben"]
 
 
+def test_a_drivers_car_stays_home_with_them(client):
+    # The only car is Ana's, and Ana can't do the one weekend in range: the others have no way there.
+    ana = ("Ana", 333.33, {"hiking": 1.0}, {"car_seats": 5, "unavailable": [{"start": "2027-01-08", "end": "2027-01-10"}]})
+    s = seed_plan(client, [ana, TRIO[1], TRIO[2]], PLACES, ACTIVITIES, date_start="2027-01-08", date_end="2027-01-10")
+    opts = _options(client, s)
+    assert not opts["recommendations"]
+    assert "car" in opts["blocker"] and "rental" in opts["blocker"], opts["blocker"]
+
+
 def test_late_answers_mark_options_out_of_date(client):
     s = seed_plan(client, [*TRIO, ("Leo", None, {})], PLACES, ACTIVITIES)
     assert _options(client, s)["out_of_date"] is False

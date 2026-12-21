@@ -155,3 +155,34 @@ def test_two_friends_cars_can_carry_the_group():
     gas = [i for i in plan.recommendations[0].candidate.expenses.items if i.category == "fuel"]
     assert gas and gas[0].total == round(2 * (200 / 28 * 4.0), 2)   # both cars burn gas, round trip
     assert "estimated" in gas[0].label and "28 mpg" in gas[0].label
+
+
+def test_a_car_only_comes_with_its_owner():
+    # Cy can't make the second weekend, so Cy's car can't carry the others then: only the rental can.
+    inp = real_input()
+    windows = list(inp.schedule.windows)
+    windows[1] = windows[1].model_copy(update={"participants_available": ["p_a", "p_b"]})
+    inp = inp.model_copy(update={"schedule": inp.schedule.model_copy(update={"windows": windows})})
+    result = run_search(inp, CATALOG)
+    second = [r.skeleton for r in result.records if r.skeleton.window.window_id == "w_sat"]
+    assert second and all("Cy's car" not in [c["name"] for c in r.transport.cars] for r in second)
+    assert any("Cy's car" in [c["name"] for c in r.skeleton.transport.cars]
+               for r in result.records if r.skeleton.window.window_id == "w_fri")
+    # with no rental at all, the second weekend has no way there (and isn't counted as if it had)
+    no_rental = {**CATALOG, "transport": {**CATALOG["transport"], "rentals": []}}
+    result = run_search(inp, no_rental)
+    assert not [r for r in result.records if r.skeleton.window.window_id == "w_sat"]
+
+
+def test_fleet_is_sized_to_the_people_coming():
+    cars = [{"owner": "p_a", "name": "Ana's car", "seats": 2, "mpg": 30},
+            {"owner": "p_b", "name": "Ben's car", "seats": 2, "mpg": 30}]
+    catalog = {**CATALOG, "transport": {"owned_vehicles": cars, "rentals": []}}
+    inp = real_input()
+    windows = [w.model_copy(update={"participants_available": ["p_a", "p_b"]}) if w.window_id == "w_sat" else w
+               for w in inp.schedule.windows]
+    inp = inp.model_copy(update={"schedule": inp.schedule.model_copy(update={"windows": windows})})
+    result = run_search(inp, catalog)
+    cars_used = {w: {len(r.skeleton.transport.cars) for r in result.records if r.skeleton.window.window_id == w}
+                 for w in ("w_fri", "w_sat")}
+    assert cars_used == {"w_fri": {2}, "w_sat": {1}}, "three people need both cars; two fit in one"

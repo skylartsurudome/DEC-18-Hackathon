@@ -115,7 +115,8 @@ class RunContext:
         self.names = {**people.display_names(inp.brief.participants), **{u: n for u, n in inp.names.items() if n}}
         self.notes: list[str] = []
         self.windows = self._windows()
-        self.transports = self._transports()
+        self._transport_cache: dict[frozenset, list[Transport]] = {}
+        self.transports = self.transports_for(inp.brief.participants)
         self.plans = self._day_plans()
         trip_days = sorted({w.start.date() + timedelta(days=i)
                             for w in self.windows for i in range((w.end.date() - w.start.date()).days + 1)})
@@ -171,11 +172,20 @@ class RunContext:
         return out
 
     # transport ----------------------------------------------------------------------------------------
-    def _transports(self) -> list[Transport]:
+    def transports_for(self, people) -> list[Transport]:
+        """Ways to get the people on one trip there. A car comes only with its owner, and the group's own cars are
+        sized to the people actually coming."""
+        key = frozenset(people)
+        if key not in self._transport_cache:
+            self._transport_cache[key] = self._transports(key)
+        return self._transport_cache[key]
+
+    def _transports(self, people: frozenset) -> list[Transport]:
         t = self.cat["transport"]
-        n = len(self.brief.participants)
+        n = len(people)
         owned = [dict(name=v["name"], seats=int(v["seats"]), mpg=float(v["mpg"]), price_per_day=0.0, owned=True,
-                      owner=v.get("owner"), mpg_estimated=bool(v.get("mpg_estimated"))) for v in t["owned_vehicles"]]
+                      owner=v.get("owner"), mpg_estimated=bool(v.get("mpg_estimated"))) for v in t["owned_vehicles"]
+                 if v.get("owner") is None or v["owner"] in people]
         rentals = [dict(name=r["name"], seats=int(r["seats"]), mpg=float(r["mpg"]),
                         price_per_day=float(r["price_per_day"]), owned=False, rid=r["id"],
                         mpg_estimated=bool(r.get("mpg_estimated"))) for r in t["rentals"]]
@@ -407,7 +417,7 @@ def build_skeletons(ctx: RunContext) -> list[Skeleton]:
             for rh in RETURN_OFFSETS_H:
                 ret = w.end + timedelta(hours=rh)
                 for acc in ctx.cat["accommodations"]:
-                    for tr in ctx.transports:
+                    for tr in ctx.transports_for(w.participants):
                         key = (w.window_id, hhmm(depart), hhmm(ret), acc["listing_id"], tr.transport_id)
                         sk = Skeleton(key, w, depart, ret, acc, tr, list(w.participants))
                         sk.reason = _stage1_reason(ctx, sk, dur)
