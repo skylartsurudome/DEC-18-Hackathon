@@ -105,3 +105,15 @@ def test_plan_holds_at_most_30(client):
 def test_interests_list(client):
     keys = {i["key"] for i in client.get("/v1/interests").json()}
     assert {"hiking", "skiing", "food"} <= keys and "low_cost" not in keys
+
+
+def test_validation_errors_read_like_sentences(client):
+    org = create_plan(client)
+    r = client.put(f"/v1/plans/{org['plan_id']}/me", json={"interests": {}, "budget_max": 5}, headers=auth(org["token"]))
+    assert r.status_code == 422 and r.json()["error"] == "Budget must be at least 10."
+    r = client.post("/v1/plans", json={**PLAN, "date_end": "2027-02-01"})
+    assert r.json()["error"] == "The end date is before the start date."
+    r = client.post(f"/v1/plans/{org['plan_id']}/join", json={"name": ""})
+    assert r.json()["error"] == "Name can't be empty."
+    r = client.post("/v1/plans", json={k: v for k, v in PLAN.items() if k != "idea"})
+    assert r.json()["error"] == "Plan idea is required."

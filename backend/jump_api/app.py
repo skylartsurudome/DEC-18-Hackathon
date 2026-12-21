@@ -60,6 +60,45 @@ def body_limit_for(path: str, run_max: int = DEFAULT_MAX_BODY) -> int:
     return JSON_BODY
 
 
+FIELD_NAMES = {
+    "organizer_name": "Name", "name": "Name", "idea": "Plan idea", "date_start": "Start date", "date_end": "End date",
+    "nights_min": "Minimum nights", "nights_max": "Maximum nights", "tz": "Time zone", "chat_text": "Pasted chat",
+    "origin": "Starting point", "destination": "Destination", "title": "Title", "budget_max": "Budget",
+    "interests": "Interests", "unavailable": "Unavailable dates", "unavailable_text": "Note", "car_seats": "Car seats",
+    "price_per_night": "Price per night", "fees": "Fees", "sleeps": "Sleeps", "drive_hours": "Drive time",
+    "distance_miles": "Distance", "bedrooms": "Bedrooms", "features": "Features", "url": "Link",
+    "price_per_person": "Price per person", "interest": "Interest", "hours": "Hours", "seats": "Seats",
+    "price_per_day": "Price per day", "mpg": "Miles per gallon", "gas_price": "Gas price", "label": "Option",
+    "status": "Answer", "text": "Message",
+}
+
+
+def readable(err: dict) -> str:
+    """One pydantic error as a sentence a person can act on ("Budget must be at least 10.")."""
+    loc = [x for x in err.get("loc", []) if isinstance(x, str) and x not in ("body", "query", "path")]
+    field = FIELD_NAMES.get(loc[-1], loc[-1].replace("_", " ").capitalize()) if loc else ""
+    kind, msg = err.get("type", ""), str(err.get("msg", "That isn't valid."))
+    ctx = {k: int(v) if isinstance(v, float) and v.is_integer() else v for k, v in (err.get("ctx") or {}).items()}
+    if kind == "value_error":   # our own validators already write full sentences
+        return msg.removeprefix("Value error, ")
+    phrases = {
+        "missing": "is required", "greater_than_equal": f"must be at least {ctx.get('ge')}",
+        "less_than_equal": f"must be at most {ctx.get('le')}", "greater_than": f"must be more than {ctx.get('gt')}",
+        "less_than": f"must be less than {ctx.get('lt')}", "string_too_long": f"can be at most {ctx.get('max_length')} characters",
+        "too_long": f"can have at most {ctx.get('max_length')} items", "literal_error": "isn't one of the options",
+        "extra_forbidden": "isn't something this form accepts", "date_from_datetime_parsing": "isn't a valid date",
+        "date_parsing": "isn't a valid date", "date_type": "isn't a valid date", "float_parsing": "must be a number",
+        "int_parsing": "must be a whole number", "float_type": "must be a number", "int_type": "must be a whole number",
+    }
+    if kind == "string_too_short":
+        phrase = "can't be empty" if ctx.get("min_length") == 1 else f"must be at least {ctx.get('min_length')} characters"
+    else:
+        phrase = phrases.get(kind)
+    if phrase and field:
+        return f"{field} {phrase}."
+    return f"{field}: {msg}." if field else msg
+
+
 def _error(status: int, error: str, contract: str = "", request_id: Optional[str] = None) -> JSONResponse:
     return JSONResponse(status_code=status, content={
         "request_id": request_id or "", "contract": contract, "ok": False, "payload": {}, "error": error,
@@ -125,9 +164,8 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
 
     @app.exception_handler(RequestValidationError)
     async def _bad_request(request: Request, exc: RequestValidationError):
-        first = exc.errors()[0] if exc.errors() else {}
-        where = ".".join(str(x) for x in first.get("loc", []))
-        return _error(422, f"Invalid request: {first.get('msg', 'malformed JSON')} ({where})"[:500])
+        errors = exc.errors()
+        return _error(422, readable(errors[0])[:500] if errors else "That request couldn't be read.")
 
     @app.exception_handler(BodyTooLarge)
     async def _too_large(request: Request, exc: BodyTooLarge):
