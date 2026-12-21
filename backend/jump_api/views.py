@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from .events import event_view
 from .models import Activity, Participant, Place, Plan, Rental
 from .schemas import INTEREST_KEYS
 
@@ -88,6 +89,6 @@ def plan_view(plan: Plan, viewer: Optional[Participant]) -> dict[str, Any]:
         "places": [place_view(x) for x in plan.places],
         "activities": [activity_view(a) for a in plan.activities],
         "rentals": [rental_view(r) for r in plan.rentals],
-        "options": options_view(plan), "event": None, "recap_ready": plan.recap is not None,
+        "options": options_view(plan), "event": event_view(plan, viewer), "recap_ready": plan.recap is not None,
     })
     return out

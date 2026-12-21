@@ -90,8 +90,9 @@ def propose(plan: AtlasPlan, label: str = "best_overall", group_id: Optional[str
         committed_count=0, min_participants=max(2, math.ceil(n / 2)), status="proposed")
 
 
-def apply_rsvp(p: EventProposal, rsvp: RSVP) -> tuple[EventProposal, dict]:
-    """Record one RSVP; returns the updated proposal and a computed change summary."""
+def apply_rsvp(p: EventProposal, rsvp: RSVP, names: Optional[dict[str, str]] = None) -> tuple[EventProposal, dict]:
+    """Record one RSVP; returns the updated proposal and a computed change summary. ``names`` maps user ids to
+    display names (real groups); without it, names come from the sample profiles."""
     if rsvp.event_id != p.event_id:
         raise ValueError(f"RSVP is for {rsvp.event_id}, not {p.event_id}.")
     invited = set(p.selected.candidate.participants)
@@ -110,7 +111,7 @@ def apply_rsvp(p: EventProposal, rsvp: RSVP) -> tuple[EventProposal, dict]:
     if status == "confirmed" and rsvp.status == "out":
         status = "proposed"   # a cancellation re-opens the plan; re-plan with the new group
     q = q.model_copy(update={"committed_count": len(g), "price_per_person_estimate": after, "status": status})
-    name = display_names([rsvp.user_id])[rsvp.user_id]
+    name = (names or {}).get(rsvp.user_id) or display_names([rsvp.user_id])[rsvp.user_id]
     verb = {"in": "is in", "maybe": "is a maybe", "out": "can't make it", "pending": "hasn't answered"}[rsvp.status]
     msg = f"{name} {verb}. {len(g)} committed"
     if before_n and len(g) != before_n:
@@ -145,9 +146,9 @@ def _utc(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def responsibilities(p: EventProposal, attendees: list[str]) -> list[str]:
+def responsibilities(p: EventProposal, attendees: list[str], names: Optional[dict[str, str]] = None) -> list[str]:
     c = p.selected.candidate
-    names = display_names(attendees)
+    names = {**display_names(attendees), **(names or {})}
     out = []
     drivers = [u for u in c.transport.drivers if u in attendees]
     if drivers:
@@ -160,11 +161,14 @@ def responsibilities(p: EventProposal, attendees: list[str]) -> list[str]:
     return out
 
 
-def ics(p: EventProposal, attendees: list[str], expenses: ExpenseBreakdown) -> str:
+def ics(p: EventProposal, attendees: list[str], expenses: ExpenseBreakdown, names: Optional[dict[str, str]] = None,
+        price_note: str = "estimated, sample prices", confirmed: bool = True) -> str:
+    """Calendar invite for the trip. Real groups pass ``names``, an honest ``price_note`` and whether it's confirmed
+    (a trip that isn't confirmed yet goes in as tentative)."""
     c = p.selected.candidate
-    names = display_names(attendees)
-    lines = [f"Who: {', '.join(names[u] for u in attendees)}",
-             f"Average share: ${expenses.per_person:.2f} (estimated, sample prices)", "", "Itinerary:"]
+    names = {**display_names(attendees), **(names or {})}
+    who = ", ".join(names[u] for u in attendees) or "nobody has said they're in yet"
+    lines = [f"Who: {who}", f"Average share: ${expenses.per_person:.2f} ({price_note})", "", "Itinerary:"]
     for a in c.activities:
         lines.append(f"- {a.start:%a %-I:%M %p}: {a.name}")
     lines += ["", "Nothing has been booked or paid. Each reservation needs someone's explicit approval."]
@@ -173,7 +177,7 @@ def ics(p: EventProposal, attendees: list[str], expenses: ExpenseBreakdown) -> s
           "BEGIN:VEVENT", f"UID:{p.event_id}@jump", f"DTSTAMP:{now}", f"DTSTART:{_utc(c.start)}",
           f"DTEND:{_utc(c.end)}", f"SUMMARY:{_ics_escape(p.title)}",
           f"LOCATION:{_ics_escape(p.location.name)}", f"DESCRIPTION:{_ics_escape(chr(10).join(lines))}",
-          "STATUS:CONFIRMED", "END:VEVENT"]
+          f"STATUS:{'CONFIRMED' if confirmed else 'TENTATIVE'}", "END:VEVENT"]
     for a in c.activities:
         if a.category == "travel":
             continue

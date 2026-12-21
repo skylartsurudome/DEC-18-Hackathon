@@ -171,3 +171,11 @@ class Answers(Strict):
         if any(not 0 <= x <= 1 for x in v.values()):
             raise ValueError("Interest weights go from 0 to 1.")
         return v
+
+
+class ChooseOption(Strict):
+    label: Literal["best_overall", "best_value", "most_memorable"]
+
+
+class RsvpBody(Strict):
+    status: Literal["in", "maybe", "out"]

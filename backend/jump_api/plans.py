@@ -10,11 +10,11 @@ from sqlalchemy.orm import Session
 
 from jump_shared.contracts import SynapseInput
 
-from . import orchestrate
+from . import events, orchestrate
 from .db import get_session
 from .models import Activity, Participant, Place, Plan, Rental
-from .schemas import (Answers, CreatePlan, JoinPlan, NewActivity, NewPlace, NewRental, PatchPlan, check_dates,
-                      interests_list)
+from .schemas import (Answers, ChooseOption, CreatePlan, JoinPlan, NewActivity, NewPlace, NewRental, PatchPlan,
+                      RsvpBody, check_dates, interests_list)
 from .security import current_participant, get_plan, hash_token, new_token, require_organizer, require_participant
 from .views import activity_view, me_view, place_view, plan_view, rental_view
 
@@ -172,6 +172,7 @@ def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
     if person.id == me.id:
         raise HTTPException(409, "You're the organizer, so you can't remove yourself.")
     plan.participants.remove(person)
+    events.drop_person(plan, person.id)
     mark_stale(plan)
     return Response(status_code=204)
 
@@ -196,3 +197,33 @@ def make_options(plan: Plan = Depends(get_plan), me: Participant = Depends(requi
     except orchestrate.PlanningBlocked as exc:
         raise HTTPException(409, str(exc))
     return plan_view(plan, me)
+
+
+@router.post("/plans/{plan_id}/choose")
+def choose_option(body: ChooseOption, plan: Plan = Depends(get_plan),
+                  me: Participant = Depends(require_organizer)) -> dict:
+    """Send one option to the group as an event card. Nothing is booked or paid."""
+    try:
+        events.choose(plan, body.label)
+    except events.EventBlocked as exc:
+        raise HTTPException(409, str(exc))
+    return events.event_view(plan, me)
+
+
+@router.post("/plans/{plan_id}/rsvp")
+def rsvp(body: RsvpBody, plan: Plan = Depends(get_plan), me: Participant = Depends(require_participant)) -> dict:
+    try:
+        change = events.rsvp(plan, me, body.status)
+    except events.EventBlocked as exc:
+        raise HTTPException(409, str(exc))
+    return {**events.event_view(plan, me), "change": change}
+
+
+@router.get("/plans/{plan_id}/event.ics")
+def calendar_invite(plan: Plan = Depends(get_plan), _: Participant = Depends(require_participant)) -> Response:
+    try:
+        body = events.calendar(plan)
+    except events.EventBlocked as exc:
+        raise HTTPException(404, str(exc))
+    return Response(body, media_type="text/calendar",
+                    headers={"content-disposition": f'attachment; filename="jump-{plan.id}.ics"'})
