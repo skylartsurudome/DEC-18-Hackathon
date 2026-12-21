@@ -18,13 +18,14 @@ export default function Privacy() {
           <li>The plan: its name and idea, the date range and trip length, where you&apos;re leaving from, and the places,
             activities, rentals and gas price the organizer adds.</li>
           <li>For each person: the name they join with, what they&apos;re into, the most they&apos;d spend, the days they
-            can&apos;t do, an optional note about their schedule, and how many seats their car has.</li>
+            can&apos;t do, and how many seats their car has.</li>
           <li>The options Jump works out, the option the group picks, and each person&apos;s answer to it (in, maybe or
             can&apos;t make it).</li>
           <li>Photos and favorite messages people add after the trip, and the recap story made from them.</li>
           <li>For each person&apos;s device, a private key that lets it change that person&apos;s answers. Jump stores
             only a fingerprint (hash) of the key; the key itself stays in your browser&apos;s storage.</li>
-          <li>To stop abuse, recent requests are counted by IP address. These counts are deleted after about a day.</li>
+          <li>To stop abuse, recent requests are counted by IP address. These counts are deleted once they&apos;re a
+            day old, the next time anyone saves something on Jump.</li>
         </ul>
         <p>Jump keeps a plan until its organizer deletes it.</p>
       </section>
@@ -38,7 +39,9 @@ export default function Privacy() {
             person&apos;s share of the costs.</li>
           <li><strong>Only you</strong> see your own answers: what you&apos;re into, your budget and the days you can&apos;t
             do. Everyone else only sees whether an option works for you: that it fits everyone&apos;s
-            budget, and, if you can&apos;t make an option&apos;s dates, that you can&apos;t (not why).</li>
+            budget, and, if you can&apos;t make an option&apos;s dates, only that you can&apos;t make them. In a plan
+            with just two people, which options fit can hint at the other person&apos;s budget, since only two budgets
+            decide it.</li>
           <li><strong>Photos and messages</strong> are visible only to people in the plan. Photos are shown through
             links that stop working after an hour.</li>
         </ul>
@@ -49,7 +52,7 @@ export default function Privacy() {
         <p>
           If you paste your group chat when you start a plan, Jump reads it once to suggest what each person is into, and
           then discards it. The chat itself is never stored; only the suggested interests are kept, to pre-fill each
-          person&apos;s answers.
+          person&apos;s answers, and a person&apos;s suggestion is deleted once they answer or leave.
         </p>
       </section>
 
@@ -65,19 +68,21 @@ export default function Privacy() {
       <section>
         <h2>AI</h2>
         <p>
-          When Jump&apos;s AI features are turned on, the group chat you paste and the plan&apos;s one-line idea are sent to
-          Anthropic, the company that provides the AI, to work out what people are into. Budgets, dates, schedules and
-          photos are never sent.
+          When Jump&apos;s AI features are turned on, the plan&apos;s one-line idea and the group chat you paste (up to
+          its latest 300 messages) are sent to Anthropic, the company that provides the AI, to work out what people are
+          into. Budgets, dates, schedules and photos are never sent.
         </p>
       </section>
 
       <section>
         <h2>Deleting things</h2>
         <ul>
-          <li>Anyone can remove their own photos and messages, and leave a plan. Leaving deletes your answers, photos and
-            messages in it.</li>
-          <li>The organizer can remove a person from the plan, which deletes that person&apos;s answers, photos and
-            messages.</li>
+          <li>Anyone can remove their own photos and messages, and a favorite message that quotes them. Removing one
+            also deletes the plan&apos;s recap, which may show it; the organizer can make a new one from what&apos;s
+            left.</li>
+          <li>Anyone can leave a plan. Leaving deletes your answers, your reply to the trip, and your photos and
+            messages in it, and the recap too, since it may show you.</li>
+          <li>The organizer can remove a person from the plan, which deletes the same things for that person.</li>
           <li>The organizer can delete the whole plan, which deletes everything in it for everyone, including every
             photo.</li>
         </ul>
