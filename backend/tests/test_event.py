@@ -74,7 +74,7 @@ def test_ics_lists_only_people_in(client):
     _rsvp(client, s, "Ben", "maybe")
     r = client.get(f"/v1/plans/{pid}/event.ics", headers=auth(s["tokens"]["Ben"]))
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/calendar")
-    assert r.headers["content-disposition"] == f'attachment; filename="jump-{pid}.ics"'
+    assert r.headers["content-disposition"] == 'attachment; filename="jump-trip.ics"'
     text = r.text
     assert "BEGIN:VCALENDAR" in text and "Ana" in text and "Ben" not in text
     assert "sample prices" not in text

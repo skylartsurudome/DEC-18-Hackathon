@@ -51,7 +51,7 @@ def add_memory(plan: Plan = Depends(get_plan), me: Participant = Depends(require
         except MediaError as exc:
             raise HTTPException(exc.status, str(exc))
         mid = new_id()
-        key = media_key(plan.id, mid, ext)
+        key = media_key(new_id(), mid, ext)   # a random folder: a forwarded photo link never reveals the plan
         store.put(key, data, ctype)
         memory = Memory(id=mid, participant_id=me.id, kind="photo", media_key=key, content_type=ctype)
     plan.memories.append(memory)
@@ -76,10 +76,12 @@ def delete_memory(memory_id: str, plan: Plan = Depends(get_plan), me: Participan
     memory = next((m for m in plan.memories if m.id == memory_id), None)
     if memory is None:
         raise HTTPException(404, "That memory isn't in this plan.")
-    if memory.participant_id != me.id and me.role != "organizer":
-        raise HTTPException(403, "Only the person who added it (or the organizer) can remove it.")
+    allowed = {memory.participant_id, recap_mod.credited_to(plan, memory.text)}
+    if me.id not in allowed and me.role != "organizer":
+        raise HTTPException(403, "Only the person who added it, the person it quotes, or the organizer can remove it.")
     delete_media(store, [memory])
     plan.memories.remove(memory)
+    recap_mod.forget_recap(plan)
     return Response(status_code=204)
 
 

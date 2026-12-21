@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Literal, Optional, get_args
 from urllib.parse import urlsplit
@@ -50,9 +51,21 @@ def _check_known_interest(v: str) -> str:
     return v
 
 
+CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")    # control characters other than tab and newline
+MULTILINE = {"chat_text"}
+
+
 class Strict(BaseModel):
-    """Trims text and rejects fields the API doesn't know (a typo shouldn't be silently ignored)."""
+    """Trims text, rejects control characters (they could inject lines into calendar files) and fields the API
+    doesn't know (a typo shouldn't be silently ignored)."""
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    @field_validator("*")
+    @classmethod
+    def _plain_text(cls, v, info):
+        if isinstance(v, str) and (CONTROL.search(v) or ("\n" in v and info.field_name not in MULTILINE)):
+            raise ValueError("Use plain text, on one line.")
+        return v
 
 
 class CreatePlan(Strict):

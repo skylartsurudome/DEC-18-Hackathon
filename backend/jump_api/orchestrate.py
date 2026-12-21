@@ -211,7 +211,7 @@ def _blocker(plan: Plan, people: list[Participant], atlas: dict) -> Optional[str
 
 
 def run_planning(plan: Plan) -> dict:
-    """Run the three engines on the plan as it is now. Stores brief, schedule and results; returns the results."""
+    """Run the three engines on the plan as it is now. Stores the privacy-safe results and returns them."""
     from jump_atlas import core as atlas
     from jump_atlas.compact import compact_plan
     from jump_ordinal import core as ordinal
@@ -245,13 +245,16 @@ def run_planning(plan: Plan) -> dict:
         catalog, cat_notes = catalog_for_plan(plan, people)
         atlas_plan = atlas.run(build_atlas_input(plan, people, brief, schedule, catalog))
         compact = compact_plan(to_payload(atlas_plan))
+        for rec in compact["plan"].get("recommendations", []):   # per-person satisfaction scores stay private
+            feats = rec["candidate"].get("features", {})
+            rec["candidate"]["features"] = {k: v for k, v in feats.items() if not k.startswith("sat:")}
         points, picks, hidden = _private_points(compact)
         prov_notes = compact["plan"].get("provenance", {}).get("notes", [])
         results.update(plan=compact["plan"], points=points, reasons=compact["reasons"], picks=picks,
                        hidden_points=hidden, blocker=_blocker(plan, people, compact["plan"]),
                        notes=notes + cat_notes + [n for n in prov_notes if n.startswith(USER_NOTES)])
-    plan.brief = to_payload(brief)
-    plan.schedule = to_payload(schedule)
+    # The engines' own inputs and outputs (brief, schedule) hold everyone's budgets and busy dates: they're used for
+    # this run only and never stored. Only the privacy-safe results are kept.
     plan.results = results
     if plan.proposal is None:
         plan.status = "planned"

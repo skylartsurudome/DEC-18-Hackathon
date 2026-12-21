@@ -164,3 +164,57 @@ def test_anyone_can_leave_with_their_data(client):
     assert "Cy" not in [r["name"] for r in ev["rsvps"]]
     # the organizer deletes the plan instead of leaving it
     assert client.delete(f"/v1/plans/{pid}/me", headers=auth(s["tokens"]["Ana"])).status_code == 409
+
+
+def test_leaving_removes_every_trace_of_your_answers(client, engine):
+    from sqlalchemy import inspect, text
+    s = _event(client)
+    pid = s["plan_id"]
+    assert _note(client, s, "Ben", "Ben's secret line about the cliffs").status_code == 201
+    assert _upload(client, s, "Ben", photo()).status_code == 201
+    assert client.post(f"/v1/plans/{pid}/recap", headers=auth(s["tokens"]["Ana"])).status_code == 200
+    assert client.delete(f"/v1/plans/{pid}/me", headers=auth(s["tokens"]["Ben"])).status_code == 204
+    with engine.connect() as c:
+        for table in inspect(engine).get_table_names():
+            for row in c.execute(text(f"SELECT * FROM {table}")):
+                assert "444.44" not in str(row), table              # Ben's budget, anywhere
+                assert "secret line" not in str(row), table         # Ben's message, anywhere (the recap too)
+    view = client.get(f"/v1/plans/{pid}", headers=auth(s["tokens"]["Ana"])).json()
+    assert view["recap_ready"] is False and view["status"] in ("proposed", "confirmed")
+
+
+def test_deleting_a_memory_drops_the_recap_that_used_it(client):
+    s = _event(client)
+    pid = s["plan_id"]
+    _note(client, s, "Ana", "first one")
+    _note(client, s, "Cy", "Ana: I said what now")
+    client.post(f"/v1/plans/{pid}/recap", headers=auth(s["tokens"]["Ana"]))
+    items = client.get(f"/v1/plans/{pid}/memories", headers=auth(s["tokens"]["Ana"])).json()
+    credited = next(i for i in items if "said what now" in (i["text"] or ""))
+    # Ana is credited with that line (written "Ana: ..."), so she can remove it even though Cy added it
+    assert client.delete(f"/v1/plans/{pid}/memories/{credited['id']}", headers=auth(s["tokens"]["Ana"])).status_code == 204
+    assert client.get(f"/v1/plans/{pid}/recap", headers=auth(s["tokens"]["Cy"])).status_code == 404
+
+
+def test_photo_links_and_invites_never_carry_the_plan_link(client):
+    s = _event(client)
+    pid = s["plan_id"]
+    _upload(client, s, "Ana", photo())
+    url = client.get(f"/v1/plans/{pid}/memories", headers=auth(s["tokens"]["Ana"])).json()[0]["url"]
+    assert pid not in url
+    ics = client.get(f"/v1/plans/{pid}/event.ics", headers=auth(s["tokens"]["Ana"]))
+    assert pid not in ics.headers["content-disposition"]
+    assert _get_media(client, url.split("&sig=")[0] + "&sig=%C3%A9").status_code == 403   # odd signature, not a 500
+
+
+def test_options_hold_no_per_person_satisfaction(client):
+    s = _event(client)
+    text = client.get(f"/v1/plans/{s['plan_id']}", headers=auth(s["tokens"]["Ben"])).text
+    assert '"sat:' not in text
+
+
+def test_control_characters_are_rejected(client):
+    from plans_helpers import PLAN, create_plan
+    assert client.post("/v1/plans", json={**PLAN, "organizer_name": "Ana\r\nATTENDEE:evil"}).status_code == 422
+    org = create_plan(client)
+    assert client.post(f"/v1/plans/{org['plan_id']}/join", json={"name": "Ben\u0007"}).status_code == 422

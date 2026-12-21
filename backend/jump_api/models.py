@@ -56,8 +56,6 @@ class Plan(Base):
     gas_price: Mapped[Optional[float]] = mapped_column(Float)
     status: Mapped[str] = mapped_column(String(16), default="collecting")
     chat_suggestions: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
-    brief: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON)
-    schedule: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON)
     results: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON)
     proposal: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON)
     recap: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON)

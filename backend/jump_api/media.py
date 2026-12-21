@@ -129,7 +129,7 @@ class LocalMediaStore:
         return {k: self.signed_url(k, expires_s) for k in keys}
 
     def verify(self, key: str, exp: int, sig: str) -> bool:
-        return exp >= int(time.time()) and hmac.compare_digest(self._sig(key, exp), sig)
+        return sig.isascii() and exp >= int(time.time()) and hmac.compare_digest(self._sig(key, exp), sig)
 
     def delete(self, key: str) -> None:
         try:

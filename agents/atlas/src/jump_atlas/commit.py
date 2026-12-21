@@ -11,6 +11,7 @@ Rules
 from __future__ import annotations
 
 import math
+import re
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -127,6 +128,7 @@ def apply_rsvp(p: EventProposal, rsvp: RSVP, names: Optional[dict[str, str]] = N
 
 
 def _ics_escape(s: str) -> str:
+    s = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", s.replace("\r\n", "\n").replace("\r", "\n"))   # no line injection
     return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 

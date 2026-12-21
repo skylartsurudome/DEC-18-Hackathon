@@ -15,7 +15,7 @@ import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from jump_shared.contracts import (
     ApprovedQuote, ExperienceMemory, GroupChatMessage, GroupMember, MediaContribution, NostalgiaInput,
@@ -46,7 +46,34 @@ def _allow_tmp_root() -> None:
         os.environ["NOSTALGIA_MEDIA_ROOTS"] = os.pathsep.join([*parts, str(RECAP_TMP)])
 
 
-def _speaker(text: str, by_name: dict[str, str], default_id: str) -> tuple[str, str]:
+def names_index(plan: Plan) -> dict[str, str]:
+    """Full name and first name (lowercased) -> participant id."""
+    by_name: dict[str, str] = {}
+    for x in plan.participants:
+        by_name.setdefault(x.name.lower(), x.id)
+        by_name.setdefault(x.name.split()[0].lower(), x.id)
+    return by_name
+
+
+def credited_to(plan: Plan, text: Optional[str]) -> Optional[str]:
+    """The person a favorite message written as "Name: what they said" is credited to, if any."""
+    if not text:
+        return None
+    who, _ = _speaker(text, names_index(plan), None)
+    return who
+
+
+def forget_recap(plan: Plan) -> None:
+    """Drop the recap (someone's memories or membership changed); the organizer makes it again from what's left."""
+    from .events import current
+    if plan.recap is None:
+        return
+    plan.recap = None
+    if plan.status == "done":
+        plan.status = current(plan).status if plan.proposal else "collecting"
+
+
+def _speaker(text: str, by_name: dict[str, str], default_id: Optional[str]) -> tuple[Optional[str], str]:
     """A favorite message written as "Name: what they said" is credited to that person; otherwise to whoever
     added it."""
     m = SPEAKER.match(text)
@@ -66,10 +93,7 @@ def build_memory(plan: Plan, memories: list[Memory], files: dict[str, Path]) -> 
     p = current(plan)
     c = p.selected.candidate
     gid = f"grp_{plan.id}"
-    by_name: dict[str, str] = {}
-    for x in plan.participants:
-        by_name.setdefault(x.name.lower(), x.id)
-        by_name.setdefault(x.name.split()[0].lower(), x.id)
+    by_name = names_index(plan)
     msgs, quotes, media, there = [], [], [], set(commit.going(p))
     for m in memories:
         if m.kind == "text" and m.text:

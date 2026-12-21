@@ -14,6 +14,7 @@ from . import events, orchestrate
 from .db import SessionDep
 from .media import MediaStore
 from .memories import delete_media, get_media
+from .recap import forget_recap as recap_forget
 from .models import Activity, Participant, Place, Plan, Rental
 from .schemas import (Answers, ChooseOption, CreatePlan, JoinPlan, NewActivity, NewPlace, NewRental, PatchPlan,
                       RsvpBody, check_dates, interests_list)
@@ -108,6 +109,7 @@ def save_answers(body: Answers, plan: Plan = Depends(get_plan),
     me.unavailable_text = body.unavailable_text
     me.car_seats = body.car_seats
     me.answered_at = datetime.now(timezone.utc)
+    _forget_suggestion(plan, me)   # the chat-based suggestion has done its job: your own answers replace it
     return me_view(plan, me)
 
 
@@ -198,13 +200,23 @@ def leave_plan(plan: Plan = Depends(get_plan), me: Participant = Depends(require
 
 
 def _remove_person(plan: Plan, person: Participant, store: MediaStore) -> None:
+    """Everything of theirs goes: answers, RSVP, photos and messages, their chat-based suggestions, and the recap
+    (it quoted them; the organizer makes it again). Options computed with their answers are dropped too."""
     theirs = [m for m in plan.memories if m.participant_id == person.id]
-    delete_media(store, theirs)          # their photos go with them
+    delete_media(store, theirs)
     for m in theirs:
         plan.memories.remove(m)
+    _forget_suggestion(plan, person)
     plan.participants.remove(person)
     events.drop_person(plan, person.id)
+    recap_forget(plan)
     mark_stale(plan)
+
+
+def _forget_suggestion(plan: Plan, person: Participant) -> None:
+    first = (person.name.strip().split() or [""])[0].lower()
+    if first in (plan.chat_suggestions or {}):
+        plan.chat_suggestions = {k: v for k, v in plan.chat_suggestions.items() if k != first}
 
 
 @router.delete("/plans/{plan_id}/{kind}/{item_id}", status_code=204)
@@ -256,4 +268,4 @@ def calendar_invite(plan: Plan = Depends(get_plan), _: Participant = Depends(req
     except events.EventBlocked as exc:
         raise HTTPException(404, str(exc))
     return Response(body, media_type="text/calendar",
-                    headers={"content-disposition": f'attachment; filename="jump-{plan.id}.ics"'})
+                    headers={"content-disposition": 'attachment; filename="jump-trip.ics"'})

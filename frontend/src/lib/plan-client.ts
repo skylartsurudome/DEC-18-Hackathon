@@ -188,7 +188,7 @@ export async function downloadIcs(id: string): Promise<void> {
   const res = await fetch(icsUrl(id), { headers: auth ? { "x-jump-token": auth.token } : {}, cache: "no-store" });
   if (!res.ok) throw new ApiError((await res.json().catch(() => null))?.error ?? "No calendar invite yet.", res.status);
   const url = URL.createObjectURL(await res.blob());
-  const a = Object.assign(document.createElement("a"), { href: url, download: `jump-${id}.ics` });
+  const a = Object.assign(document.createElement("a"), { href: url, download: "jump-trip.ics" });   // the file name never carries the plan link
   a.click();
   URL.revokeObjectURL(url);
 }
