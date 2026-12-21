@@ -5,19 +5,31 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
 from jump_shared.contracts import SynapseInput
 
 from .db import get_session
-from .models import Participant, Plan
-from .schemas import Answers, CreatePlan, JoinPlan, interests_list
-from .security import current_participant, get_plan, hash_token, new_token, require_participant
-from .views import me_view, plan_view
+from .models import Activity, Participant, Place, Plan, Rental
+from .schemas import (Answers, CreatePlan, JoinPlan, NewActivity, NewPlace, NewRental, PatchPlan, check_dates,
+                      interests_list)
+from .security import current_participant, get_plan, hash_token, new_token, require_organizer, require_participant
+from .views import activity_view, me_view, place_view, plan_view, rental_view
 
 router = APIRouter(prefix="/v1")
 MAX_PEOPLE = 30
+LIMITS = {"places": 12, "activities": 12, "rentals": 4}
+ITEMS = {"places": Place, "activities": Activity, "rentals": Rental}
+# Plan settings the engines use: changing one makes computed options stale. Title, destination and origin are labels.
+ENGINE_FIELDS = {"date_start", "date_end", "nights_min", "nights_max", "tz", "gas_price"}
+
+
+def mark_stale(plan: Plan) -> None:
+    """Options computed from old inputs are dropped. A chosen event stays: it is a snapshot of one option."""
+    plan.results = None
+    if plan.proposal is None:
+        plan.status = "collecting"
 
 
 def chat_suggestions(chat_text: str) -> dict:
@@ -94,3 +106,82 @@ def save_answers(body: Answers, plan: Plan = Depends(get_plan),
     me.car_seats = body.car_seats
     me.answered_at = datetime.now(timezone.utc)
     return me_view(plan, me)
+
+
+@router.patch("/plans/{plan_id}")
+def update_plan(body: PatchPlan, plan: Plan = Depends(get_plan), me: Participant = Depends(require_organizer)) -> dict:
+    changes = body.model_dump(exclude_unset=True)
+    if changes.keys() & {"date_start", "date_end", "nights_min", "nights_max"}:
+        try:
+            check_dates(changes.get("date_start", plan.date_start), changes.get("date_end", plan.date_end),
+                        changes.get("nights_min", plan.nights_min), changes.get("nights_max", plan.nights_max),
+                        check_past=bool(changes.keys() & {"date_start", "date_end"}))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc))
+    stale = any(key in ENGINE_FIELDS and getattr(plan, key) != value for key, value in changes.items())
+    for key, value in changes.items():
+        setattr(plan, key, value)
+    if stale:
+        mark_stale(plan)
+    return plan_view(plan, me)
+
+
+def _add(plan: Plan, kind: str, item) -> None:
+    items = getattr(plan, kind)
+    if len(items) >= LIMITS[kind]:
+        raise HTTPException(409, f"A plan can compare up to {LIMITS[kind]} {kind}. Remove one first.")
+    items.append(item)
+    mark_stale(plan)
+
+
+@router.post("/plans/{plan_id}/places", status_code=201)
+def add_place(body: NewPlace, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
+              session: Session = Depends(get_session)) -> dict:
+    place = Place(**body.model_dump())
+    _add(plan, "places", place)
+    session.flush()
+    return place_view(place)
+
+
+@router.post("/plans/{plan_id}/activities", status_code=201)
+def add_activity(body: NewActivity, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
+                 session: Session = Depends(get_session)) -> dict:
+    activity = Activity(**body.model_dump())
+    _add(plan, "activities", activity)
+    session.flush()
+    return activity_view(activity)
+
+
+@router.post("/plans/{plan_id}/rentals", status_code=201)
+def add_rental(body: NewRental, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
+               session: Session = Depends(get_session)) -> dict:
+    rental = Rental(**body.model_dump())
+    _add(plan, "rentals", rental)
+    session.flush()
+    return rental_view(rental)
+
+
+@router.delete("/plans/{plan_id}/participants/{participant_id}", status_code=204)
+def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
+                       me: Participant = Depends(require_organizer), session: Session = Depends(get_session)):
+    """For removing a stale duplicate (someone who joined again on a new phone). Their answers go with them."""
+    person = session.get(Participant, participant_id)
+    if person is None or person.plan_id != plan.id:
+        raise HTTPException(404, "That person isn't in this plan.")
+    if person.id == me.id:
+        raise HTTPException(409, "You're the organizer, so you can't remove yourself.")
+    plan.participants.remove(person)
+    mark_stale(plan)
+    return Response(status_code=204)
+
+
+@router.delete("/plans/{plan_id}/{kind}/{item_id}", status_code=204)
+def delete_item(kind: str, item_id: str, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
+                session: Session = Depends(get_session)):
+    model = ITEMS.get(kind)
+    item = session.get(model, item_id) if model is not None else None
+    if item is None or item.plan_id != plan.id:
+        raise HTTPException(404, "That item isn't in this plan.")
+    getattr(plan, kind).remove(item)
+    mark_stale(plan)
+    return Response(status_code=204)

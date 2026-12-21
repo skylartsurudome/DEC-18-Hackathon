@@ -25,3 +25,12 @@ def answer(client, plan_id, token, **over):
     r = client.put(f"/v1/plans/{plan_id}/me", json=body, headers=auth(token))
     assert r.status_code == 200, r.text
     return r.json()
+
+
+PLACE = {"name": "Cliff Cabin", "price_per_night": 300, "sleeps": 6, "drive_hours": 3.0}
+
+
+def add_place(client, plan_id, token, **over):
+    r = client.post(f"/v1/plans/{plan_id}/places", json={**PLACE, **over}, headers=auth(token))
+    assert r.status_code == 201, r.text
+    return r.json()
