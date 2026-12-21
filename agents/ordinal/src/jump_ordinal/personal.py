@@ -98,7 +98,9 @@ class PersonalCalendar:
         self.constraints = [c for c in (constraints or []) if c.user_id in (None, user_id)]
         self.has_prefs = prefs is not None
         self.prefs = prefs or PersonalSchedulingPrefs(user_id=user_id)
-        self.has_data = bool(self.events or self.workloads or prefs is not None)
+        # Dates a person stated themselves ("busy the 9th-10th") are data too, even with no calendar connected.
+        own_constraints = any(c.user_id == user_id for c in self.constraints)
+        self.has_data = bool(self.events or self.workloads or prefs is not None or own_constraints)
         self.max_extra_slots = to_slots(max_extra_focus_hours)
         self.difficulty = difficulty or {}
         self.soft_constraints: list[SchedulingConstraint] = []

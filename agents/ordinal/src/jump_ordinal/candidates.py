@@ -98,10 +98,12 @@ def allowed_trip_days(req: SchedulingRequest) -> set[date]:
     a, b = req.search_range.start, req.search_range.end + timedelta(days=1)
     hol = holidays_between(a, b)
     pref = {p.lower()[:3] for p in req.preferred_days if p.lower()[:3] in DAY_NAMES}
+    any_day = pref >= set(DAY_NAMES)   # every day listed: trips may run through weekdays, Fridays included
     out = set()
     d = a
     while d <= b:
-        if d.weekday() >= 5 or d in hol or (DAY_NAMES[d.weekday()] in pref and DAY_NAMES[d.weekday()] not in ("fri",)):
+        if any_day or d.weekday() >= 5 or d in hol or (DAY_NAMES[d.weekday()] in pref
+                                                      and DAY_NAMES[d.weekday()] not in ("fri",)):
             out.add(d)
         d += timedelta(days=1)
     return out
