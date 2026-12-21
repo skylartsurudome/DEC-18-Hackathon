@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
@@ -31,6 +31,7 @@ from .media import MediaStore
 from .media import from_env as media_from_env
 from .memories import router as memories_router
 from .plans import router as plans_router
+from .ratelimit import rate_limit
 from .registry import HANDLERS, accepted
 
 log = logging.getLogger("jump.api")
@@ -110,7 +111,7 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
     if engine.url.get_backend_name() == "sqlite":
         init_db(engine)
     max_body = int(os.getenv("JUMP_API_MAX_BODY", DEFAULT_MAX_BODY))
-    app = FastAPI(title="Jump API", version=__version__)
+    app = FastAPI(title="Jump API", version=__version__, dependencies=[Depends(rate_limit)])
     app.state.engine = engine
     app.state.sessions = session_factory(engine)
     app.state.media = media if media is not None else media_from_env()

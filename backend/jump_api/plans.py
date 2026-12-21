@@ -164,6 +164,15 @@ def add_rental(body: NewRental, plan: Plan = Depends(get_plan), _: Participant =
     return rental_view(rental)
 
 
+@router.delete("/plans/{plan_id}", status_code=204)
+def delete_plan(plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
+                session: Session = Depends(get_session), store: MediaStore = Depends(get_media)) -> Response:
+    """Delete the plan and everything in it: people, answers, places, options, the event, photos and the recap."""
+    delete_media(store, list(plan.memories))
+    session.delete(plan)
+    return Response(status_code=204)
+
+
 @router.delete("/plans/{plan_id}/participants/{participant_id}", status_code=204)
 def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
                        me: Participant = Depends(require_organizer), session: Session = Depends(get_session),
