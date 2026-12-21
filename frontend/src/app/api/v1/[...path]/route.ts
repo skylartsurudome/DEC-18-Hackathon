@@ -15,7 +15,10 @@ async function forward(request: Request, { params }: Ctx): Promise<Response> {
   const sub = path.join("/");
   if (!ALLOWED.test(sub)) return Response.json({ ok: false, error: "Not found." }, { status: 404 });
 
-  const headers = new Headers({ "x-forwarded-for": clientIp(request) });
+  // The visitor's IP for the backend's rate limits, in a header of Jump's own: a platform proxy between the website
+  // and the private API may rewrite X-Forwarded-For, but leaves this one alone.
+  const ip = clientIp(request);
+  const headers = new Headers({ "x-jump-client-ip": ip, "x-forwarded-for": ip });
   for (const h of REQUEST_HEADERS) {
     const v = request.headers.get(h);
     if (v) headers.set(h, v);
