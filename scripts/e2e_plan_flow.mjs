@@ -124,6 +124,20 @@ try {
   check(ics.status === 200 && ics.type?.startsWith("text/calendar") && ics.body.includes("BEGIN:VCALENDAR"),
     `calendar invite (${ics.status} ${ics.type})`);
 
+  // 4b. The organizer adds another place after sending the trip: the old options are dropped, the trip card stays,
+  // and the organizer can find options again.
+  await ana.reload();
+  if (!(await ana.getByLabel("Per night ($)").isVisible())) await ana.getByText("Add a place", { exact: true }).click();
+  await ana.getByLabel("Name", { exact: true }).first().fill("Pine Lodge");
+  await ana.getByLabel("Per night ($)").fill("180");
+  await ana.getByLabel("Sleeps").fill("6");
+  await ana.getByLabel("Drive (hours)").fill("3.5");
+  await ana.getByRole("button", { name: "Save the place" }).click();
+  await ana.getByRole("button", { name: "Find options again" }).click();
+  await ana.locator("#options summary", { hasText: "Fresh options" }).waitFor({ timeout: 60_000 });
+  check((await ana.getByRole("tab").count()) >= 1 && (await ana.locator("#event").count()) === 1,
+    "organizer found options again after adding a place; the trip card stayed");
+
   // 5. After the trip: both add a photo and a favorite message; the organizer makes the recap story.
   await ana.setViewportSize({ width: 1280, height: 900 });
   await ana.getByRole("button", { name: "Our trip happened" }).click();

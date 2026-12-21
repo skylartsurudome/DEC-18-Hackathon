@@ -51,6 +51,7 @@ export default function PlanPage({ id }: { id: string }) {
   const [tripHappened, setTripHappened] = useState(false);
   const [making, setMaking] = useState(false);
   const [recapVersion, setRecapVersion] = useState(0);
+  const [freshOptions, setFreshOptions] = useState(false);   // found again after a trip was sent: show them open
   const router = useRouter();
 
   // State is set only when the request answers (promise callbacks), never synchronously.
@@ -74,7 +75,12 @@ export default function PlanPage({ id }: { id: string }) {
     setFinding(true);
     setNotice(null);
     try {
-      setView(await runPlanning(id));
+      const v = await runPlanning(id);
+      setView(v);
+      if (v.event && v.options) {
+        setFreshOptions(true);
+        requestAnimationFrame(() => document.getElementById("options")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
     } catch (err) {
       report(err);
     } finally {
@@ -226,9 +232,9 @@ export default function PlanPage({ id }: { id: string }) {
           )}
 
           {view.options && view.event ? (
-            <details className="rounded-2xl px-4 py-3 ring-1 ring-rule open:pb-8">
+            <details id="options" open={freshOptions} className="scroll-mt-6 rounded-2xl px-4 py-3 ring-1 ring-rule open:pb-8">
               <summary className="cursor-pointer font-semibold focus-visible:outline-2 focus-visible:outline-paper">
-                The options you compared
+                {freshOptions ? "Fresh options (the trip card stays until you send one of these)" : "The options you compared"}
               </summary>
               <div className="mt-6">
                 <OptionsView options={view.options} names={names} tz={view.tz} isOrganizer={!!view.is_organizer}
@@ -238,8 +244,10 @@ export default function PlanPage({ id }: { id: string }) {
           ) : view.options ? (
             <OptionsView options={view.options} names={names} tz={view.tz} isOrganizer={!!view.is_organizer} finding={finding}
               onChoose={send} onFindAgain={find} />
-          ) : !view.event && (
+          ) : !view.event ? (
             <WaitingCard view={view} finding={finding} onFind={view.is_organizer ? find : undefined} />
+          ) : view.is_organizer && (
+            <WaitingCard view={view} finding={finding} onFind={find} again />
           )}
 
           {view.options && !view.event && !view.is_organizer && (

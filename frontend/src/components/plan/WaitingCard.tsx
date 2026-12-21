@@ -1,13 +1,14 @@
 "use client";
 
 // While answers come in: who's answered, the link to drop in the chat, and (for the organizer) "Find our options".
+// With `again`, a trip was already sent and something changed since: the organizer can find options again.
 import { useState } from "react";
 import type { PlanView } from "@/lib/plan-client";
 import { primary, secondary } from "./ui";
 
-type Props = { view: PlanView; finding: boolean; onFind?: () => void };
+type Props = { view: PlanView; finding: boolean; onFind?: () => void; again?: boolean };
 
-export default function WaitingCard({ view, finding, onFind }: Props) {
+export default function WaitingCard({ view, finding, onFind, again = false }: Props) {
   const [copied, setCopied] = useState<string | null>(null);
   const answered = view.participants.filter((p) => p.answered).length;
   const places = view.places?.length ?? 0;
@@ -49,10 +50,11 @@ export default function WaitingCard({ view, finding, onFind }: Props) {
       {onFind && (
         <div className="space-y-2 border-t border-rule pt-5">
           <button type="button" onClick={onFind} disabled={finding || missing.length > 0} className={primary}>
-            {finding ? "Working through every combination…" : "Find our options"}
+            {finding ? "Working through every combination…" : again ? "Find options again" : "Find our options"}
           </button>
           <p className="text-sm text-fog">
             {missing.length ? `Needs ${missing.join(" and ")} first.`
+              : again ? "Something changed since you sent the trip. New options use the latest answers, places and dates; the trip card stays until you send one of them."
               : "You can run it now or wait for more answers. People who haven't answered won't be in the numbers."}
           </p>
         </div>
