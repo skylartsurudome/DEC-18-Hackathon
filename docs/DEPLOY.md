@@ -113,3 +113,8 @@ has not been tested (no Docker daemon was available).
 - **Weather:** keep `ATLAS_OFFLINE=1` until a commercial weather source is chosen; options then say there's no
   forecast instead of guessing.
 - **Backups:** check what your Supabase plan backs up, and how often.
+- **Changing tables later:** `python -m jump_api.db init` only creates missing tables; it never changes existing
+  ones. Before the first change to a table after launch, add a migration tool (Alembic works with SQLAlchemy)
+  instead of editing the database by hand.
+- **Keeping data:** a plan stays until its organizer deletes it. If Jump should delete old plans on its own (say, a
+  year after the trip), build that and say so on `/privacy` first.
