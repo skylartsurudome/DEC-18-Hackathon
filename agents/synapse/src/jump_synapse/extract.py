@@ -258,10 +258,17 @@ _SYSTEM = (
 )
 
 
+MAX_LLM_MESSAGES = 300   # the model reads at most this many, the most recent; the keyword lexicon reads them all
+
+
 def _llm_pass(ex: Extraction, messages: list[GroupChatMessage]) -> None:
     llm = get_llm()
     if llm.is_mock or not messages:
         return
+    if len(messages) > MAX_LLM_MESSAGES:   # a long paste must not mean an unbounded number of model calls
+        ex.notes.append(f"The language model read the most recent {MAX_LLM_MESSAGES} of {len(messages)} messages; "
+                        "keywords were read in all of them.")
+        messages = sorted(messages, key=lambda m: m.sent_at)[-MAX_LLM_MESSAGES:]
     keys = ", ".join(lx.COMPONENT_KEYS + ["low_cost", "early_start"])
     by_id = {m.message_id: m for m in messages}
     existing = {(s.source_id, s.option) for s in ex.signals if s.kind == "explicit"}

@@ -51,10 +51,17 @@ Skylar's accounts and explicit go-ahead.
    | `JUMP_MEDIA_BUCKET` | `memories` |
    | `JUMP_DATA_DIR` | `/tmp/jump-data` (the only writable folder; holds the demos' scratch state) |
    | `ATLAS_OFFLINE` | `1` (the free Open-Meteo API is non-commercial) |
-   | `ANTHROPIC_API_KEY` | optional: turns on reading pasted chats (the privacy page already describes this) |
+   | `ANTHROPIC_API_KEY` | optional, see below |
 
    Don't set `JUMP_API_URL` (the binding injects it), `JUMP_RATE_LIMITS` (local development only) or
    `JUMP_RECAP_VISION` (it would send photos to an AI service, which the privacy page says never happens).
+
+   **The language model is off by default.** Pasted chats are always read by Jump's keyword reader; an Anthropic
+   key adds a language model that also catches slang and context. The deployment doesn't install the `anthropic`
+   package, so the key alone does nothing (Jump logs that it fell back and carries on). To turn it on, add
+   `"anthropic>=2.0"` to `dependencies` in `pyproject.toml`, set `ANTHROPIC_API_KEY`, and redeploy. The model reads
+   at most the latest 300 messages of each paste, in batches of 40, so one paste costs at most 8 model calls; set a
+   spending limit on the Anthropic account as well. The privacy page already describes what is sent.
 
 ## Each release
 
