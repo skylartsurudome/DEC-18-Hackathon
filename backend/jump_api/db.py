@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Iterator, Optional
 
-from fastapi import Request
+from fastapi import Depends, Request
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import NullPool, StaticPool
@@ -54,7 +54,9 @@ def session_factory(engine: Engine) -> sessionmaker:
 
 
 def get_session(request: Request) -> Iterator[Session]:
-    """FastAPI dependency: one session per request (bound to this app's engine); commit on success, roll back on error."""
+    """FastAPI dependency: one session per request (bound to this app's engine); commit on success, roll back on error.
+    Always use it as ``SessionDep``: the commit then happens before the response is sent, so a request never reports
+    success for changes that weren't saved."""
     session = request.app.state.sessions()
     try:
         yield session
@@ -64,6 +66,9 @@ def get_session(request: Request) -> Iterator[Session]:
         raise
     finally:
         session.close()
+
+
+SessionDep = Depends(get_session, scope="function")
 
 
 if __name__ == "__main__":

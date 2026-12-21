@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Reques
 from sqlalchemy.orm import Session
 
 from . import recap as recap_mod
-from .db import get_session
+from .db import SessionDep
 from .media import (MAX_PHOTO_BYTES, LocalMediaStore, MediaError, MediaStore, check_key, clean_photo,
                     content_type_for, media_key)
 from .models import Memory, Participant, Plan, new_id
@@ -31,7 +31,7 @@ def delete_media(store: MediaStore, memories: list[Memory]) -> None:
 
 @router.post("/plans/{plan_id}/memories", status_code=201)
 def add_memory(plan: Plan = Depends(get_plan), me: Participant = Depends(require_participant),
-               store: MediaStore = Depends(get_media), session: Session = Depends(get_session),
+               store: MediaStore = Depends(get_media), session: Session = SessionDep,
                file: Optional[UploadFile] = File(None), text: Optional[str] = Form(None)) -> dict:
     """One photo (JPEG, PNG or WebP, up to 10 MB; its GPS location is removed) or one favorite message."""
     if not plan.proposal:

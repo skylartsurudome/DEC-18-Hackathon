@@ -9,7 +9,7 @@ import secrets
 from datetime import date, datetime, timezone
 from typing import Any, Optional
 
-from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, String
+from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -68,6 +68,7 @@ class Plan(Base):
     activities: Mapped[list["Activity"]] = relationship(cascade="all, delete-orphan", order_by="Activity.created_at")
     rentals: Mapped[list["Rental"]] = relationship(cascade="all, delete-orphan", order_by="Rental.created_at")
     memories: Mapped[list["Memory"]] = relationship(cascade="all, delete-orphan", order_by="Memory.created_at")
+    rsvps: Mapped[list["Rsvp"]] = relationship(cascade="all, delete-orphan", order_by="Rsvp.id")
 
 
 class Participant(Base):
@@ -142,6 +143,23 @@ class Memory(Base):
     media_key: Mapped[Optional[str]] = mapped_column(String(200))
     content_type: Mapped[Optional[str]] = mapped_column(String(40))
     created_at: Mapped[datetime] = _created()
+
+
+class Rsvp(Base):
+    """One person's answer to the chosen option. A row per person (not a list inside the event), so answers that
+    arrive at the same moment can't overwrite each other."""
+    __tablename__ = "rsvps"
+    __table_args__ = (UniqueConstraint("plan_id", "participant_id", name="uq_rsvps_plan_person"),)
+    # Deleting a person already removes their answer in the database (ON DELETE CASCADE); that's expected.
+    __mapper_args__ = {"confirm_deleted_rows": False}
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    plan_id: Mapped[str] = _plan_fk()
+    participant_id: Mapped[str] = mapped_column(String(32), ForeignKey("participants.id", ondelete="CASCADE"),
+                                                index=True)
+    event_id: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(8))
+    responded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
 
 class RateEvent(Base):

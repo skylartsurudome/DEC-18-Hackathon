@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from jump_shared.contracts import SynapseInput
 
 from . import events, orchestrate
-from .db import get_session
+from .db import SessionDep
 from .media import MediaStore
 from .memories import delete_media, get_media
 from .models import Activity, Participant, Place, Plan, Rental
@@ -70,7 +70,7 @@ def interests() -> list[dict]:
 
 
 @router.post("/plans", status_code=201)
-def create_plan(body: CreatePlan, session: Session = Depends(get_session)) -> dict:
+def create_plan(body: CreatePlan, session: Session = SessionDep) -> dict:
     plan = Plan(title=body.idea.strip()[:120], idea=body.idea.strip(), origin=body.origin, date_start=body.date_start,
                 date_end=body.date_end, nights_min=body.nights_min, nights_max=body.nights_max, tz=body.tz,
                 chat_suggestions=chat_suggestions(body.chat_text) if body.chat_text else {})
@@ -89,7 +89,7 @@ def get_plan_view(plan: Plan = Depends(get_plan),
 
 
 @router.post("/plans/{plan_id}/join", status_code=201)
-def join_plan(body: JoinPlan, plan: Plan = Depends(get_plan), session: Session = Depends(get_session)) -> dict:
+def join_plan(body: JoinPlan, plan: Plan = Depends(get_plan), session: Session = SessionDep) -> dict:
     if len(plan.participants) >= MAX_PEOPLE:
         raise HTTPException(409, f"This plan is full ({MAX_PEOPLE} people).")
     token = new_token()
@@ -139,7 +139,7 @@ def _add(plan: Plan, kind: str, item) -> None:
 
 @router.post("/plans/{plan_id}/places", status_code=201)
 def add_place(body: NewPlace, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
-              session: Session = Depends(get_session)) -> dict:
+              session: Session = SessionDep) -> dict:
     place = Place(**body.model_dump())
     _add(plan, "places", place)
     session.flush()
@@ -148,7 +148,7 @@ def add_place(body: NewPlace, plan: Plan = Depends(get_plan), _: Participant = D
 
 @router.post("/plans/{plan_id}/activities", status_code=201)
 def add_activity(body: NewActivity, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
-                 session: Session = Depends(get_session)) -> dict:
+                 session: Session = SessionDep) -> dict:
     activity = Activity(**body.model_dump())
     _add(plan, "activities", activity)
     session.flush()
@@ -157,7 +157,7 @@ def add_activity(body: NewActivity, plan: Plan = Depends(get_plan), _: Participa
 
 @router.post("/plans/{plan_id}/rentals", status_code=201)
 def add_rental(body: NewRental, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
-               session: Session = Depends(get_session)) -> dict:
+               session: Session = SessionDep) -> dict:
     rental = Rental(**body.model_dump())
     _add(plan, "rentals", rental)
     session.flush()
@@ -166,7 +166,7 @@ def add_rental(body: NewRental, plan: Plan = Depends(get_plan), _: Participant =
 
 @router.delete("/plans/{plan_id}", status_code=204)
 def delete_plan(plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
-                session: Session = Depends(get_session), store: MediaStore = Depends(get_media)) -> Response:
+                session: Session = SessionDep, store: MediaStore = Depends(get_media)) -> Response:
     """Delete the plan and everything in it: people, answers, places, options, the event, photos and the recap."""
     delete_media(store, list(plan.memories))
     session.delete(plan)
@@ -175,7 +175,7 @@ def delete_plan(plan: Plan = Depends(get_plan), _: Participant = Depends(require
 
 @router.delete("/plans/{plan_id}/participants/{participant_id}", status_code=204)
 def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
-                       me: Participant = Depends(require_organizer), session: Session = Depends(get_session),
+                       me: Participant = Depends(require_organizer), session: Session = SessionDep,
                        store: MediaStore = Depends(get_media)):
     """For removing a stale duplicate (someone who joined again on a new phone). Their answers go with them."""
     person = session.get(Participant, participant_id)
@@ -209,7 +209,7 @@ def _remove_person(plan: Plan, person: Participant, store: MediaStore) -> None:
 
 @router.delete("/plans/{plan_id}/{kind}/{item_id}", status_code=204)
 def delete_item(kind: str, item_id: str, plan: Plan = Depends(get_plan), _: Participant = Depends(require_organizer),
-                session: Session = Depends(get_session)):
+                session: Session = SessionDep):
     model = ITEMS.get(kind)
     item = session.get(model, item_id) if model is not None else None
     if item is None or item.plan_id != plan.id:

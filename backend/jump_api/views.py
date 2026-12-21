@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from .events import event_view
+from .events import current, event_view
 from .models import Activity, Participant, Place, Plan, Rental
 from .schemas import INTEREST_KEYS
 
@@ -76,7 +76,8 @@ def options_view(plan: Plan) -> Optional[dict[str, Any]]:
 def plan_view(plan: Plan, viewer: Optional[Participant]) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": plan.id, "title": plan.title, "idea": plan.idea, "date_start": plan.date_start.isoformat(),
-        "date_end": plan.date_end.isoformat(), "status": plan.status,
+        "date_end": plan.date_end.isoformat(),
+        "status": current(plan).status if plan.proposal and plan.status in ("proposed", "confirmed") else plan.status,
         "participants": [{"id": p.id, "name": p.name, "role": p.role, "answered": p.answered_at is not None}
                          for p in plan.participants],
     }

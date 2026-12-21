@@ -7,11 +7,11 @@ import hmac
 import secrets
 from typing import Optional
 
-from fastapi import Depends, Header, HTTPException
+from fastapi import Depends, Header, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .db import get_session
+from .db import SessionDep
 from .models import Participant, Plan, new_id  # noqa: F401  (new_id re-exported: security.new_id)
 
 
@@ -23,8 +23,12 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def get_plan(plan_id: str, session: Session = Depends(get_session)) -> Plan:
-    plan = session.get(Plan, plan_id)
+WRITES = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+def get_plan(plan_id: str, request: Request, session: Session = SessionDep) -> Plan:
+    # Writes lock the plan's row (Postgres; SQLite has no row locks), so changes to one plan happen one at a time.
+    plan = session.get(Plan, plan_id, with_for_update=request.method in WRITES or None)
     if plan is None:
         raise HTTPException(404, "This plan doesn't exist (or was deleted).")
     return plan
@@ -39,13 +43,13 @@ def _lookup(session: Session, token: Optional[str]) -> Optional[Participant]:
 
 
 def current_participant(plan: Plan = Depends(get_plan), x_jump_token: Optional[str] = Header(None),
-                        session: Session = Depends(get_session)) -> Optional[Participant]:
+                        session: Session = SessionDep) -> Optional[Participant]:
     p = _lookup(session, x_jump_token)
     return p if p is not None and p.plan_id == plan.id else None
 
 
 def require_participant(plan: Plan = Depends(get_plan), x_jump_token: Optional[str] = Header(None),
-                        session: Session = Depends(get_session)) -> Participant:
+                        session: Session = SessionDep) -> Participant:
     p = _lookup(session, x_jump_token)
     if p is None:
         raise HTTPException(401, "Join this plan first (your device has no valid token for it).")

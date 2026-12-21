@@ -1,6 +1,8 @@
 """The chosen option as an event: RSVPs, shared costs re-split among the people who are in, a calendar invite.
 
-The event is Atlas's EventProposal stored on the plan. Nothing here books or pays for anything.
+The chosen option is Atlas's EventProposal, stored on the plan when the organizer sends it. Each person's answer is
+its own row (``Rsvp``), so answers that arrive at the same moment are all kept; the event's counts and status are
+always worked out from those rows. Nothing here books or pays for anything.
 """
 
 from __future__ import annotations
@@ -10,7 +12,7 @@ from typing import Any, Optional
 
 from jump_shared.contracts import RSVP, AtlasPlan, EventProposal, ExpenseBreakdown, to_payload
 
-from .models import Participant, Plan
+from .models import Participant, Plan, Rsvp, utcnow
 
 LATE_JOINER = "Ask the organizer to re-run the plan to include you."
 PRICE_NOTE = "estimated from the prices entered for this plan"
@@ -24,19 +26,17 @@ def _names(plan: Plan) -> dict[str, str]:
     return {p.id: p.name for p in plan.participants}
 
 
-def _proposal(plan: Plan) -> EventProposal:
-    return EventProposal.model_validate(plan.proposal)
-
-
-def _store(plan: Plan, q: EventProposal) -> None:
-    """Save the event with honest counts: confirmed once enough people are in, back to proposed when not."""
+def current(plan: Plan) -> EventProposal:
+    """The chosen option with everyone's current answers (from the rows), honest counts and status."""
     from jump_atlas import commit
+    p = EventProposal.model_validate(plan.proposal)
+    rows = {r.participant_id: r for r in plan.rsvps if r.event_id == p.event_id}
+    rsvps = [RSVP(event_id=p.event_id, user_id=u, status=rows[u].status if u in rows else "pending",
+                  responded_at=rows[u].responded_at if u in rows else None) for u in p.selected.candidate.participants]
+    q = p.model_copy(update={"rsvps": rsvps})
     g = commit.going(q)
-    status = "confirmed" if len(g) >= q.min_participants else "proposed"
-    q = q.model_copy(update={"committed_count": len(g), "price_per_person_estimate": commit.current_price(q),
-                             "status": status})
-    plan.proposal = to_payload(q)
-    plan.status = status
+    return q.model_copy(update={"committed_count": len(g), "price_per_person_estimate": commit.current_price(q),
+                                "status": "confirmed" if len(g) >= q.min_participants else "proposed"})
 
 
 def choose(plan: Plan, label: str) -> None:
@@ -47,7 +47,11 @@ def choose(plan: Plan, label: str) -> None:
     atlas_plan = AtlasPlan.model_validate(stored)
     if label not in {r.label for r in atlas_plan.recommendations}:
         raise EventBlocked("That option isn't in your current options.")
-    _store(plan, commit.propose(atlas_plan, label, group_id=f"grp_{plan.id}"))
+    proposal = commit.propose(atlas_plan, label, group_id=f"grp_{plan.id}")
+    plan.proposal = to_payload(proposal)
+    for r in [r for r in plan.rsvps if r.event_id != proposal.event_id]:   # answers to another option don't carry over
+        plan.rsvps.remove(r)
+    plan.status = current(plan).status
 
 
 def rsvp(plan: Plan, person: Participant, status: str) -> str:
@@ -55,20 +59,25 @@ def rsvp(plan: Plan, person: Participant, status: str) -> str:
     from jump_atlas import commit
     if not plan.proposal:
         raise EventBlocked("No option has been chosen yet.")
-    p = _proposal(plan)
+    p = current(plan)
     if person.id not in p.selected.candidate.participants:
         raise EventBlocked(LATE_JOINER)
-    q, change = commit.apply_rsvp(p, RSVP(event_id=p.event_id, user_id=person.id, status=status), names=_names(plan))
-    _store(plan, q)
+    _, change = commit.apply_rsvp(p, RSVP(event_id=p.event_id, user_id=person.id, status=status), names=_names(plan))
+    row = next((r for r in plan.rsvps if r.participant_id == person.id), None)
+    if row is None:
+        plan.rsvps.append(Rsvp(participant_id=person.id, event_id=p.event_id, status=status))
+    else:
+        row.event_id, row.status, row.responded_at = p.event_id, status, utcnow()
+    plan.status = current(plan).status
     return change["message"]
 
 
 def drop_person(plan: Plan, participant_id: str) -> None:
-    """Someone was removed from the plan: their RSVP leaves the event and the costs re-split."""
-    if not plan.proposal:
-        return
-    p = _proposal(plan)
-    _store(plan, p.model_copy(update={"rsvps": [r for r in p.rsvps if r.user_id != participant_id]}))
+    """Someone left or was removed: their answer leaves the event, and the costs re-split."""
+    for r in [r for r in plan.rsvps if r.participant_id == participant_id]:
+        plan.rsvps.remove(r)
+    if plan.proposal:
+        plan.status = current(plan).status
 
 
 def _share(base: ExpenseBreakdown, going: list[str], viewer: str) -> tuple[Optional[float], dict[str, float]]:
@@ -89,7 +98,7 @@ def event_view(plan: Plan, viewer: Participant) -> Optional[dict[str, Any]]:
     from jump_atlas import commit
     if not plan.proposal:
         return None
-    p = _proposal(plan)
+    p = current(plan)
     names = _names(plan)
     g = commit.going(p)
     c = p.selected.candidate
@@ -110,7 +119,7 @@ def calendar(plan: Plan) -> str:
     from jump_atlas import commit
     if not plan.proposal:
         raise EventBlocked("No option has been chosen yet.")
-    p = _proposal(plan)
+    p = current(plan)
     g = commit.going(p)
     base = p.selected.candidate.expenses
     return commit.ics(p, g, commit.resplit(base, g) if g else base, names=_names(plan), price_note=PRICE_NOTE,

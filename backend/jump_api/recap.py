@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from jump_shared.contracts import (
-    ApprovedQuote, EventProposal, ExperienceMemory, GroupChatMessage, GroupMember, MediaContribution, NostalgiaInput,
+    ApprovedQuote, ExperienceMemory, GroupChatMessage, GroupMember, MediaContribution, NostalgiaInput,
     Provenance, SourceRef, to_payload,
 )
 
@@ -61,7 +61,9 @@ def _speaker(text: str, by_name: dict[str, str], default_id: str) -> tuple[str, 
 def build_memory(plan: Plan, memories: list[Memory], files: dict[str, Path]) -> ExperienceMemory:
     """Everything the group contributed about the trip, in Nostalgia's input shape."""
     from jump_atlas import commit
-    p = EventProposal.model_validate(plan.proposal)
+
+    from .events import current
+    p = current(plan)
     c = p.selected.candidate
     gid = f"grp_{plan.id}"
     by_name: dict[str, str] = {}
