@@ -19,7 +19,7 @@ from jump_shared.contracts import AcademicWorkload, CalendarEvent, PersonalSched
 
 from . import privacy
 from .timegrid import (
-    DAY_NAMES, SLOTS_PER_HOUR, Grid, hours, in_daily_range, parse_hhmm, runs, to_slots,
+    DAY_NAMES, SLOTS_PER_HOUR, Grid, hours, in_daily_range, parse_hhmm, to_slots,
 )
 from .workload import Estimate, estimate
 

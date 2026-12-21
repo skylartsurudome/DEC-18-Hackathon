@@ -200,7 +200,7 @@ class RunContext:
                     opts.append(Transport(f"own+{r['rid']}", f"{label} + {r['name']}", [*fleet, r]))
                 for tr in t["transit"][:1]:
                     over = n - seats
-                    opts.append(Transport(f"own+transit", f"{label} + {tr['name']} for {over}",
+                    opts.append(Transport("own+transit", f"{label} + {tr['name']} for {over}",
                                           fleet, transit=tr, transit_riders=over))
         return opts
 
