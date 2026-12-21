@@ -118,8 +118,40 @@ def test_unknown_weather_has_no_storm_odds():
             assert "No forecast" in w.summary and "%" not in w.summary
 
 
-def test_tahoe_demo_unchanged():
+def test_tahoe_demo_still_plans():
     plan = core.run(core.demo_input())
-    assert [r.label for r in plan.recommendations] == ["best_overall", "best_value", "most_memorable"]
+    labels = [r.label for r in plan.recommendations]
+    assert labels[:2] == ["best_overall", "best_value"]
+    if "most_memorable" not in labels:   # only when Best Overall is itself the most memorable option
+        assert any("already the most memorable" in n for n in plan.provenance.notes)
     assert plan.simulation.generated >= 1000
     assert any(i.category == "fuel" for i in plan.recommendations[0].candidate.expenses.items)
+
+
+def _group_input(people, catalog):
+    brief = core._demo_brief().model_copy(update={
+        "participants": people, "hard_constraints": [],
+        "member_preferences": [MemberPreferenceSummary(user_id=u, weights={"hiking": 1.0}) for u in people],
+        "budget": BudgetBounds(per_person_hard_max=2000, per_member_hard_max={u: 2000 for u in people}),
+        "duration": DurationSpec(min_nights=1, max_nights=1)})
+    base = real_input()
+    return AtlasInput(brief=brief, schedule=base.schedule.model_copy(update={"windows": [
+        w.model_copy(update={"participants_available": people}) for w in base.schedule.windows]}),
+        options_catalog=catalog, names={u: f"Friend {i}" for i, u in enumerate(people)}, hide_budgets=True)
+
+
+def test_two_friends_cars_can_carry_the_group():
+    people = [f"p_{i}" for i in range(8)]
+    cars = [{"owner": "p_0", "name": "Friend 0's car", "seats": 5, "mpg": 28, "mpg_estimated": True},
+            {"owner": "p_1", "name": "Friend 1's car", "seats": 5, "mpg": 28, "mpg_estimated": True}]
+    catalog = {**CATALOG, "accommodations": [
+        {"listing_id": "pl_big", "name": "Big House", "price_per_night": 400, "capacity": 10,
+         "drive_minutes_from_origin": 120, "one_way_miles": 100}],
+        "transport": {"owned_vehicles": cars, "rentals": [], "gas_price_per_gallon": 4.0}}
+    plan = core.run(_group_input(people, catalog))
+    assert plan.recommendations, "two 5-seat cars carry 8 people without a rental"
+    tr = plan.recommendations[0].candidate.transport
+    assert tr.mode == "multi_car" and set(tr.drivers) == {"p_0", "p_1"}
+    gas = [i for i in plan.recommendations[0].candidate.expenses.items if i.category == "fuel"]
+    assert gas and gas[0].total == round(2 * (200 / 28 * 4.0), 2)   # both cars burn gas, round trip
+    assert "estimated" in gas[0].label and "28 mpg" in gas[0].label

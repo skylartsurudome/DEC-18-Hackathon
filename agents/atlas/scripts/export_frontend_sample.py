@@ -3,7 +3,7 @@
 
     python agents/atlas/scripts/export_frontend_sample.py
 
-Writes frontend/src/app/atlas/recorded-run.json: the plan (without the 11k-row scores list), compact scatter
+Writes frontend/src/app/demo/atlas/recorded-run.json: the plan (without the 11k-row scores list), compact scatter
 points from the same run, and an EventProposal for the event card. Nothing here is invented.
 """
 

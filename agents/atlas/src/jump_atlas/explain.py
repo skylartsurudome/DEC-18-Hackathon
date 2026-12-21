@@ -106,12 +106,12 @@ def fact_for(res: SearchResult, rec: Record, dim: str, alt: Record) -> Fact | No
         why = REASON_TEXT.get(alt.reason, alt.reason.replace("_", " "))
         if alt.reason == "departs_before_availability":
             t = fmt_time(alt.skeleton.window.start)
-            return Fact(dim, f"{a_lbl[0].upper() + a_lbl[1:]} isn't possible: the availability window opens at {t}.",
-                        [a_lbl, t], 1.2)
+            return Fact(dim, f"{a_lbl[0].upper() + a_lbl[1:]} isn't possible: the trip window opens at {t}.",
+                        [a_lbl, t], 0.35)   # an edge of the search grid: only worth saying when nothing else is
         if alt.reason == "returns_after_window":
             t = fmt_time(alt.skeleton.window.end)
-            return Fact(dim, f"{a_lbl[0].upper() + a_lbl[1:]} isn't possible: everyone needs to leave by {t}.",
-                        [a_lbl, t], 1.0)
+            return Fact(dim, f"{a_lbl[0].upper() + a_lbl[1:]} isn't possible: the trip window ends at {t}.",
+                        [a_lbl, t], 0.3)
         if alt.reason == "not_enough_ski_days":
             n = len(rec.skeleton.ski_days)
             return Fact(dim, f"{a_lbl.capitalize()} doesn't fit: only {n} day{'s' * (n != 1)} in this window "
@@ -142,13 +142,16 @@ def fact_for(res: SearchResult, rec: Record, dim: str, alt: Record) -> Fact | No
     elif dim == "window":
         n0, n1 = rec.skeleton.nights, alt.skeleton.nights
         p0, p1 = len(rec.skeleton.people), len(alt.skeleton.people)
-        extra = f"; {n1} night{'s' * (n1 != 1)} instead of {n0}"
-        ev = [str(n0), str(n1)]
+        if n0 != n1:
+            extra = f"; {n1} night{'s' * (n1 != 1)} instead of {n0}"
+            ev = [str(n0), str(n1)]
         if p0 != p1:
             extra += f", {p1} of {len(res.ctx.brief.participants)} can come"
             ev += [str(p1), str(len(res.ctx.brief.participants))]
     elif dim == "transport" and alt.skeleton.transit_riders:
         extra = f"; {', '.join(names[u] for u in alt.skeleton.transit_riders)} would ride transit separately"
+    if abs(d_cost) < 0.5 and pct(s0) == pct(s1) and not extra:
+        return None   # no difference worth reading
     text = f"{a_lbl[0].upper() + a_lbl[1:]} instead of {c_lbl}: {cost_txt}, {sat_txt}{extra}."
     weight = abs(d_cost) / 25 + abs(s1 - s0) / 0.03 + (0.3 if ev else 0)
     return Fact(dim, text, vals + ev, weight)

@@ -87,10 +87,18 @@ def _risks(res: SearchResult, rec: Record) -> tuple[list[str], list[str]]:
         sens = [a["name"] for lst in d["member_acts"].values() for a in lst if a.get("weather_sensitive")]
         if day in d["ski_dates"] or sens:
             risks.append(f"{day:%a %b %-d}: storm odds {ctx.weather.p_storm(day):.0%}.")
-    if d["ski_dates"] or any(a.get("weather_sensitive") for lst in d["member_acts"].values() for a in lst):
-        backups.append("Storm day backup: sledding + cabin night (no extra cost); photo walk moves to the clearer day.")
+    outdoor = sorted({a["name"] for lst in d["member_acts"].values() for a in lst if a.get("weather_sensitive")})
+    if d["ski_dates"] or outdoor:
+        if any(p.plan_id == "cozy" for p in ctx.plans):
+            backups.append("Storm day backup: sledding + cabin night (no extra cost); photo walk moves to the "
+                           "clearer day.")
+        else:
+            backups.append(f"If the weather turns, move {', '.join(outdoor) or 'outdoor plans'} to another day or "
+                           "swap in something indoors.")
     if rec.mc:
-        risks.append(f"Simulated {rec.mc['draws']} weather/traffic scenarios: average satisfaction "
+        forecast = any(ctx.weather.get(day) for day in sk.trip_days)
+        what = "weather/traffic scenarios" if forecast else "traffic scenarios (no weather forecast for these dates yet)"
+        risks.append(f"Simulated {rec.mc['draws']} {what}: average satisfaction "
                      f"{rec.mc['mean_sat']:.0%}, worst case {rec.mc['worst_sat']:.0%}.")
     margins = sorted((ctx.cons.cap(u) - s, u) for u, s in rec.ev.per_member.items() if ctx.cons.cap(u) is not None)
     if margins and margins[0][0] < 15 and not ctx.inp.hide_budgets:
@@ -101,7 +109,7 @@ def _risks(res: SearchResult, rec: Record) -> tuple[list[str], list[str]]:
     if not ctx.inp.hide_budgets:   # with private budgets, who skipped what for money stays private
         for u, acts in d["dropped"].items():
             risks.append(f"{ctx.names[u]} skips {', '.join(acts)} to stay under their cap.")
-    backups.append("If someone cancels, Atlas re-runs with the new group and shows the re-split costs.")
+    backups.append("If someone cancels, Jump re-runs the plan with the new group and re-splits the costs.")
     return risks, backups
 
 

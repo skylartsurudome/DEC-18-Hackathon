@@ -49,16 +49,24 @@ def pick(res: SearchResult) -> tuple[list[tuple[str, Record]], list[str]]:
         return None
 
     used_lodging = {best.key[3]}
+    best_avg = best.ev.total / len(best.ev.per_member)
+    # Best Value has to actually cost less than Best Overall; Most Memorable has to be more memorable.
     value = search("Best Value",
-                   lambda r, d: r.key[3] not in used_lodging and distance(r, best) >= d,
+                   lambda r, d: r.key[3] not in used_lodging and distance(r, best) >= d
+                   and r.ev.total / len(r.ev.per_member) < best_avg - 0.5,
                    VALUE_SAT_STEPS, key=lambda r: (r.ev.components["value_raw"], r.total, r.cid))
     if value:
         picks.append(("best_value", value))
         used_lodging.add(value.key[3])
+    elif not any(r.key[3] not in used_lodging and r.ev.total / len(r.ev.per_member) < best_avg - 0.5 for r in feas):
+        notes[-1] = "Best Value: nothing at another place costs less than Best Overall; slot left empty."
     others = [p for _, p in picks]
     memorable = search("Most Memorable",
-                       lambda r, d: r.key[3] not in used_lodging and all(distance(r, o) >= d for o in others),
+                       lambda r, d: r.key[3] not in used_lodging and all(distance(r, o) >= d for o in others)
+                       and r.ev.memorability > best.ev.memorability,
                        MEMORABLE_SAT_STEPS, key=lambda r: (r.ev.memorability, r.total, r.cid))
     if memorable:
         picks.append(("most_memorable", memorable))
+    elif not any(r.key[3] not in used_lodging and r.ev.memorability > best.ev.memorability for r in feas):
+        notes[-1] = "Most Memorable: Best Overall is already the most memorable option; slot left empty."
     return picks, notes

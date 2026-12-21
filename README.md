@@ -47,8 +47,9 @@ schedules that conflict. Then someone sends:
 2. **Ordinal** works out when everyone is *genuinely* free, including invisible workload like an exam the day
    after a seemingly empty Sunday. Personal agents negotiate a window without revealing private details.
 3. **Atlas** generates and evaluates hundreds of real trip configurations (dates, lodging, transport, resorts,
-   food, activities), rejects the ones that break hard constraints, and returns three distinct options:
-   **Best Overall**, **Best Value**, **Most Memorable**, each with computed trade-offs.
+   food, activities), rejects the ones that break hard constraints, and returns up to three distinct options:
+   **Best Overall**, **Best Value** (costs less) and **Most Memorable** (more memorable), each with computed
+   trade-offs. A label only appears when an option actually earns it.
 4. Jump shows a beautiful **event card**:
 
 ```

@@ -175,25 +175,33 @@ class RunContext:
         t = self.cat["transport"]
         n = len(self.brief.participants)
         owned = [dict(name=v["name"], seats=int(v["seats"]), mpg=float(v["mpg"]), price_per_day=0.0, owned=True,
-                      owner=v.get("owner")) for v in t["owned_vehicles"]]
+                      owner=v.get("owner"), mpg_estimated=bool(v.get("mpg_estimated"))) for v in t["owned_vehicles"]]
         rentals = [dict(name=r["name"], seats=int(r["seats"]), mpg=float(r["mpg"]),
-                        price_per_day=float(r["price_per_day"]), owned=False, rid=r["id"]) for r in t["rentals"]]
+                        price_per_day=float(r["price_per_day"]), owned=False, rid=r["id"],
+                        mpg_estimated=bool(r.get("mpg_estimated"))) for r in t["rentals"]]
         opts: list[Transport] = []
         for r in sorted(rentals, key=lambda r: -r["seats"]):
             opts.append(Transport(f"rent:{r['rid']}", r["name"], [r]))
         if owned:
-            own = owned[0]
-            if own["seats"] >= n:
-                opts.append(Transport("own", own["name"], [own]))
+            # The group's own cars, biggest first, until everyone has a seat (or the cars run out).
+            fleet, seats = [], 0
+            for v in sorted(owned, key=lambda v: -v["seats"]):
+                fleet.append(v)
+                seats += v["seats"]
+                if seats >= n:
+                    break
+            label = " + ".join(v["name"] for v in fleet)
+            if seats >= n:
+                opts.append(Transport("own" if len(fleet) == 1 else f"own{len(fleet)}", label, fleet))
             else:
-                fits = [r for r in rentals if own["seats"] + r["seats"] >= n]
+                fits = [r for r in rentals if seats + r["seats"] >= n]
                 if fits:  # cheapest rental that covers the overflow
                     r = min(fits, key=lambda r: (r["price_per_day"], r["rid"]))
-                    opts.append(Transport(f"own+{r['rid']}", f"{own['name']} + {r['name']}", [own, r]))
+                    opts.append(Transport(f"own+{r['rid']}", f"{label} + {r['name']}", [*fleet, r]))
                 for tr in t["transit"][:1]:
-                    over = n - own["seats"]
-                    opts.append(Transport(f"own+transit", f"{own['name']} + {tr['name']} for {over}",
-                                          [own], transit=tr, transit_riders=over))
+                    over = n - seats
+                    opts.append(Transport(f"own+transit", f"{label} + {tr['name']} for {over}",
+                                          fleet, transit=tr, transit_riders=over))
         return opts
 
     # day plans ----------------------------------------------------------------------------------------
@@ -300,11 +308,15 @@ def lodging_features(acc: dict) -> tuple[float, float, bool]:
     return max(0.0, min(1.0, cozy)), view, bool({"hot_tub", "fireplace"} & f)
 
 
-def day_bounds(sk: "Skeleton", d: date) -> tuple[datetime, datetime]:
-    """When people are free at the destination on day d (arrival -> 9 PM; 6 AM -> 30 min before leaving)."""
+EVENING_START, EVENING_END = time(18, 30), time(23, 0)
+
+
+def day_bounds(sk: "Skeleton", d: date, late: bool = False) -> tuple[datetime, datetime]:
+    """When people are free at the destination on day d (arrival -> 9 PM, or 11 PM for evening plans;
+    6 AM -> 30 min before leaving)."""
     tz = sk.depart.tzinfo
     start = datetime.combine(d, time(6, 0), tz)
-    end = datetime.combine(d, time(21, 0), tz)
+    end = datetime.combine(d, EVENING_END if late else time(21, 0), tz)
     if d == sk.trip_days[0]:
         start = max(start, sk.arrival)
     if d == sk.trip_days[-1]:
@@ -312,29 +324,38 @@ def day_bounds(sk: "Skeleton", d: date) -> tuple[datetime, datetime]:
     return start, end
 
 
+def is_evening(a: dict) -> bool:
+    return a.get("time_of_day") == "evening"
+
+
+def daylight_end(d: date) -> time:
+    """Rough end of usable daylight for outdoor plans, by season (winter ~5 PM, spring/fall ~7 PM, summer ~8 PM)."""
+    return time(17, 0) if d.month in (11, 12, 1, 2) else time(19, 0) if d.month in (3, 4, 9, 10) else time(20, 0)
+
+
 def activity_window(a: dict, d: date, tz, earliest: Optional[datetime] = None) -> tuple[datetime, datetime]:
-    """Planned time of an activity on day d: fixed start (sunrise), sunset at 4 PM, else from 10 AM."""
+    """Planned time of an activity on day d: fixed start (sunrise), sunset at 4 PM, evening plans from 6:30 PM,
+    else from 10 AM."""
     if a.get("starts"):
         h, m = (int(x) for x in a["starts"].split(":"))
         s = datetime.combine(d, time(h, m), tz)
     elif "sunset" in a.get("tags", []):
         s = datetime.combine(d, time(16, 0), tz)
     else:
-        s = datetime.combine(d, time(10, 0), tz)
+        s = datetime.combine(d, EVENING_START if is_evening(a) else time(10, 0), tz)
         if earliest and earliest > s:
             s = earliest + timedelta(minutes=30)
     return s, s + timedelta(hours=float(a.get("hours", 2)))
 
 
 def fits(sk: "Skeleton", a: dict, d: date) -> bool:
-    lo, hi = day_bounds(sk, d)
-    s, e = activity_window(a, d, sk.depart.tzinfo, lo)
-    return s >= lo and e <= hi
+    """Same rules as ``place`` on an empty day, so a day is only chosen for an activity that can happen on it."""
+    return place(sk, a, d, []) is not None
 
 
 def place(sk: "Skeleton", a: dict, d: date, taken: list[tuple[datetime, datetime]]):
     """Time slot for activity a on day d that fits the day and doesn't overlap ``taken``; None if impossible."""
-    lo, hi = day_bounds(sk, d)
+    lo, hi = day_bounds(sk, d, late=is_evening(a))
     tz = sk.depart.tzinfo
     s, e = activity_window(a, d, tz, lo)
     fixed = bool(a.get("starts")) or "sunset" in a.get("tags", [])
@@ -347,11 +368,26 @@ def place(sk: "Skeleton", a: dict, d: date, taken: list[tuple[datetime, datetime
         s, e = activity_window(a, d, tz, max(t[1] for t in clash))
     else:
         return None
-    if not fixed:  # flexible outdoor activities happen in daylight (January sunset ~5 PM)
-        hi = min(hi, datetime.combine(d, time(17, 0), tz))
+    if not fixed and not is_evening(a) and a.get("daylight", True):   # outdoor plans happen in daylight
+        hi = min(hi, datetime.combine(d, daylight_end(d), tz))
     if s < lo or e > hi:
         return None
     return s, e
+
+
+def anchored_first(a: dict) -> bool:
+    """Fixed-time and evening plans are placed first, so the group shares them; day plans fit around them."""
+    return bool(a.get("starts") or "sunset" in a.get("tags", []) or is_evening(a))
+
+
+def placeable(sk: "Skeleton", acts: list[dict], d: date) -> int:
+    """How many of ``acts`` fit on day d together, placed in the same order ``evaluate`` uses."""
+    taken: list = []
+    for a in sorted(acts, key=lambda a: not anchored_first(a)):
+        slot = place(sk, a, d, taken)
+        if slot is not None:
+            taken.append(slot)
+    return len(taken)
 
 
 def sigmoid_sat(raw: float) -> float:
@@ -509,7 +545,7 @@ def evaluate(ctx: RunContext, sk: Skeleton, ski: tuple, meals: str, plan: DayPla
     weather_sensitive = any(a.get("weather_sensitive") for a in acts)
     pf = (lambda d: photo_factor(ctx, d)) if weather_sensitive else (lambda d: 1.0)
     def day_key(d):
-        return (sum(fits(sk, a, d) for a in acts), pf(d), -d.toordinal())
+        return (placeable(sk, acts, d), pf(d), -d.toordinal())
     plan_day_nonski = max(sk.usable_days, key=day_key) if sk.usable_days else None
     free_for_skiers = [d for d in sk.usable_days if d not in ski_dates]
     plan_day_skiers = max(free_for_skiers, key=day_key) if free_for_skiers else None
@@ -571,8 +607,8 @@ def evaluate(ctx: RunContext, sk: Skeleton, ski: tuple, meals: str, plan: DayPla
                                                  float(a.get("cost_per_person", 0)), a["id"]))
             pday = plan_day_skiers if u in skiers else plan_day_nonski
             taken: list = []
-            # fixed-time activities (sunrise/sunset) are placed before flexible ones
-            for a in sorted(ranked, key=lambda a: not (a.get("starts") or "sunset" in a.get("tags", []))):
+            # fixed-time and evening activities are placed first (shared by the group), flexible ones around them
+            for a in sorted(ranked, key=lambda a: not anchored_first(a)):
                 slot = place(sk, a, pday, taken) if pday is not None else None
                 if slot is None:
                     continue
@@ -723,8 +759,10 @@ def _items(ctx, sk, resort, k, skiers, lift_pp, parking_total, acts, plan, membe
                          f"+ ${float(acc.get('fees', 0)):.0f} fees", sk.lodging_total, ppl)]
     gas = ctx.cat["transport"].get("gas_price_per_gallon")
     if gas is not None:
+        guessed = sorted({f"{c['mpg']:g} mpg" for c in sk.transport.cars if c.get("mpg_estimated")})
+        mileage = f"; mileage estimated at {', '.join(guessed)}" if guessed else ""
         out.append(it("fuel", f"Gas, round trip ({len(sk.transport.cars)} car{'s' * (len(sk.transport.cars) > 1)}, "
-                              f"${float(gas):.2f}/gal)", sk.fuel_total, sk.car_riders))
+                              f"${float(gas):.2f}/gal{mileage})", sk.fuel_total, sk.car_riders))
     if sk.rental_total:
         rented = [c["name"] for c in sk.transport.cars if not c["owned"]]
         out.append(it("transport", f"{', '.join(rented)} x {sk.nights + 1} days", sk.rental_total, sk.car_riders))

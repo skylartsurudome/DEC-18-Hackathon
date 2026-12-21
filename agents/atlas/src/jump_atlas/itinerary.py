@@ -92,11 +92,14 @@ def build_candidate(ctx: RunContext, rec: Record) -> ExperienceCandidate:
     rest = d["restaurant"]
     g_raw = ctx.cat.get("groceries_per_person_per_day")
     g = float(g_raw) if g_raw is not None else 0.0     # unknown grocery budget: no cost shown, never guessed
+    # nights with a dinner plan on the schedule (an evening food activity): no separate "cook dinner" that night
+    dinner_days = {start.date() for placed in d["slots_by_member"].values() for a, start, _ in placed
+                   if a.get("time_of_day") == "evening" and "food" in a.get("tags", [])}
     for i, day in enumerate(sk.trip_days):
         if i > 0:
-            meals.append(MealPlan(meal_id=f"{cid}_bf_{i}", label="Breakfast at the cabin", at=_at(day, "08:00", tz),
+            meals.append(MealPlan(meal_id=f"{cid}_bf_{i}", label=f"Breakfast at {acc['name']}", at=_at(day, "08:00", tz),
                                   style="groceries", cost_per_person=round(g / 3, 2)))
-        if i < len(sk.trip_days) - 1:
+        if i < len(sk.trip_days) - 1 and day not in dinner_days:
             out = rest is not None and (d["meals"] == "restaurants" or (d["meals"] == "mixed" and i == len(sk.trip_days) - 2))
             meals.append(MealPlan(
                 meal_id=f"{cid}_dn_{i}", label=f"Dinner at {rest['name']}" if out else "Cook dinner together",

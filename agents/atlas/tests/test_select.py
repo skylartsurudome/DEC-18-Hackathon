@@ -1,12 +1,16 @@
 from jump_atlas.select import MIN_DISTANCE, distance, pick
 
 
-def test_three_distinct_picks(demo):
+def test_distinct_picks_that_earn_their_labels(demo):
     _, res, plan = demo
-    labels = [r.label for r in plan.recommendations]
-    assert labels == ["best_overall", "best_value", "most_memorable"]
+    by = {r.label: r for r in plan.recommendations}
+    assert list(by)[:2] == ["best_overall", "best_value"]
     lodgings = [r.candidate.accommodation.listing_id for r in plan.recommendations]
-    assert len(set(lodgings)) == 3
+    assert len(set(lodgings)) == len(lodgings)
+    best = by["best_overall"].candidate
+    assert by["best_value"].candidate.expenses.per_person < best.expenses.per_person
+    if "most_memorable" in by:
+        assert by["most_memorable"].candidate.features["memorability"] > best.features["memorability"]
 
 
 def test_best_overall_is_argmax_and_diversity_holds(demo):
