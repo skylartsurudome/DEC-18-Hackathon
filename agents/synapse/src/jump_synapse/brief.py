@@ -6,7 +6,7 @@ Every sentence here is built from computed facts. Nothing is special-cased on fi
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 from typing import Optional
 from zoneinfo import ZoneInfo
 

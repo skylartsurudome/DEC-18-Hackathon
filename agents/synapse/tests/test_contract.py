@@ -4,7 +4,7 @@ import json
 import asyncio
 
 from jump_shared import fixtures as fx
-from jump_shared.contracts import SynapseInput, ExperienceBrief
+from jump_shared.contracts import ExperienceBrief
 from jump_synapse import core
 
 

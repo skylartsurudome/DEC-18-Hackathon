@@ -4,7 +4,7 @@ import json
 import asyncio
 
 from jump_shared import fixtures as fx
-from jump_shared.contracts import OrdinalInput, SchedulingResult
+from jump_shared.contracts import SchedulingResult
 from jump_ordinal import core
 
 

@@ -66,7 +66,6 @@ def test_study_session_hours_and_self_in_list():
 
 
 def test_me_and_friends_counts_requester_and_trims_range():
-    import asyncio
 
     from jump_ordinal import core
     sc, _ = nl.extract("Me and 3 friends want a 2-night cabin trip between Jan 8 and Jan 24. Maya is away Jan 15-18, "

@@ -4,7 +4,7 @@ import json
 import asyncio
 
 from jump_shared import fixtures as fx
-from jump_shared.contracts import AtlasInput, AtlasPlan
+from jump_shared.contracts import AtlasPlan
 from jump_atlas import core
 
 

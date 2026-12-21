@@ -87,7 +87,7 @@ def compute(memory: ExperienceMemory, media: list[MediaContribution], messages: 
     if viewer:
         mine = sum(1 for m in media if m.contributed_by == viewer)
         if mine:
-            add("your_media", "photos & videos you shared", mine, f"count(approved media contributed_by = viewer)", 0.9)
+            add("your_media", "photos & videos you shared", mine, "count(approved media contributed_by = viewer)", 0.9)
         in_it = sum(1 for m in media if viewer in m.tagged_user_ids)
         if in_it:
             add("you_in", "memories you're tagged in", in_it, "count(approved media tagging the viewer)", 0.85)
