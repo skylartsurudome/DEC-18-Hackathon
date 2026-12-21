@@ -2,7 +2,7 @@
 
 // One recommendation at a time, chosen with a three-way switcher (the scatter's winner dots select it too).
 import { useState } from "react";
-import { LABELS, day, dayKey, firstName, money, time } from "./format";
+import { LABELS, day as dayIn, dayKey as dayKeyIn, money, time as timeIn, who } from "./format";
 import type { Ranked } from "./types";
 
 type Props = {
@@ -11,9 +11,22 @@ type Props = {
   onSelect: (l: Ranked["label"]) => void;
   onPropose: (l: Ranked["label"]) => void;
   proposing: boolean;
+  /** Real groups: display names by participant id, the plan's time zone, and whether this viewer may send an
+   * option to the group (the organizer). */
+  names?: Record<string, string>;
+  tz?: string;
+  canPropose?: boolean;
+  whyTitle?: string;
+  /** Plain-language reasons per label, replacing the engine's own wording. */
+  whyText?: Partial<Record<Ranked["label"], string>>;
 };
 
-export default function OptionPanel({ recs, selected, onSelect, onPropose, proposing }: Props) {
+export default function OptionPanel({ recs, selected, onSelect, onPropose, proposing, names, tz, canPropose = true,
+  whyTitle = "Why Atlas picked it", whyText }: Props) {
+  const day = (iso: string) => dayIn(iso, tz);
+  const time = (iso: string) => timeIn(iso, tz);
+  const dayKey = (iso: string) => dayKeyIn(iso, tz);
+  const firstName = (id: string) => who(id, names);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const r = recs.find((x) => x.label === selected) ?? recs[0];
   if (!r) return null;
@@ -44,7 +57,8 @@ export default function OptionPanel({ recs, selected, onSelect, onPropose, propo
               {c.accommodation?.name ?? c.destination.name}
             </h2>
             <p className="mt-2 text-[#8B97A5]">
-              {c.accommodation?.location.name}. Leave {day(c.transport.depart_at)}, {time(c.transport.depart_at)}; head
+              {c.accommodation && c.accommodation.location.name !== c.accommodation.name && `${c.accommodation.location.name}. `}
+              Leave {day(c.transport.depart_at)}, {time(c.transport.depart_at)}; head
               home {day(c.transport.return_at)}, {time(c.transport.return_at)}.
             </p>
           </div>
@@ -63,8 +77,8 @@ export default function OptionPanel({ recs, selected, onSelect, onPropose, propo
             {c.transport.notes.map((n) => <span key={n} className="block text-[#8B97A5]">{n}</span>)}</p>
 
           <div>
-            <h3 className="mb-2 font-semibold">Why Atlas picked it</h3>
-            <p className="mb-3 text-sm text-[#8B97A5] max-w-[70ch]">{r.why_selected}</p>
+            <h3 className="mb-2 font-semibold">{whyTitle}</h3>
+            <p className="mb-3 text-sm text-[#8B97A5] max-w-[70ch]">{whyText?.[r.label] ?? r.why_selected}</p>
             <ul className="space-y-2 text-sm max-w-[70ch]">
               {r.computed_comparisons.map((x) => <li key={x} className="border-l-2 border-[#FF5A36] pl-3">{x}</li>)}
             </ul>
@@ -91,10 +105,10 @@ export default function OptionPanel({ recs, selected, onSelect, onPropose, propo
             </table>
           )}
 
-          <div><button type="button" disabled={proposing} onClick={() => onPropose(r.label)}
+          {canPropose && <div><button type="button" disabled={proposing} onClick={() => onPropose(r.label)}
             className="rounded-full bg-[#FF5A36] px-6 py-3 font-semibold text-[#0D1117] hover:bg-[#ff7350] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             {proposing ? "Sending to the group…" : "Send to the group chat"}
-          </button></div>
+          </button></div>}
         </div>
 
         <div className="space-y-6">
@@ -120,13 +134,19 @@ export default function OptionPanel({ recs, selected, onSelect, onPropose, propo
           </div>
           <div>
             <h3 className="mb-2 font-semibold">Weather</h3>
-            <ul className="space-y-1 text-sm">
-              {r.weather.map((w) => (
-                <li key={w.day} className="flex justify-between gap-3"><span>{day(w.day + "T12:00:00-08:00")}</span>
-                  <span className="text-right text-[#8B97A5]">{w.summary}{w.high_f != null && `, ${Math.round(w.high_f)}°/${Math.round(w.low_f ?? 0)}°F`}</span></li>
-              ))}
-            </ul>
-            <p className="mt-1 text-xs text-[#8B97A5]">{r.weather[0]?.source}</p>
+            {r.weather.every((w) => w.high_f == null && /no forecast/i.test(w.summary)) ? (
+              <p className="text-sm text-[#8B97A5]">No forecast for these dates yet.</p>
+            ) : (
+              <>
+                <ul className="space-y-1 text-sm">
+                  {r.weather.map((w) => (
+                    <li key={w.day} className="flex justify-between gap-3"><span>{day(w.day + "T12:00:00Z")}</span>
+                      <span className="text-right text-[#8B97A5]">{w.summary}{w.high_f != null && `, ${Math.round(w.high_f)}°/${Math.round(w.low_f ?? 0)}°F`}</span></li>
+                  ))}
+                </ul>
+                <p className="mt-1 text-xs text-[#8B97A5]">{r.weather[0]?.source}</p>
+              </>
+            )}
           </div>
           <Details title="Risks and backups" items={[...r.risks, ...r.backup_plans]} />
           <Details title="To book (with your approval)" items={r.reservation_requirements} />

@@ -3,7 +3,7 @@
 // Reusable event card (integration drops this into the consumer flow on "/").
 // Honest bandwagon: committed_count counts real "in" RSVPs; every price is recomputed from the expense items.
 import { useMemo, useState } from "react";
-import { day, firstName, money, resplit, time } from "./format";
+import { day as dayIn, money, resplit, time as timeIn, who } from "./format";
 import type { EventProposal, RSVPStatus } from "./types";
 
 export type EventCardProps = {
@@ -15,13 +15,23 @@ export type EventCardProps = {
   /** Sample data: let the viewer answer for each fictional friend. */
   sample?: boolean;
   busy?: boolean;
+  /** Real groups: the viewer's participant id (they answer only for themselves), display names, the plan's time
+   * zone, and why the viewer can't answer (e.g. they joined after the options were found). */
+  me?: string;
+  names?: Record<string, string>;
+  tz?: string;
+  lockedReason?: string | null;
 };
 
 const STATUS_TEXT: Record<RSVPStatus, string> = { in: "in", maybe: "maybe", out: "can't make it", pending: "hasn't answered" };
 
-export default function EventCard({ proposal, onRsvp, onAddToCalendar, onSuggestChanges, sample, busy }: EventCardProps) {
+export default function EventCard({ proposal, onRsvp, onAddToCalendar, onSuggestChanges, sample, busy, me, names, tz,
+  lockedReason }: EventCardProps) {
+  const day = (iso: string) => dayIn(iso, tz);
+  const time = (iso: string) => timeIn(iso, tz);
+  const firstName = (id: string) => who(id, names);
   const people = proposal.selected.candidate.participants;
-  const [actingAs, setActingAs] = useState(people[0]);
+  const [actingAs, setActingAs] = useState(me ?? people[0]);
   const [message, setMessage] = useState<string | null>(null);
   const [showSplit, setShowSplit] = useState(false);
   const status = useMemo(() => Object.fromEntries(proposal.rsvps.map((r) => [r.user_id, r.status])) as Record<string, RSVPStatus>, [proposal]);
@@ -43,7 +53,7 @@ export default function EventCard({ proposal, onRsvp, onAddToCalendar, onSuggest
       <div className="space-y-5 p-6">
         <header>
           <h2 id="evt-title" className="font-display text-3xl font-[800] leading-none [font-stretch:115%]">{proposal.title}</h2>
-          <p className="mt-2 text-[#8B97A5]">{day(proposal.start)} to {day(c.transport.return_at)}. {proposal.location.name}.</p>
+          <p className="mt-2 text-[#8B97A5]">{day(proposal.start)} to {day(c.transport.return_at)}.{proposal.location.name && proposal.location.name !== proposal.title && ` ${proposal.location.name}.`}</p>
         </header>
 
         <div className="flex items-end justify-between gap-4">
@@ -52,7 +62,8 @@ export default function EventCard({ proposal, onRsvp, onAddToCalendar, onSuggest
               {money(proposal.price_per_person_estimate)}
             </p>
             <p className="text-sm text-[#8B97A5]">
-              {going.length ? `average per person, split among the ${going.length} who are in` : "average per person if everyone comes"}
+              {going.length > 1 ? `average per person, split among the ${going.length} who are in`
+                : going.length === 1 ? "with just 1 person in so far: it drops as more join" : "average per person if everyone comes"}
             </p>
           </div>
           <p className="text-right text-sm"><span className="block font-display text-3xl font-[800] tabular-nums">{proposal.committed_count}/{people.length}</span>
@@ -66,8 +77,9 @@ export default function EventCard({ proposal, onRsvp, onAddToCalendar, onSuggest
             return (
               <li key={u}>
                 <button type="button" disabled={!sample} onClick={() => setActingAs(u)} aria-pressed={sample ? actingAs === u : undefined}
-                  aria-label={`${firstName(u)}: ${STATUS_TEXT[s]}${sample ? ". Answer as " + firstName(u) : ""}`}
-                  className={`grid size-11 place-items-center rounded-full bg-[#0D1117] text-sm font-bold ring-2 ${ring} ${sample && actingAs === u ? "outline-2 outline-offset-2 outline-white" : ""} focus-visible:outline-2 focus-visible:outline-white`}>
+                  aria-label={`${firstName(u)}${u === me ? " (you)" : ""}: ${STATUS_TEXT[s]}${sample ? ". Answer as " + firstName(u) : ""}`}
+                  title={`${firstName(u)}: ${STATUS_TEXT[s]}`}
+                  className={`grid size-11 place-items-center rounded-full bg-[#0D1117] text-sm font-bold ring-2 ${ring} ${(sample && actingAs === u) || (!sample && u === me) ? "outline-2 outline-offset-2 outline-white" : ""} focus-visible:outline-2 focus-visible:outline-white`}>
                   {firstName(u).slice(0, 2)}
                 </button>
               </li>
@@ -78,11 +90,12 @@ export default function EventCard({ proposal, onRsvp, onAddToCalendar, onSuggest
 
         <div className="space-y-2">
           {sample && <p className="text-sm">Answering as <strong>{firstName(actingAs)}</strong> <span className="text-[#8B97A5]">(sample friend; tap a face to switch)</span></p>}
-          <div className="grid grid-cols-3 gap-2">
-            <button type="button" disabled={busy} onClick={() => answer("in")} className="col-span-3 rounded-full bg-[#FF5A36] py-3 text-lg font-bold text-[#0D1117] hover:bg-[#ff7350] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">I&apos;m in</button>
-            <button type="button" disabled={busy} onClick={() => answer("maybe")} className="rounded-full bg-[#222A35] py-2 text-sm font-semibold hover:bg-[#2A3340] focus-visible:outline-2 focus-visible:outline-white">Maybe</button>
-            <button type="button" disabled={busy} onClick={() => answer("out")} className="rounded-full bg-[#222A35] py-2 text-sm font-semibold hover:bg-[#2A3340] focus-visible:outline-2 focus-visible:outline-white">Can&apos;t make it</button>
-            <button type="button" onClick={onSuggestChanges} className="rounded-full bg-[#222A35] py-2 text-sm font-semibold hover:bg-[#2A3340] focus-visible:outline-2 focus-visible:outline-white">Suggest changes</button>
+          {lockedReason && <p className="text-sm text-[#EEF2F5]">{lockedReason}</p>}
+          <div className={`grid gap-2 ${onSuggestChanges ? "grid-cols-3" : "grid-cols-2"}`}>
+            <button type="button" disabled={busy || !!lockedReason} onClick={() => answer("in")} className={`${onSuggestChanges ? "col-span-3" : "col-span-2"} rounded-full bg-[#FF5A36] py-3 text-lg font-bold text-[#0D1117] hover:bg-[#ff7350] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}>I&apos;m in</button>
+            <button type="button" disabled={busy || !!lockedReason} onClick={() => answer("maybe")} className="rounded-full bg-[#222A35] py-2 text-sm font-semibold hover:bg-[#2A3340] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-white">Maybe</button>
+            <button type="button" disabled={busy || !!lockedReason} onClick={() => answer("out")} className="rounded-full bg-[#222A35] py-2 text-sm font-semibold hover:bg-[#2A3340] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-white">Can&apos;t make it</button>
+            {onSuggestChanges && <button type="button" onClick={onSuggestChanges} className="rounded-full bg-[#222A35] py-2 text-sm font-semibold hover:bg-[#2A3340] focus-visible:outline-2 focus-visible:outline-white">Suggest changes</button>}
           </div>
           {message && <p role="status" className="text-sm text-[#EEF2F5]">{message}</p>}
         </div>

@@ -12,21 +12,28 @@ export function firstName(id: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/** A person's display name: from the plan's own names when given (real groups; someone removed from the plan is
+ * "Someone"), else from the sample id. */
+export function who(id: string, names?: Record<string, string>) {
+  return names ? (names[id] ?? "Someone") : firstName(id);
+}
+
+// The sample trip is in California; real plans pass their own time zone.
 const TZ = "America/Los_Angeles";
-export function day(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: TZ });
+export function day(iso: string, tz = TZ) {
+  return new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: tz });
 }
-export function time(iso: string) {
-  return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: TZ });
+export function time(iso: string, tz = TZ) {
+  return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz });
 }
-export function dayKey(iso: string) {
-  return new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
+export function dayKey(iso: string, tz = TZ) {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: tz });
 }
 
 export const REASON_TEXT: Record<string, string> = {
-  over_budget: "Over someone's hard cap",
-  departs_before_availability: "Leaves before the window opens",
-  returns_after_window: "Gets home too late",
+  over_budget: "Over someone's budget",
+  departs_before_availability: "Leaves before the dates start",
+  returns_after_window: "Gets back after the dates end",
   not_enough_seats: "Not enough seats",
   no_transit_to_area: "No transit there",
   not_enough_ski_days: "No time to ski",

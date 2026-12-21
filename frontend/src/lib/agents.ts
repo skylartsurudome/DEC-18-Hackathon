@@ -29,15 +29,16 @@ export type AgentResponse<T = unknown> = {
   status?: number;
 };
 
-/** Run one engine contract. Error answers from the backend come back as JSON (ok: false); network failures throw. */
+/** Run one engine contract. Error answers from the backend come back as JSON (ok: false); network failures throw.
+ * Pass the visitor's IP (see client-ip.ts) so the backend's rate limits count each visitor separately. */
 export async function runContract<T = unknown>(
   contract: string,
   payload: unknown,
-  timeoutMs = 120_000,
+  { timeoutMs = 120_000, clientIp }: { timeoutMs?: number; clientIp?: string } = {},
 ): Promise<AgentResponse<T>> {
   const res = await fetch(`${apiBaseUrl()}/v1/run`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...(clientIp ? { "x-forwarded-for": clientIp } : {}) },
     body: JSON.stringify({ request_id: crypto.randomUUID(), contract, payload }),
     signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store",

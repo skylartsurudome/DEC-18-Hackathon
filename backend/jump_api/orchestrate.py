@@ -118,7 +118,8 @@ def catalog_for_plan(plan: Plan, people: list[Participant]) -> tuple[dict, list[
             miles = round(x.drive_hours * MILES_PER_DRIVE_HOUR)
             guessed_miles.append(x.name)
         feats = list(x.features or [])
-        accs.append({"listing_id": x.id, "name": x.name, "location": x.name, "price_per_night": float(x.price_per_night),
+        accs.append({"listing_id": x.id, "name": x.name, "location": plan.destination or x.name,
+                     "price_per_night": float(x.price_per_night),
                      "fees": float(x.fees or 0), "capacity": int(x.sleeps), "bedrooms": x.bedrooms,
                      "drive_minutes_from_origin": round(x.drive_hours * 60), "one_way_miles": float(miles),
                      "area": "main", "features": feats, "url": x.url, "memorability": memorability(feats)})

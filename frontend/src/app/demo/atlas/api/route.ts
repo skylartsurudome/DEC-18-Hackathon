@@ -4,6 +4,7 @@
 //   { action: "rsvp", event_id, user_id, status, proposal } -> EventProposal
 //   { action: "confirm", event_id, proposal }          -> ConfirmedEvent (with .ics)
 import { runContract } from "@/lib/agents";
+import { clientIp } from "@/lib/client-ip";
 
 type Score = { candidate_id: string; feasible: boolean; rejected_reason?: string | null; total: number; cost_per_person: number; satisfaction: number };
 type Plan = { recommendations: { label: string; candidate: { candidate_id: string } }[]; simulation: { scores?: Score[] } & Record<string, unknown> } & Record<string, unknown>;
@@ -27,24 +28,25 @@ function compact(plan: Plan) {
 
 export async function POST(request: Request) {
   const body = (await request.json()) as Record<string, unknown>;
+  const opts = { clientIp: clientIp(request) };
   try {
     switch (body.action) {
       case "plan": {
-        const res = await runContract<Plan>("AtlasDemo", { weights: body.weights ?? {} });
+        const res = await runContract<Plan>("AtlasDemo", { weights: body.weights ?? {} }, opts);
         if (!res.ok) return Response.json({ error: res.error }, { status: 502 });
         return Response.json(compact(res.payload));
       }
       case "propose": {
-        const res = await runContract("EventProposal", { plan: body.plan, label: body.label });
+        const res = await runContract("EventProposal", { plan: body.plan, label: body.label }, opts);
         return Response.json(res.ok ? res.payload : { error: res.error }, { status: res.ok ? 200 : 502 });
       }
       case "rsvp": {
         const { event_id, user_id, status, proposal } = body;
-        const res = await runContract("RSVP", { event_id, user_id, status, proposal });
+        const res = await runContract("RSVP", { event_id, user_id, status, proposal }, opts);
         return Response.json(res.ok ? res.payload : { error: res.error }, { status: res.ok ? 200 : 502 });
       }
       case "confirm": {
-        const res = await runContract("ConfirmedEvent", { event_id: body.event_id, proposal: body.proposal });
+        const res = await runContract("ConfirmedEvent", { event_id: body.event_id, proposal: body.proposal }, opts);
         return Response.json(res.ok ? res.payload : { error: res.error }, { status: res.ok ? 200 : 422 });
       }
       default:

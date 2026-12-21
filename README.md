@@ -73,11 +73,19 @@ skiing + cozy cabin night · no major academic conflicts
   genuinely free), Atlas (thousands of trip configurations simulated, three picks), Nostalgia (the recap story).
   Each is a plain Python package; `python scripts/pipeline_offline.py` runs them end to end on a fictional sample
   group.
-- **A backend** (`backend/jump_api`, FastAPI) that serves all four engines over one endpoint.
-- **A website** (`frontend/`, Next.js) with a demo page per engine at `/demo`, on clearly labeled sample data.
-  Each demo falls back to a labeled recording when the backend is off.
-- **Not built yet:** plan links that real friend groups can use (join, answer, choose, RSVP, recap), a database,
-  and hosting. That is the next plan: `docs/superpowers/plans/2026-12-19-jump-plan-2-real-groups.md`.
+- **Plans for real friend groups.** Start a plan at `/new` and drop the link in the group chat. Friends join
+  with just a name (no accounts: each device keeps a private token), say what they're into, the days they can't
+  do and the most they'd spend. Budgets stay private: friends only ever see "fits everyone's budget". The
+  organizer adds the places (with the prices they see), activities and rentals; Jump runs Synapse, Ordinal and
+  Atlas on the group's own answers and shows up to three options; the organizer sends one to the group; friends
+  tap "I'm in" and shared costs re-split; everyone can add it to their calendar. Afterwards, photos (GPS removed)
+  and favorite messages become Nostalgia's recap story.
+- **A backend** (`backend/jump_api`, FastAPI): the plan API (`/v1/plans/...`, SQLite locally, Postgres in
+  production), private photo storage with signed links, rate limits, and the four engines over `/v1/run`.
+- **A website** (`frontend/`, Next.js): the landing page, `/new`, the plan page `/p/<id>`, and a demo page per
+  engine at `/demo` on clearly labeled sample data.
+- **Not done yet:** the website's memories and recap screens and the privacy and terms pages (the API for them
+  exists), and hosting. See `docs/superpowers/plans/2026-12-19-jump-plan-2-real-groups.md`.
 
 ## Quick start
 
@@ -85,13 +93,15 @@ Requirements: Git, Python 3.10-3.13 (or [uv](https://docs.astral.sh/uv/)), Node 
 
 ```bash
 bash scripts/setup.sh        # .venv, engines + backend (editable), frontend deps, .env from .env.example
-bash scripts/dev.sh          # backend on :8000 + website on :3000; open http://localhost:3000/demo
+bash scripts/dev.sh          # backend on :8000 + website on :3000; open http://localhost:3000 and start a plan
 bash scripts/test-all.sh     # every test suite + the offline pipeline
 ```
 
-Browser smoke check of the demos (with the site running on port 3100):
-`node scripts/smoke_demo.mjs --base=http://localhost:3100 --expect=live` (or `--expect=offline` with the backend
-stopped).
+Browser checks (with the built site running on port 3100 and the backend on 8000):
+`node scripts/e2e_plan_flow.mjs --base=http://localhost:3100` walks a real plan through two browsers (organizer
+and friend), and `node scripts/smoke_demo.mjs --base=http://localhost:3100 --expect=live` checks the demos (or
+`--expect=offline` with the backend stopped). Run the backend with `JUMP_RATE_LIMITS=off` when you repeat them
+locally: creating plans is limited to 10 an hour per visitor.
 
 No API keys are needed: every engine has a deterministic path. Set `ANTHROPIC_API_KEY` in `.env` to enable the
 optional language features.
@@ -99,19 +109,20 @@ optional language features.
 ## How it fits together
 
 ```
-browser ──> Next.js (frontend/, :3000) ──/api/agents/*──> FastAPI (backend/jump_api, :8000) ──> four engines
-                                                          POST /v1/run {contract, payload}      (agents/*/src)
+browser ──> Next.js (frontend/, :3000) ──/api/v1/*──────> FastAPI (backend/jump_api, :8000) ──> database, photos
+                                      ──/api/agents/*──>   /v1/plans/...  /v1/run           ──> four engines
 ```
 
-The website never talks to the engines directly: its server routes call `POST /v1/run` on the backend with a
-contract name (`SynapseInput`, `AtlasInput`, `RSVP`, ...) and a JSON payload. Contracts are pydantic models in
-`shared/jump_shared/contracts.py`.
+The browser never talks to the backend directly: the website's server routes proxy the plan API (`/api/v1/*`)
+and the demos' engine calls (`/api/agents/*`). The plan API turns a group's answers into the engines' contracts
+(pydantic models in `shared/jump_shared/contracts.py`); `POST /v1/run` runs any engine on a contract directly.
 
 ## Repository layout
 
 ```
 agents/<engine>/     src/jump_<engine>/ (engine) · tests/ · fixtures/ · scripts/ · README.md
-backend/jump_api/    FastAPI app: /health, /v1/run, the contract registry, a small key-value store
+backend/jump_api/    FastAPI app: the plan API (plans, orchestrate, events, memories, recap), database models,
+                     photo storage, rate limits, /v1/run with the contract registry
 backend/tests/       API tests
 shared/jump_shared/  contracts (source of truth) · llm · fixtures loader · ids · config
 shared/contracts/    exported JSON Schemas        shared/events/  example payload for every handoff

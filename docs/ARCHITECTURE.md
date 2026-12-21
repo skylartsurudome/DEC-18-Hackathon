@@ -1,18 +1,46 @@
 # Architecture
 
 ```
-                 ┌──────────────── website (Next.js, frontend/) ────────────────┐
- browser ──────> │ pages (/ , /demo/*)   server routes (/api/agents/*, /demo/*/api)│
-                 └───────────────────────────────┬──────────────────────────────┘
-                                                 │ POST /v1/run {contract, payload}
-                 ┌───────────────── backend (FastAPI, backend/jump_api) ────────┐
-                 │ registry: contract name -> handler      key-value store       │
-                 └───────┬──────────────┬──────────────┬──────────────┬─────────┘
+                 ┌──────────────── website (Next.js, frontend/) ─────────────────────┐
+ browser ──────> │ pages (/, /new, /p/[id], /demo/*)                                     │
+                 │ server routes: /api/v1/* (plan API proxy), /api/agents/*, /demo/*/api │
+                 └───────────────────────────────┬──────────────────────────────────┘
+                                                 │ /v1/plans/...   /v1/media/...   /v1/run
+                 ┌───────────────── backend (FastAPI, backend/jump_api) ────────────┐
+                 │ plan API · orchestrate · events · memories/recap · rate limits    │
+                 │ database (SQLite / Postgres) · photo store (disk / Supabase)       │
+                 │ registry: contract name -> handler (demos)   key-value store       │
+                 └───────┬──────────────┬──────────────┬──────────────┬─────────────┘
                          ▼              ▼              ▼              ▼
                      Synapse  ──▶   Ordinal   ──▶   Atlas    ──▶  Nostalgia     (agents/*/src, plain Python)
 ```
 
-## The API
+## The plan API (real groups)
+
+No accounts: creating or joining a plan returns a private token that the browser keeps (`localStorage`) and sends
+as `X-Jump-Token`; only its SHA-256 hash is stored. The organizer's token carries organizer powers.
+
+| Route | Who | What |
+|---|---|---|
+| `GET /v1/interests` | anyone | the interest list for the answer form |
+| `POST /v1/plans` | anyone | start a plan (optional pasted chat: read once to suggest interests, never stored) |
+| `GET /v1/plans/{id}` | anyone with the link | without a token: title, dates, who's in; with one: everything you may see |
+| `POST /v1/plans/{id}/join` | anyone with the link | add yourself (a duplicate name becomes "Sam 2") |
+| `PUT /v1/plans/{id}/me` | you | your answers: interests, budget (private), days you can't do, car seats |
+| `PATCH /v1/plans/{id}`, `POST/DELETE .../places|activities|rentals`, `DELETE .../participants/{pid}` | organizer | the plan's settings and what to compare |
+| `POST /v1/plans/{id}/plan` | organizer | run Synapse, Ordinal and Atlas on the answers (`orchestrate.py`) |
+| `POST /v1/plans/{id}/choose`, `POST .../rsvp`, `GET .../event.ics` | organizer / you / you | the event card, RSVPs with re-split costs, the calendar invite |
+| `POST/GET .../memories`, `DELETE .../memories/{mid}` | you | photos (GPS removed) and favorite messages |
+| `POST/GET /v1/plans/{id}/recap` | organizer / you | Nostalgia's recap story from the group's memories |
+| `DELETE /v1/plans/{id}` | organizer | delete the plan, everything in it, and every photo |
+| `GET /v1/media/{key}?exp&sig` | signed link | a photo (local store; Supabase signs its own links) |
+
+Privacy rules the views enforce: nobody sees another person's budget, unavailable dates or notes; configurations
+rejected for someone's budget are counted but not plotted; options never include the engines' brief or schedule.
+Every write is rate limited (per IP for anonymous actions, per plan for engine runs), and request bodies are capped
+(photos 11 MB, `/v1/run` 5 MB, everything else 1 MB). Errors are `{"ok": false, "error": "<a sentence>"}`.
+
+## The engine API
 
 `GET /health` and `POST /v1/run`. The request is `{"contract": str, "payload": object, "request_id"?: str}`; the
 answer is `{"request_id", "contract", "ok", "payload", "error", "is_mock"}`.

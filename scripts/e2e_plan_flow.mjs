@@ -1,0 +1,138 @@
+// End-to-end check of a real group's plan in two browsers (uses the preinstalled `playwright` package).
+//
+//   node scripts/e2e_plan_flow.mjs --base=http://localhost:3100 [--shots=DIR]
+//
+// Needs the website (next start) and the backend running. The organizer starts a plan, answers and adds places; a
+// friend joins from the link and answers; the organizer finds options and sends one; the friend taps "I'm in"; the
+// calendar invite downloads. Checks that the friend's browser never receives the organizer's budget. With --shots,
+// saves screenshots of the plan page at 390 px and 1280 px. Exit code 1 on any failure.
+import { mkdirSync } from "node:fs";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+
+const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
+const base = (args.base || "http://localhost:3100").replace(/\/$/, "");
+const shots = args.shots;
+const ORGANIZER_BUDGET = "444.44";
+
+const failures = [];
+const check = (ok, msg) => { if (ok) console.log(`ok   ${msg}`); else { failures.push(msg); console.log(`FAIL ${msg}`); } };
+const day = (offset) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+
+const browser = await chromium.launch();
+const organizerCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const friendCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const ana = await organizerCtx.newPage();
+const sam = await friendCtx.newPage();
+const errors = [];
+for (const [who, page] of [["organizer", ana], ["friend", sam]]) {
+  page.on("pageerror", (e) => errors.push(`${who}: ${e}`));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(`${who}: ${m.text()}`); });
+}
+const friendBodies = [];
+sam.on("response", async (r) => {
+  if (!r.url().includes("/api/")) return;
+  try { friendBodies.push(await r.text()); } catch { /* redirects and aborted requests have no body */ }
+});
+
+try {
+  // 1. The organizer starts a plan, answers, and adds places.
+  await ana.goto(`${base}/new`);
+  await ana.getByLabel("Your name").fill("Ana");
+  await ana.getByLabel("What's the plan?").fill("Big Sur weekend");
+  await ana.getByLabel("From", { exact: true }).fill(day(20));
+  await ana.getByLabel("To", { exact: true }).fill(day(50));
+  await ana.getByRole("button", { name: "Create the plan" }).click();
+  await ana.waitForURL(/\/p\/[A-Za-z0-9_-]{20,}$/, { timeout: 20_000 });
+  const planUrl = ana.url();
+  const planId = planUrl.split("/p/")[1];
+  check(true, `plan created: ${planUrl}`);
+
+  await ana.getByRole("button", { name: "hiking", exact: true }).click();
+  await ana.getByLabel("The most you'd spend on this trip").fill(ORGANIZER_BUDGET);
+  await ana.getByLabel("I can drive my car").check();
+  await ana.getByLabel("Seats, including yours").selectOption("5");
+  await ana.getByRole("button", { name: "Save my answers" }).click();
+  await ana.getByRole("heading", { name: "Organizer tools" }).waitFor({ timeout: 15_000 });
+
+  const places = [["Test Cabin", "200", "6", "3.5"], ["Valley Motel", "120", "4", "3"], ["Lake House", "320", "8", "4"]];
+  for (const [name, price, sleeps, drive] of places) {
+    const summary = ana.getByText("Add a place", { exact: true });
+    if (!(await ana.getByLabel("Per night ($)").isVisible())) await summary.click();
+    await ana.getByLabel("Name", { exact: true }).first().fill(name);
+    await ana.getByLabel("Per night ($)").fill(price);
+    await ana.getByLabel("Sleeps").fill(sleeps);
+    await ana.getByLabel("Drive (hours)").fill(drive);
+    if (name === "Lake House") { await ana.getByLabel("Hot tub").check(); await ana.getByLabel("Lake view").check(); }
+    await ana.getByRole("button", { name: "Save the place" }).click();
+    await ana.getByText(name, { exact: true }).waitFor({ timeout: 10_000 });
+  }
+  check(true, "organizer answered and added 3 places");
+
+  // 2. A friend opens the link on a phone, joins and answers.
+  await sam.goto(planUrl);
+  await sam.getByLabel("Your name").fill("Sam");
+  await sam.getByRole("button", { name: "Join the plan" }).click();
+  await sam.getByLabel("The most you'd spend on this trip").waitFor({ timeout: 15_000 });
+  await sam.getByRole("button", { name: "eating out", exact: true }).click();
+  await sam.getByLabel("The most you'd spend on this trip").fill("333.33");
+  await sam.getByRole("button", { name: "Save my answers" }).click();
+  await sam.getByText("2 of 2 answered").waitFor({ timeout: 15_000 });
+  check(true, "friend joined and answered");
+
+  // 3. The organizer finds the options.
+  await ana.reload();
+  await ana.getByRole("button", { name: "Find our options" }).click();
+  await ana.getByText(/trips simulated\. (One|Two|Three) made it\./).waitFor({ timeout: 60_000 });
+  const tabs = await ana.getByRole("tab").count();
+  check(tabs >= 1, `options appeared (${tabs})`);
+  if (shots) {
+    mkdirSync(shots, { recursive: true });
+    await ana.screenshot({ path: `${shots}/plan-options-1280.png`, fullPage: true });
+  }
+
+  // 4. The organizer sends one to the group; the friend taps "I'm in"; the price re-splits; the invite downloads.
+  await ana.getByRole("button", { name: "Send to the group chat" }).click();
+  await ana.getByRole("button", { name: "I'm in" }).waitFor({ timeout: 15_000 });
+  await sam.reload();
+  const priceText = sam.locator("#event p[aria-live=polite]").first();
+  await priceText.waitFor({ timeout: 15_000 });
+  const before = (await priceText.textContent())?.trim();
+  await sam.getByRole("button", { name: "I'm in" }).click();
+  await sam.getByText(/^Sam is in\./).waitFor({ timeout: 15_000 });
+  const after = (await priceText.textContent())?.trim();
+  check(before !== after, `price re-split after "I'm in" (${before} -> ${after})`);
+  if (shots) {
+    await sam.screenshot({ path: `${shots}/plan-event-390.png`, fullPage: true });
+    await ana.setViewportSize({ width: 390, height: 844 });
+    await ana.screenshot({ path: `${shots}/plan-organizer-390.png`, fullPage: true });
+  }
+
+  const ics = await sam.evaluate(async (id) => {
+    const auth = JSON.parse(localStorage.getItem(`jump:plan:${id}`) || "null");
+    const r = await fetch(`/api/v1/plans/${id}/event.ics`, { headers: { "x-jump-token": auth.token } });
+    return { status: r.status, type: r.headers.get("content-type"), body: await r.text() };
+  }, planId);
+  check(ics.status === 200 && ics.type?.startsWith("text/calendar") && ics.body.includes("BEGIN:VCALENDAR"),
+    `calendar invite (${ics.status} ${ics.type})`);
+
+  // 5. Privacy: nothing the friend's browser received contains the organizer's budget.
+  check(friendBodies.length > 3 && !friendBodies.some((b) => b.includes(ORGANIZER_BUDGET)),
+    `friend never received the organizer's budget (${friendBodies.length} responses checked)`);
+  check(errors.length === 0, `no browser errors${errors.length ? `: ${errors.slice(0, 3).join(" | ")}` : ""}`);
+} catch (err) {
+  failures.push(String(err));
+  console.log(`FAIL ${err}`);
+  if (shots) {
+    mkdirSync(shots, { recursive: true });
+    await ana.screenshot({ path: `${shots}/failure-organizer.png`, fullPage: true }).catch(() => {});
+    await sam.screenshot({ path: `${shots}/failure-friend.png`, fullPage: true }).catch(() => {});
+  }
+} finally {
+  await browser.close();
+}
+
+console.log(failures.length ? `\n${failures.length} check(s) failed` : "\nplan flow: all checks passed");
+process.exit(failures.length ? 1 : 0);

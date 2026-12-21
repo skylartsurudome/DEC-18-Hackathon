@@ -10,9 +10,18 @@ const REPLAY_MS = 3600;
 const SIGNAL = "#FF5A36";
 const GLACIER = "#6CC4E8";
 
-type Props = { run: CompactRun; selected: Ranked["label"]; onSelect: (l: Ranked["label"]) => void };
+type Props = {
+  run: CompactRun; selected: Ranked["label"]; onSelect: (l: Ranked["label"]) => void;
+  /** "h2" when the page has its own h1 (the plan page). */
+  heading?: "h1" | "h2";
+  /** Configurations over someone's budget that were left off the chart (real groups keep budgets private). */
+  hiddenPoints?: number;
+};
 
-export default function SimulationReplay({ run, selected, onSelect }: Props) {
+const COUNT_WORDS = ["None", "One", "Two", "Three"];
+
+export default function SimulationReplay({ run, selected, onSelect, heading = "h1", hiddenPoints = 0 }: Props) {
+  const Heading = heading;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(0);
@@ -59,10 +68,11 @@ export default function SimulationReplay({ run, selected, onSelect }: Props) {
     return () => cancelAnimationFrame(raf);
   }, [total, replayKey]);
 
-  const H = Math.round(Math.min(460, width * 0.72));
-  const pad = { l: 44, r: 14, t: 26, b: 74 };
+  // Bottom band, top to bottom: price ticks, the axis title, the rejected lane's label, the lane.
+  const H = Math.round(Math.min(480, Math.max(300, width * 0.74)));
+  const pad = { l: 44, r: 14, t: 26, b: 104 };
   const plotH = H - pad.t - pad.b;
-  const laneY = H - 34;
+  const laneY = H - 26;
   const x = (v: number) => pad.l + (v / geo.maxX) * (width - pad.l - pad.r);
   const y = (v: number) => pad.t + (1 - (v - geo.minY) / (geo.maxY - geo.minY)) * plotH;
   const done = shown >= total;
@@ -120,12 +130,12 @@ export default function SimulationReplay({ run, selected, onSelect }: Props) {
     <section aria-labelledby="sim-title" className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 id="sim-title" className="font-display text-[clamp(2.4rem,7vw,4.6rem)] font-[800] leading-[0.92] tracking-[-0.02em] [font-stretch:125%]">
+          <Heading id="sim-title" className="font-display text-[clamp(2.4rem,7vw,4.6rem)] font-[800] leading-[0.92] tracking-[-0.02em] [font-stretch:125%]">
             {shown.toLocaleString()}
             <span className="block text-[0.42em] font-[600] tracking-normal text-[#8B97A5] [font-stretch:100%]">
-              {done ? "trips simulated. Three made it." : "trips simulated so far"}
+              {done ? `trips simulated. ${COUNT_WORDS[plan.recommendations.length] ?? plan.recommendations.length} made it.` : "trips simulated so far"}
             </span>
-          </h1>
+          </Heading>
         </div>
         <dl className="grid grid-cols-3 gap-x-6 text-right tabular-nums">
           <div><dt className="text-xs text-[#8B97A5]">Rejected</dt><dd className="text-xl font-semibold">{seenReject.toLocaleString()}</dd></div>
@@ -138,18 +148,19 @@ export default function SimulationReplay({ run, selected, onSelect }: Props) {
         <canvas ref={canvasRef} style={{ width, height: H }} className="block" role="img"
           aria-label={`Scatterplot of ${total} evaluated trip configurations: cost of the highest individual share versus group satisfaction. ${sim.feasible} feasible, ${sim.rejected} rejected.`} />
         <span className="pointer-events-none absolute left-11 top-0 text-xs text-[#8B97A5]">Group satisfaction</span>
-        <span className="pointer-events-none absolute right-4 text-xs text-[#8B97A5]" style={{ top: laneY + 14 }}>Highest individual share</span>
-        <span className="pointer-events-none absolute left-11 text-xs text-[#8B97A5]" style={{ top: laneY - 28 }}>Rejected by a hard constraint</span>
+        <span className="pointer-events-none absolute right-4 text-xs text-[#8B97A5]" style={{ top: pad.t + plotH + 24 }}>Highest individual share</span>
+        <span className="pointer-events-none absolute left-11 text-xs text-[#8B97A5]" style={{ top: laneY - 30 }}>Rejected by a hard constraint</span>
         {done && (Object.entries(picks) as [Ranked["label"], number][]).map(([label, idx]) => {
           const p = points[idx];
           if (!p) return null;
           const on = label === selected;
+          const flip = x(p[0]) > width * 0.7;   // near the right edge: label on the left of the dot
           return (
             <button key={label} type="button" onClick={() => onSelect(label)}
               className="absolute -translate-x-1/2 -translate-y-1/2 animate-[pop_420ms_cubic-bezier(.2,1.4,.4,1)_both] rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               style={{ left: x(p[0]), top: y(p[1]) }} aria-pressed={on} aria-label={`${LABELS[label]}: ${money(p[0])} highest share, ${Math.round(p[1] * 100)}% satisfaction`}>
               <span className="block size-4 rounded-full border-2" style={{ borderColor: SIGNAL, background: on ? SIGNAL : "#0D1117" }} />
-              <span className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-semibold ${on || width >= 640 ? "" : "sr-only"}`}
+              <span className={`absolute ${flip ? "right-5" : "left-5"} top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-semibold ${on || width >= 640 ? "" : "sr-only"}`}
                 style={{ background: on ? SIGNAL : "rgba(13,17,23,0.85)", color: on ? "#0D1117" : SIGNAL }}>{LABELS[label]}</span>
             </button>
           );
@@ -177,6 +188,7 @@ export default function SimulationReplay({ run, selected, onSelect }: Props) {
         Evaluated {sim.generated.toLocaleString()} configurations in {(sim.duration_ms / 1000).toFixed(1)} s. This
         animation replays the actual results, in the order they were generated. {pruned.toLocaleString()} were ruled
         out on logistics before costing and aren&apos;t plotted; the dashed line is the best satisfaction available at each price.
+        {hiddenPoints > 0 && ` ${hiddenPoints.toLocaleString()} more were over someone's budget; they're counted but not plotted, so the chart can't hint at anyone's limit.`}
       </p>
     </section>
   );
