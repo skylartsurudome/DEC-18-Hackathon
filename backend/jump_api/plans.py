@@ -183,6 +183,21 @@ def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
         raise HTTPException(404, "That person isn't in this plan.")
     if person.id == me.id:
         raise HTTPException(409, "You're the organizer, so you can't remove yourself.")
+    _remove_person(plan, person, store)
+    return Response(status_code=204)
+
+
+@router.delete("/plans/{plan_id}/me", status_code=204)
+def leave_plan(plan: Plan = Depends(get_plan), me: Participant = Depends(require_participant),
+               store: MediaStore = Depends(get_media)) -> Response:
+    """Leave the plan: your answers, RSVP, photos and messages are deleted."""
+    if me.role == "organizer":
+        raise HTTPException(409, "You're the organizer: delete the plan instead.")
+    _remove_person(plan, me, store)
+    return Response(status_code=204)
+
+
+def _remove_person(plan: Plan, person: Participant, store: MediaStore) -> None:
     theirs = [m for m in plan.memories if m.participant_id == person.id]
     delete_media(store, theirs)          # their photos go with them
     for m in theirs:
@@ -190,7 +205,6 @@ def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
     plan.participants.remove(person)
     events.drop_person(plan, person.id)
     mark_stale(plan)
-    return Response(status_code=204)
 
 
 @router.delete("/plans/{plan_id}/{kind}/{item_id}", status_code=204)

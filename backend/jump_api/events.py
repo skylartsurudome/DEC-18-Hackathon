@@ -5,6 +5,7 @@ The event is Atlas's EventProposal stored on the plan. Nothing here books or pay
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any, Optional
 
 from jump_shared.contracts import RSVP, AtlasPlan, EventProposal, ExpenseBreakdown, to_payload
@@ -100,6 +101,7 @@ def event_view(plan: Plan, viewer: Participant) -> Optional[dict[str, Any]]:
         "rsvps": [{"participant_id": r.user_id, "name": names[r.user_id], "status": r.status}
                   for r in p.rsvps if r.user_id in names],
         "option": to_payload(p.selected), "invited": viewer.id in c.participants,
+        "trip_over": c.end < datetime.now(timezone.utc),
         "my_share": my_share, "my_share_items": my_items,
     }
 

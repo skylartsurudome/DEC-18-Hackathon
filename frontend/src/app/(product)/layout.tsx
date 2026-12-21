@@ -15,6 +15,8 @@ export default function ProductLayout({ children }: LayoutProps<"/">) {
       <footer className="px-5 pb-8 pt-16 text-sm text-fog sm:px-10">
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/demo" className="hover:text-paper focus-visible:outline-2 focus-visible:outline-paper">See a sample plan</Link>
+          <Link href="/privacy" className="hover:text-paper focus-visible:outline-2 focus-visible:outline-paper">Privacy</Link>
+          <Link href="/terms" className="hover:text-paper focus-visible:outline-2 focus-visible:outline-paper">Terms</Link>
         </nav>
       </footer>
     </div>

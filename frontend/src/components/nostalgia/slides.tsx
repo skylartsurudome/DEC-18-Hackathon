@@ -558,7 +558,7 @@ function NextAdventure({ slide }: SlideProps) {
       </motion.h2>
       <p className="mt-4 text-base font-semibold opacity-85">{slide.subtitle}</p>
       <motion.a
-        href="/demo/synapse"
+        href="/new"
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
         initial={{ opacity: 0, scale: 0.9 }}

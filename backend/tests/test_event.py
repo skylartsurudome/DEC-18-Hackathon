@@ -32,6 +32,7 @@ def test_choose_requires_options(client):
     assert r.status_code == 200
     ev = r.json()
     assert ev["status"] == "proposed" and ev["committed_count"] == 0 and ev["option"]["label"] == "best_overall"
+    assert ev["trip_over"] is False   # the trip's dates are in the future
     view = client.get(f"/v1/plans/{s['plan_id']}", headers=auth(s["tokens"]["Ben"])).json()
     assert view["status"] == "proposed" and view["event"]["event_id"] == ev["event_id"]
     assert "event" not in client.get(f"/v1/plans/{s['plan_id']}").json()

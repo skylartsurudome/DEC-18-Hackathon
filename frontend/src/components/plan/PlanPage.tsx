@@ -4,17 +4,20 @@
 // not joined -> join; joined -> your answers; answered -> who's in, the options, and the trip card.
 // The organizer also gets the tools to add places and find options. Refreshes itself while the tab is open.
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import EventCard from "@/components/atlas/EventCard";
 import type { EventProposal, Ranked } from "@/components/atlas/types";
 import {
-  ApiError, choose, downloadIcs, getPlan, interests as fetchInterests, rsvp, runPlanning,
+  ApiError, choose, downloadIcs, forget, getPlan, interests as fetchInterests, leavePlan, makeRecap, rsvp, runPlanning,
   type EventView, type Interest, type PlanView,
 } from "@/lib/plan-client";
 import AnswerForm from "./AnswerForm";
 import JoinCard from "./JoinCard";
+import MemoriesCard from "./MemoriesCard";
 import OptionsView from "./OptionsView";
 import OrganizerPanel from "./OrganizerPanel";
+import RecapView from "./RecapView";
 import WaitingCard from "./WaitingCard";
 import { ErrorLine, dateRange, link, secondary, usd } from "./ui";
 
@@ -45,6 +48,10 @@ export default function PlanPage({ id }: { id: string }) {
   const [finding, setFinding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [rsvpBusy, setRsvpBusy] = useState(false);
+  const [tripHappened, setTripHappened] = useState(false);
+  const [making, setMaking] = useState(false);
+  const [recapVersion, setRecapVersion] = useState(0);
+  const router = useRouter();
 
   // State is set only when the request answers (promise callbacks), never synchronously.
   const refresh = useCallback(() => getPlan(id).then(
@@ -76,11 +83,38 @@ export default function PlanPage({ id }: { id: string }) {
   }
 
   async function send(label: Ranked["label"]) {
+    if (view?.event && !window.confirm("Send this option instead? It replaces the current trip card, and everyone answers again.")) return;
     setNotice(null);
     try {
       await choose(id, label);
       await refresh();
       requestAnimationFrame(() => document.getElementById("event")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } catch (err) {
+      report(err);
+    }
+  }
+
+  async function recapNow() {
+    setMaking(true);
+    setNotice(null);
+    try {
+      await makeRecap(id);
+      await refresh();
+      setRecapVersion((v) => v + 1);
+      requestAnimationFrame(() => document.getElementById("recap")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } catch (err) {
+      report(err);
+    } finally {
+      setMaking(false);
+    }
+  }
+
+  async function leave() {
+    if (!window.confirm("Leave this plan? Your answers, photos and messages in it are deleted.")) return;
+    try {
+      await leavePlan(id);
+      forget(id);
+      router.push("/");
     } catch (err) {
       report(err);
     }
@@ -104,6 +138,8 @@ export default function PlanPage({ id }: { id: string }) {
   const names = Object.fromEntries(view.participants.map((p) => [p.id, p.name]));
   const organizer = view.participants.find((p) => p.role === "organizer")?.name ?? "A friend";
   const me = view.me;
+  // After the trip (or once the organizer says it happened): memories, then the recap.
+  const afterTrip = !!view.event && (view.event.trip_over || tripHappened || (view.memory_count ?? 0) > 0 || !!view.recap_ready);
   const nights = view.nights_min != null
     ? `, ${view.nights_min === view.nights_max ? view.nights_min : `${view.nights_min} to ${view.nights_max}`} night${view.nights_max === 1 ? "" : "s"}` : "";
 
@@ -132,6 +168,8 @@ export default function PlanPage({ id }: { id: string }) {
         </section>
       ) : (
         <>
+          {view.recap_ready && <RecapView planId={id} version={recapVersion} />}
+
           {view.event && (
             <section id="event" aria-label="The trip" className="grid scroll-mt-6 gap-8 lg:grid-cols-[minmax(0,28rem)_1fr]">
               <EventCard proposal={asProposal(view.event, names)} me={me.id} names={names} tz={view.tz} busy={rsvpBusy}
@@ -177,7 +215,27 @@ export default function PlanPage({ id }: { id: string }) {
             </section>
           )}
 
-          {view.options ? (
+          {afterTrip ? (
+            <MemoriesCard planId={id} isOrganizer={!!view.is_organizer} onRecap={recapNow} making={making}
+              hasRecap={!!view.recap_ready} />
+          ) : view.event && view.is_organizer && (
+            <div className="space-y-2">
+              <button type="button" onClick={() => setTripHappened(true)} className={secondary}>Our trip happened</button>
+              <p className="text-sm text-fog">Opens memories for photos and favorite messages (it opens by itself after the trip&apos;s dates).</p>
+            </div>
+          )}
+
+          {view.options && view.event ? (
+            <details className="rounded-2xl px-4 py-3 ring-1 ring-rule open:pb-8">
+              <summary className="cursor-pointer font-semibold focus-visible:outline-2 focus-visible:outline-paper">
+                The options you compared
+              </summary>
+              <div className="mt-6">
+                <OptionsView options={view.options} names={names} tz={view.tz} isOrganizer={!!view.is_organizer}
+                  finding={finding} onChoose={send} onFindAgain={find} />
+              </div>
+            </details>
+          ) : view.options ? (
             <OptionsView options={view.options} names={names} tz={view.tz} isOrganizer={!!view.is_organizer} finding={finding}
               onChoose={send} onFindAgain={find} />
           ) : !view.event && (
@@ -188,7 +246,10 @@ export default function PlanPage({ id }: { id: string }) {
             <p className="text-fog">{organizer} will send one of these to the group.</p>
           )}
 
-          <p><button type="button" onClick={() => setEditing(true)} className={link}>Edit my answers</button></p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <button type="button" onClick={() => setEditing(true)} className={link}>Edit my answers</button>
+            {!view.is_organizer && <button type="button" onClick={() => void leave()} className={link}>Leave this plan</button>}
+          </p>
 
           {view.is_organizer && (
             <section aria-labelledby="tools" className="space-y-6 border-t border-rule pt-10">

@@ -4,8 +4,9 @@
 //
 // Needs the website (next start) and the backend running. The organizer starts a plan, answers and adds places; a
 // friend joins from the link and answers; the organizer finds options and sends one; the friend taps "I'm in"; the
-// calendar invite downloads. Checks that the friend's browser never receives the organizer's budget. With --shots,
-// saves screenshots of the plan page at 390 px and 1280 px. Exit code 1 on any failure.
+// calendar invite downloads; after the trip both add a photo and a message and the organizer makes the recap story;
+// the privacy and terms pages exist. Checks that the friend's browser never receives the organizer's budget. With
+// --shots, saves screenshots of the plan page at 390 px and 1280 px. Exit code 1 on any failure.
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 
@@ -118,7 +119,53 @@ try {
   check(ics.status === 200 && ics.type?.startsWith("text/calendar") && ics.body.includes("BEGIN:VCALENDAR"),
     `calendar invite (${ics.status} ${ics.type})`);
 
-  // 5. Privacy: nothing the friend's browser received contains the organizer's budget.
+  // 5. After the trip: both add a photo and a favorite message; the organizer makes the recap story.
+  await ana.setViewportSize({ width: 1280, height: 900 });
+  await ana.getByRole("button", { name: "Our trip happened" }).click();
+  const png = await ana.evaluate(() => {
+    const c = Object.assign(document.createElement("canvas"), { width: 96, height: 64 });
+    const g = c.getContext("2d");
+    const grad = g.createLinearGradient(0, 0, 96, 64);
+    grad.addColorStop(0, "#ff5a36");
+    grad.addColorStop(1, "#14123a");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 96, 64);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  const photo = (name) => ({ name, mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await ana.getByLabel("Add photos").setInputFiles(photo("cliffs.png"));
+  await ana.getByAltText("Photo from Ana").waitFor({ timeout: 15_000 });
+  await ana.getByLabel("A favorite message").fill("Sam: I'm never driving the cliff road again");
+  await ana.getByRole("button", { name: "Add message" }).click();
+  await ana.getByText("I'm never driving the cliff road again", { exact: false }).waitFor({ timeout: 15_000 });
+
+  await sam.reload();   // memories exist now, so they're open for everyone
+  await sam.getByLabel("Add photos").setInputFiles(photo("sunset.png"));
+  await sam.getByAltText("Photo from Sam").waitFor({ timeout: 15_000 });
+  await sam.getByLabel("A favorite message").fill("best dinner of my life");
+  await sam.getByRole("button", { name: "Add message" }).click();
+  await sam.getByText("best dinner of my life").waitFor({ timeout: 15_000 });
+  check(true, "both added a photo and a message");
+
+  await ana.reload();
+  await ana.getByRole("button", { name: "Make our recap" }).click();
+  const story = ana.getByRole("region", { name: /slide 1 of \d+/ });
+  await story.waitFor({ timeout: 60_000 });
+  const slides = Number((await story.getAttribute("aria-label")).match(/of (\d+)/)[1]);
+  check(slides >= 3, `recap story has ${slides} slides`);
+  if (shots) await ana.screenshot({ path: `${shots}/plan-recap-1280.png`, fullPage: true });
+
+  // 6. Privacy and terms pages exist and the footer links to them.
+  for (const path of ["/privacy", "/terms"]) {
+    const res = await ana.goto(`${base}${path}`);
+    check(res?.status() === 200, `${path} (${res?.status()})`);
+  }
+  await ana.goto(`${base}/`);
+  const footer = ana.getByRole("navigation", { name: "Footer" });
+  check(await footer.getByRole("link", { name: "Privacy" }).count() === 1 && await footer.getByRole("link", { name: "Terms" }).count() === 1,
+    "footer links to privacy and terms");
+
+  // 7. Privacy: nothing the friend's browser received contains the organizer's budget.
   check(friendBodies.length > 3 && !friendBodies.some((b) => b.includes(ORGANIZER_BUDGET)),
     `friend never received the organizer's budget (${friendBodies.length} responses checked)`);
   check(errors.length === 0, `no browser errors${errors.length ? `: ${errors.slice(0, 3).join(" | ")}` : ""}`);

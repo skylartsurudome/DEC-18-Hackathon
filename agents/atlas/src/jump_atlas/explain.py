@@ -102,6 +102,8 @@ def fact_for(res: SearchResult, rec: Record, dim: str, alt: Record) -> Fact | No
     for prefix in ("leaving at ", "heading home at "):
         if a_lbl.startswith(prefix) and c_lbl.startswith(prefix):
             c_lbl = c_lbl.removeprefix(prefix)
+    if dim == "window" and alt.reason in ("departs_before_availability", "returns_after_window"):
+        return None   # other dates at the same clock time: a search-grid artifact, not a reason those dates fail
     if alt.reason and alt.reason != "over_budget":
         why = REASON_TEXT.get(alt.reason, alt.reason.replace("_", " "))
         if alt.reason == "departs_before_availability":

@@ -105,3 +105,17 @@ def test_labels_mean_what_they_say():
         assert by["best_value"].candidate.expenses.per_person < best.candidate.expenses.per_person
     if "most_memorable" in by:
         assert by["most_memorable"].candidate.features["memorability"] > best.candidate.features["memorability"]
+
+
+def test_other_dates_are_never_called_impossible_because_of_a_clock_time():
+    # Two windows that open at different times: holding the departure clock time fixed while switching windows is an
+    # artifact of the search grid, not a reason those dates don't work.
+    inp = _input()
+    later = inp.schedule.windows[0].model_copy(update={
+        "window_id": "w_mar26", "start": datetime(2027, 3, 26, 16, tzinfo=PT), "end": datetime(2027, 3, 28, 18, tzinfo=PT),
+        "rank": 2})
+    inp = inp.model_copy(update={"schedule": inp.schedule.model_copy(update={"windows": [inp.schedule.windows[0], later]})})
+    plan = core.run(inp)
+    import re
+    text = [t for r in plan.recommendations for t in r.computed_comparisons + r.tradeoffs]
+    assert not [t for t in text if re.match(r"^\w{3} \w{3} \d+-\w{3} \w{3} \d+ isn't possible", t)], text

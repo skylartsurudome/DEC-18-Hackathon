@@ -84,8 +84,9 @@ skiing + cozy cabin night · no major academic conflicts
   production), private photo storage with signed links, rate limits, and the four engines over `/v1/run`.
 - **A website** (`frontend/`, Next.js): the landing page, `/new`, the plan page `/p/<id>`, and a demo page per
   engine at `/demo` on clearly labeled sample data.
-- **Not done yet:** the website's memories and recap screens and the privacy and terms pages (the API for them
-  exists), and hosting. See `docs/superpowers/plans/2026-12-19-jump-plan-2-real-groups.md`.
+- **Privacy and terms pages** (`/privacy`, `/terms`) that describe exactly what the code does. They are drafts
+  that need a lawyer's review before a public launch.
+- **Not done yet:** hosting. See `docs/superpowers/plans/2026-12-19-jump-plan-2-real-groups.md`.
 
 ## Quick start
 

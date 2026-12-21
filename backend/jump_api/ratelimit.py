@@ -8,8 +8,8 @@ too. Set ``JUMP_RATE_LIMITS=off`` only for local development.
 from __future__ import annotations
 
 import os
+import time
 from datetime import datetime, timedelta, timezone
-from itertools import count
 from typing import Optional
 
 from fastapi import HTTPException, Request
@@ -30,8 +30,9 @@ RULES: dict[tuple[str, str], tuple[str, int, str]] = {
     ("POST", "/v1/run"): ("engine_run", 60, "ip"),     # sample-data demos: each run is real engine work
 }
 DEFAULT_RULE = ("write", 300, "ip")
-PRUNE_EVERY = 200        # requests between sweeps of events older than a day (all buckets)
-_calls = count(1)
+KEEP = timedelta(days=1)  # no rate record (they hold IP addresses) outlives a day once anyone uses Jump again
+SWEEP_S = 60              # at most one sweep a minute per process
+_last_sweep = 0.0
 
 
 def enabled() -> bool:
@@ -57,9 +58,11 @@ def check(session: Session, bucket: str, key: str, limit: int, window_s: int = W
     now = now or utcnow()
     cutoff = now - timedelta(seconds=window_s)
     where = (RateEvent.bucket == bucket, RateEvent.key == key)
+    global _last_sweep
     session.execute(delete(RateEvent).where(*where, RateEvent.at < cutoff))
-    if next(_calls) % PRUNE_EVERY == 0:
-        session.execute(delete(RateEvent).where(RateEvent.at < now - timedelta(days=1)))
+    if time.monotonic() - _last_sweep >= SWEEP_S:
+        session.execute(delete(RateEvent).where(RateEvent.at < now - KEEP))
+        _last_sweep = time.monotonic()
     used = session.scalar(select(func.count()).select_from(RateEvent).where(*where))
     if used >= limit:
         oldest = _aware(session.scalar(select(func.min(RateEvent.at)).where(*where)))

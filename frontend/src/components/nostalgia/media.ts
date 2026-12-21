@@ -3,6 +3,7 @@ import type { Approvals, Recap, RecapMedia, RecapSlide } from "./types";
 /** Map a media URI from the recap to something the browser can load. */
 export function mediaUrl(uri: string): string | null {
   if (/^(https?:|data:|blob:)/.test(uri)) return uri;
+  if (uri.startsWith("/api/v1/media/")) return uri; // a plan's own photo, through a short-lived signed link
   if (uri.startsWith("/fixtures/")) return uri; // frontend/public/fixtures -> shared/fixtures
   const m = uri.match(/^(?:\.\/)?agents\/nostalgia\/fixtures\/(.+)$/);
   if (m) return `/demo/nostalgia/assets/${m[1]}`;

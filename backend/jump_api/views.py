@@ -90,5 +90,6 @@ def plan_view(plan: Plan, viewer: Optional[Participant]) -> dict[str, Any]:
         "activities": [activity_view(a) for a in plan.activities],
         "rentals": [rental_view(r) for r in plan.rentals],
         "options": options_view(plan), "event": event_view(plan, viewer), "recap_ready": plan.recap is not None,
+        "memory_count": len(plan.memories),
     })
     return out

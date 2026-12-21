@@ -27,6 +27,7 @@ as `X-Jump-Token`; only its SHA-256 hash is stored. The organizer's token carrie
 | `GET /v1/plans/{id}` | anyone with the link | without a token: title, dates, who's in; with one: everything you may see |
 | `POST /v1/plans/{id}/join` | anyone with the link | add yourself (a duplicate name becomes "Sam 2") |
 | `PUT /v1/plans/{id}/me` | you | your answers: interests, budget (private), days you can't do, car seats |
+| `DELETE /v1/plans/{id}/me` | you (not the organizer) | leave the plan: your answers, RSVP, photos and messages are deleted |
 | `PATCH /v1/plans/{id}`, `POST/DELETE .../places|activities|rentals`, `DELETE .../participants/{pid}` | organizer | the plan's settings and what to compare |
 | `POST /v1/plans/{id}/plan` | organizer | run Synapse, Ordinal and Atlas on the answers (`orchestrate.py`) |
 | `POST /v1/plans/{id}/choose`, `POST .../rsvp`, `GET .../event.ics` | organizer / you / you | the event card, RSVPs with re-split costs, the calendar invite |
@@ -34,6 +35,9 @@ as `X-Jump-Token`; only its SHA-256 hash is stored. The organizer's token carrie
 | `POST/GET /v1/plans/{id}/recap` | organizer / you | Nostalgia's recap story from the group's memories |
 | `DELETE /v1/plans/{id}` | organizer | delete the plan, everything in it, and every photo |
 | `GET /v1/media/{key}?exp&sig` | signed link | a photo (local store; Supabase signs its own links) |
+
+The website's privacy page (`frontend/src/app/(product)/privacy/page.tsx`) describes these rules in plain words:
+change the code and that page together.
 
 Privacy rules the views enforce: nobody sees another person's budget, unavailable dates or notes; configurations
 rejected for someone's budget are counted but not plotted; options never include the engines' brief or schedule.

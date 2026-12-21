@@ -147,3 +147,20 @@ def test_too_many_photos(client, monkeypatch):
     assert _upload(client, s, "Ana", photo()).status_code == 201
     assert _upload(client, s, "Ana", photo()).status_code == 409
     assert time.time() > 0
+
+
+def test_anyone_can_leave_with_their_data(client):
+    s = _event(client)
+    pid = s["plan_id"]
+    _upload(client, s, "Cy", photo())
+    url = client.get(f"/v1/plans/{pid}/memories", headers=auth(s["tokens"]["Cy"])).json()[0]["url"]
+    view = client.get(f"/v1/plans/{pid}", headers=auth(s["tokens"]["Ana"])).json()
+    assert view["memory_count"] == 1
+    assert client.delete(f"/v1/plans/{pid}/me", headers=auth(s["tokens"]["Cy"])).status_code == 204
+    assert _get_media(client, url).status_code == 404
+    names = [p["name"] for p in client.get(f"/v1/plans/{pid}").json()["participants"]]
+    assert names == ["Ana", "Ben"]
+    ev = client.get(f"/v1/plans/{pid}", headers=auth(s["tokens"]["Ana"])).json()["event"]
+    assert "Cy" not in [r["name"] for r in ev["rsvps"]]
+    # the organizer deletes the plan instead of leaving it
+    assert client.delete(f"/v1/plans/{pid}/me", headers=auth(s["tokens"]["Ana"])).status_code == 409

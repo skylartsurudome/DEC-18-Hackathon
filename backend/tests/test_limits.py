@@ -74,3 +74,19 @@ def test_member_cannot_delete(client):
     assert client.delete(f"/v1/plans/{org['plan_id']}", headers=auth(ben["token"])).status_code == 403
     assert client.delete(f"/v1/plans/{org['plan_id']}").status_code == 401
     assert client.get(f"/v1/plans/{org['plan_id']}").status_code == 200
+
+
+def test_old_rate_records_are_deleted(session):
+    from datetime import timedelta
+
+    from sqlalchemy import func, select
+
+    from jump_api import ratelimit
+    from jump_api.models import RateEvent, utcnow
+    old = utcnow() - timedelta(days=2)
+    session.add(RateEvent(bucket="join", key="ip:198.51.100.7", at=old))
+    session.commit()
+    ratelimit._last_sweep = 0.0
+    ratelimit.check(session, "write", "ip:203.0.113.1", 300)
+    session.commit()
+    assert session.scalar(select(func.count()).select_from(RateEvent).where(RateEvent.at < utcnow() - timedelta(days=1))) == 0

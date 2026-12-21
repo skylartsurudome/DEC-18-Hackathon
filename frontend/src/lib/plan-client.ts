@@ -29,7 +29,7 @@ export type EventView = {
   event_id: string; title: string; location: string; start: string; end: string; status: "proposed" | "confirmed";
   committed_count: number; min_participants: number; price_per_person: number;
   rsvps: { participant_id: string; name: string; status: RsvpStatus }[]; option: Ranked; invited: boolean;
-  my_share: number | null; my_share_items: Record<string, number>;
+  my_share: number | null; my_share_items: Record<string, number>; trip_over: boolean;
 };
 export type PlanView = {
   id: string; title: string; idea: string; date_start: string; date_end: string;
@@ -38,6 +38,11 @@ export type PlanView = {
   destination?: string | null; origin?: string | null; tz?: string; nights_min?: number; nights_max?: number;
   gas_price?: number | null; me?: Me; is_organizer?: boolean; places?: Place[]; activities?: Activity[];
   rentals?: Rental[]; options?: Options | null; event?: EventView | null; recap_ready?: boolean;
+  memory_count?: number;
+};
+export type Memory = {
+  id: string; kind: "photo" | "text"; text: string | null; url: string | null; by: string | null; mine: boolean;
+  created_at: string;
 };
 export type Auth = { token: string; participantId: string };
 
@@ -128,6 +133,52 @@ export const choose = (id: string, label: Ranked["label"]) => api<EventView>(`pl
 export const rsvp = (id: string, status: Exclude<RsvpStatus, "pending">) =>
   api<EventView & { change: string }>(`plans/${id}/rsvp`, { method: "POST", body: json({ status }), planId: id });
 export const deletePlan = (id: string) => api<void>(`plans/${id}`, { method: "DELETE", planId: id });
+
+export const leavePlan = (id: string) => api<void>(`plans/${id}/me`, { method: "DELETE", planId: id });
+
+export const listMemories = (id: string) => api<Memory[]>(`plans/${id}/memories`, { planId: id });
+export const deleteMemory = (id: string, memoryId: string) =>
+  api<void>(`plans/${id}/memories/${memoryId}`, { method: "DELETE", planId: id });
+export const addMessage = (id: string, text: string) => {
+  const form = new FormData();
+  form.set("text", text);
+  return api<{ id: string }>(`plans/${id}/memories`, { method: "POST", body: form, planId: id });
+};
+
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_PHOTO = 10 * 1024 * 1024;
+const SAFE_UPLOAD = 4 * 1024 * 1024; // hosting platforms cap one request at about 4.5 MB
+
+/** Check a photo and shrink big ones in the browser (the server still checks it and removes its location data).
+ * A shrunk photo is re-encoded, so it loses its other metadata too, including the date it was taken. */
+export async function preparePhoto(file: File): Promise<File> {
+  if (!PHOTO_TYPES.includes(file.type)) throw new ApiError(`${file.name} isn't a JPEG, PNG or WebP photo.`, 422);
+  if (file.size <= SAFE_UPLOAD) return file;
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new ApiError(`${file.name} couldn't be read as a photo.`, 422);
+  }
+  const scale = Math.min(1, 2560 / Math.max(bitmap.width, bitmap.height));
+  const canvas = Object.assign(document.createElement("canvas"), {
+    width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale),
+  });
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", 0.86));
+  if (!blob || blob.size > MAX_PHOTO) throw new ApiError(`${file.name} is too big to upload (10 MB at most).`, 413);
+  return new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.jpg`, { type: "image/jpeg" });
+}
+
+export async function addPhoto(id: string, file: File) {
+  const form = new FormData();
+  form.set("file", await preparePhoto(file));
+  return api<{ id: string }>(`plans/${id}/memories`, { method: "POST", body: form, planId: id });
+}
+
+export const makeRecap = (id: string) => api<Record<string, unknown>>(`plans/${id}/recap`, { method: "POST", planId: id });
+export const getRecap = (id: string) => api<Record<string, unknown>>(`plans/${id}/recap`, { planId: id });
 
 export const icsUrl = (id: string) => `/api/v1/plans/${id}/event.ics`;
 
