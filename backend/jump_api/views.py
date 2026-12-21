@@ -1,4 +1,4 @@
-"""What each person may see of a plan. Other people's budgets, unavailable dates and notes never leave the server."""
+"""What each person may see of a plan. Other people's budgets and unavailable dates never leave the server."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def rental_view(r: Rental) -> dict[str, Any]:
 
 def me_view(plan: Plan, p: Participant) -> dict[str, Any]:
     return {"id": p.id, "name": p.name, "role": p.role, "interests": p.interests or {}, "budget_max": p.budget_max,
-            "unavailable": p.unavailable or [], "unavailable_text": p.unavailable_text, "car_seats": p.car_seats,
+            "unavailable": p.unavailable or [], "car_seats": p.car_seats,
             "answered": p.answered_at is not None, "suggested_interests": suggested_interests(plan, p)}
 
 

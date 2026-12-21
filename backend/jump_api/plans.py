@@ -106,7 +106,6 @@ def save_answers(body: Answers, plan: Plan = Depends(get_plan),
     me.interests = dict(body.interests)
     me.budget_max = round(body.budget_max, 2)
     me.unavailable = [{"start": s.start.isoformat(), "end": s.end.isoformat()} for s in body.unavailable]
-    me.unavailable_text = body.unavailable_text
     me.car_seats = body.car_seats
     me.answered_at = datetime.now(timezone.utc)
     _forget_suggestion(plan, me)   # the chat-based suggestion has done its job: your own answers replace it

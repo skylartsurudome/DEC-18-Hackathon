@@ -80,7 +80,6 @@ class Participant(Base):
     interests: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     budget_max: Mapped[Optional[float]] = mapped_column(Float)
     unavailable: Mapped[list[Any]] = mapped_column(JSON, default=list)
-    unavailable_text: Mapped[Optional[str]] = mapped_column(String(500))
     car_seats: Mapped[Optional[int]] = mapped_column(Integer)
     answered_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = _created()

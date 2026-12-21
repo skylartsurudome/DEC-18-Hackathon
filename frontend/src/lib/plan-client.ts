@@ -7,7 +7,7 @@ export type Person = { id: string; name: string; role: "organizer" | "member"; a
 export type DateSpan = { start: string; end: string };
 export type Me = {
   id: string; name: string; role: "organizer" | "member"; interests: Record<string, number>;
-  budget_max: number | null; unavailable: DateSpan[]; unavailable_text: string | null; car_seats: number | null;
+  budget_max: number | null; unavailable: DateSpan[]; car_seats: number | null;
   answered: boolean; suggested_interests: Record<string, number>;
 };
 export type Place = {
@@ -116,7 +116,7 @@ export async function joinPlan(id: string, name: string) {
 }
 
 export type Answers = {
-  interests: Record<string, number>; budget_max: number; unavailable: DateSpan[]; unavailable_text: string | null;
+  interests: Record<string, number>; budget_max: number; unavailable: DateSpan[];
   car_seats: number | null;
 };
 export const saveAnswers = (id: string, answers: Answers) => api<Me>(`plans/${id}/me`, { method: "PUT", body: json(answers), planId: id });

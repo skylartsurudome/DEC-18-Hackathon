@@ -31,12 +31,11 @@ def test_others_budgets_are_hidden(client):
     org = create_plan(client)
     answer(client, org["plan_id"], org["token"], budget_max=333.33)
     ben = join(client, org["plan_id"], "Ben")
-    answer(client, org["plan_id"], ben["token"], budget_max=444.44, unavailable=[{"start": "2027-03-06", "end": "2027-03-07"}],
-           unavailable_text="midterm on the 8th")
+    answer(client, org["plan_id"], ben["token"], budget_max=444.44, unavailable=[{"start": "2027-03-06", "end": "2027-03-07"}])
     as_ben = client.get(f"/v1/plans/{org['plan_id']}", headers=auth(ben["token"])).text
     assert "333.33" not in as_ben and "444.44" in as_ben
     as_ana = client.get(f"/v1/plans/{org['plan_id']}", headers=auth(org["token"])).text
-    assert "444.44" not in as_ana and "midterm" not in as_ana and "2027-03-06" not in as_ana
+    assert "444.44" not in as_ana and "2027-03-06" not in as_ana
     assert "token_hash" not in as_ana
 
 

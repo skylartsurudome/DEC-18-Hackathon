@@ -18,7 +18,6 @@ export default function AnswerForm({ planId, me, interests, dateStart, dateEnd, 
     () => new Set(me.answered ? Object.keys(me.interests).filter((k) => me.interests[k] > 0) : suggested));
   const [budget, setBudget] = useState(me.budget_max != null ? String(me.budget_max) : "");
   const [ranges, setRanges] = useState<DateSpan[]>(me.unavailable);
-  const [note, setNote] = useState(me.unavailable_text ?? "");
   const [drives, setDrives] = useState(me.car_seats != null);
   const [seats, setSeats] = useState(me.car_seats ?? 5);
   const [busy, setBusy] = useState(false);
@@ -42,7 +41,7 @@ export default function AnswerForm({ planId, me, interests, dateStart, dateEnd, 
     try {
       await saveAnswers(planId, {
         interests: Object.fromEntries([...picked].map((k) => [k, 1])), budget_max: amount,
-        unavailable: ranges.filter((r) => r.start && r.end), unavailable_text: note.trim() || null,
+        unavailable: ranges.filter((r) => r.start && r.end),
         car_seats: drives ? seats : null,
       });
       onSaved();
@@ -107,11 +106,6 @@ export default function AnswerForm({ planId, me, interests, dateStart, dateEnd, 
             Add dates
           </button>
         )}
-        <div className="pt-2">
-          <label htmlFor="busy-note" className="text-sm text-fog">Anything else about your schedule? (optional)</label>
-          <input id="busy-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={500}
-            placeholder="e.g. busy until the 12th, no Sundays" className={input} />
-        </div>
       </fieldset>
 
       <fieldset className="space-y-3">

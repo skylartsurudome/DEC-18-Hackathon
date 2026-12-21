@@ -82,7 +82,6 @@ def build_synapse_input(plan: Plan, people: list[Participant]) -> SynapseInput:
 
 def build_ordinal_input(plan: Plan, people: list[Participant], brief: ExperienceBrief,
                         any_day: bool = False) -> OrdinalInput:
-    from jump_ordinal.adapters.manual import parse_availability
     z = ZoneInfo(plan.tz)
     constraints: list[SchedulingConstraint] = []
     for p in people:
@@ -91,8 +90,6 @@ def build_ordinal_input(plan: Plan, people: list[Participant], brief: Experience
             constraints.append(SchedulingConstraint(
                 constraint_id=f"busy_{p.id}_{i}", user_id=p.id, kind="busy", hard=True, public_reason="busy",
                 start=datetime.combine(a, time(0), z), end=datetime.combine(b + timedelta(days=1), time(0), z)))
-        if p.unavailable_text:
-            constraints += parse_availability(p.unavailable_text, p.id, plan.date_start, plan.date_end, plan.tz)
     drives = [round(x.drive_hours * 60) for x in plan.places]
     req = SchedulingRequest(
         experience_id=brief.experience_id, group_id=brief.group_id, participants=[p.id for p in people],

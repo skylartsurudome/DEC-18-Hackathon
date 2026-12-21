@@ -95,7 +95,7 @@ def test_reads_are_not_limited(client, monkeypatch):
 def test_json_body_over_1mb_is_413(client):
     org = create_plan(client)
     r = client.put(f"/v1/plans/{org['plan_id']}/me", headers=auth(org["token"]),
-                   json={"interests": {}, "budget_max": 300, "unavailable_text": "x" * 1_100_000})
+                   json={"interests": {"x" * 1_100_000: 1}, "budget_max": 300})
     assert r.status_code == 413 and r.json()["ok"] is False
 
 

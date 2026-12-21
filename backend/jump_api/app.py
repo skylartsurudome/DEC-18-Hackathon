@@ -64,7 +64,7 @@ FIELD_NAMES = {
     "organizer_name": "Name", "name": "Name", "idea": "Plan idea", "date_start": "Start date", "date_end": "End date",
     "nights_min": "Minimum nights", "nights_max": "Maximum nights", "tz": "Time zone", "chat_text": "Pasted chat",
     "origin": "Starting point", "destination": "Destination", "title": "Title", "budget_max": "Budget",
-    "interests": "Interests", "unavailable": "Unavailable dates", "unavailable_text": "Note", "car_seats": "Car seats",
+    "interests": "Interests", "unavailable": "Unavailable dates", "car_seats": "Car seats",
     "price_per_night": "Price per night", "fees": "Fees", "sleeps": "Sleeps", "drive_hours": "Drive time",
     "distance_miles": "Distance", "bedrooms": "Bedrooms", "features": "Features", "url": "Link",
     "price_per_person": "Price per person", "interest": "Interest", "hours": "Hours", "seats": "Seats",

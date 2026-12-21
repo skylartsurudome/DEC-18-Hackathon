@@ -172,7 +172,6 @@ class Answers(Strict):
     interests: dict[str, float] = Field(default_factory=dict, max_length=20)
     budget_max: float = Field(ge=10, le=20_000)
     unavailable: list[DateSpan] = Field(default_factory=list, max_length=20)
-    unavailable_text: Optional[str] = Field(None, max_length=500)
     car_seats: Optional[int] = Field(None, ge=2, le=9)
 
     @field_validator("interests")

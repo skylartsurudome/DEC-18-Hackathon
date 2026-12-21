@@ -36,8 +36,8 @@ export default function Privacy() {
             people in it and whether they&apos;ve answered. Share the link only with the group.</li>
           <li><strong>People in the plan</strong> see the places, the options and the chosen trip, who&apos;s in, and each
             person&apos;s share of the costs.</li>
-          <li><strong>Only you</strong> see your own answers: what you&apos;re into, your budget, the days you can&apos;t do
-            and your schedule note. Everyone else only sees whether an option works for you: that it fits everyone&apos;s
+          <li><strong>Only you</strong> see your own answers: what you&apos;re into, your budget and the days you can&apos;t
+            do. Everyone else only sees whether an option works for you: that it fits everyone&apos;s
             budget, and, if you can&apos;t make an option&apos;s dates, that you can&apos;t (not why).</li>
           <li><strong>Photos and messages</strong> are visible only to people in the plan. Photos are shown through
             links that stop working after an hour.</li>
