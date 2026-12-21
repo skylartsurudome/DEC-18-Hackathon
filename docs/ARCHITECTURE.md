@@ -39,9 +39,12 @@ as `X-Jump-Token`; only its SHA-256 hash is stored. The organizer's token carrie
 The website's privacy page (`frontend/src/app/(product)/privacy/page.tsx`) describes these rules in plain words:
 change the code and that page together.
 
-Privacy rules the views enforce: nobody sees another person's budget, unavailable dates or notes; configurations
-rejected for someone's budget are counted but not plotted; options never include the engines' brief or schedule.
-Every write is rate limited (per IP for anonymous actions, per plan for engine runs), and request bodies are capped
+Privacy rules the views enforce: nobody sees another person's budget or unavailable dates; configurations rejected
+for someone's budget are counted but not plotted; options carry no per-person satisfaction scores; the engines'
+brief and schedule (everyone's budgets and busy dates) are used for one run and never stored. Leaving a plan, or
+being removed, deletes that person's answers, reply, photos, messages and chat suggestion, and the recap.
+Every write counts against a per-IP limit; the expensive ones also have per-IP limits and per-plan limits that only
+the plan's members count against (a stranger can't use up a plan's limits). Request bodies are capped
 (photos 11 MB, `/v1/run` 5 MB, everything else 1 MB). Errors are `{"ok": false, "error": "<a sentence>"}`.
 
 ## The engine API
@@ -60,8 +63,10 @@ answer is `{"request_id", "contract", "ok", "payload", "error", "is_mock"}`.
 Accepted contracts: `SynapseInput`, `SynapseAnalyze`, `ExperienceFeedback`, `OrdinalInput`, `SchedulingRequest`,
 `AvailabilityRevisionRequest`, `OrdinalInsightsRequest`, `OrdinalFeedback`, `AtlasInput`, `AtlasDemo`,
 `EventProposal`, `RSVP`, `ConfirmedEvent`, `NostalgiaInput`, `NostalgiaChatPaste`. When Atlas finds nothing
-feasible, the backend asks Ordinal for revised windows once and re-plans. Event RSVPs and approved Synapse feedback
-live in a small key-value store (`$JUMP_DATA_DIR/kv.json`, default `.jump-data/`); Plan 2 moves state to a database.
+feasible, the backend asks Ordinal for revised windows once and re-plans. The demos' scratch state (the demo event
+card's RSVPs, approved Synapse feedback, Ordinal's consented scheduling nudges) lives in `$JUMP_DATA_DIR` (default
+`.jump-data/`): `kv.json` keeps the newest 1,000 keys and `ordinal_learned.json` the newest 500 people. Real plans
+live in the database, never there.
 
 ## The four engines
 
