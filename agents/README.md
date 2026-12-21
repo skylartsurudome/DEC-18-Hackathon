@@ -1,24 +1,23 @@
 # agents/
 
-One directory per Jump agent. Each is independently runnable, testable and publishable.
+One directory per Jump engine. Each is a plain Python package installed by the root `pyproject.toml`
+(`bash scripts/setup.sh`) and tested on its own.
 
-| Agent | Owner | Branch | Port | Entry point |
-|---|---|---|---|---|
-| Synapse | Skylar | `skylar/synapse` | 8101 | `agents/synapse/agent.py` |
-| Ordinal | Jared | `jared/ordinal` | 8102 | `agents/ordinal/agent.py` |
-| Atlas | Skylar | `skylar/atlas` | 8103 | `agents/atlas/agent.py` |
-| Nostalgia | Jared | `jared/nostalgia` | 8104 | `agents/nostalgia/agent.py` |
+| Engine | Job | Package | Main entry point |
+|---|---|---|---|
+| Synapse | What does the group actually want? | `jump_synapse` | `core.run(SynapseInput) -> ExperienceBrief` |
+| Ordinal | When is everyone genuinely free? | `jump_ordinal` | `core.run(OrdinalInput) -> SchedulingResult` |
+| Atlas | Thousands of trips simulated, three worth taking | `jump_atlas` | `core.run(AtlasInput) -> AtlasPlan` |
+| Nostalgia | The trip, remembered | `jump_nostalgia` | `core.run(NostalgiaInput) -> ExperienceRecap` |
 
-Layout of every agent:
+Layout of every engine:
 
 ```
-agent.py              uAgent entry point (chat protocol + structured protocol + REST)
-src/jump_<agent>/     the engine: core.py (entry points), baseline.py (day-one heuristic), your modules
-tests/                pytest; test_contract.py must stay green
-fixtures/             agent-specific sample data (shared data lives in shared/fixtures/)
-ui/                   standalone demo page for this agent
-requirements.txt      agent-specific deps only
-README.md             developer docs (also published to Agentverse as the agent README)
-MARKETPLACE.md        Agentverse / ASI:One listing copy
-CLAUDE.md             instructions for the Claude Code session that owns this agent
+src/jump_<engine>/    the engine: core.py (entry points), baseline.py (day-one heuristic, reference only), modules
+tests/                pytest; test_contract.py guarantees the shared contracts still hold
+fixtures/             engine-specific sample data (shared data lives in shared/fixtures/)
+scripts/              helpers (offline recordings for the demo UI, exports)
+README.md             what the engine does, its entry points and how to test it
 ```
+
+Contracts between engines live in `shared/jump_shared/contracts.py`.

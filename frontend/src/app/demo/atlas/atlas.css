@@ -1,0 +1,3 @@
+.atlas-root .font-display { font-family: var(--font-archivo), var(--font-geist-sans), sans-serif; }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .atlas-root * { animation: none !important; scroll-behavior: auto !important; } }

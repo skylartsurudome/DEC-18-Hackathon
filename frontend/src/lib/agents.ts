@@ -1,11 +1,11 @@
-// Server-side helpers for calling Jump agents over their REST endpoints.
-// Agents run locally on 8101-8104 (bash scripts/run-demo.sh) or wherever JUMP_<AGENT>_URL points.
+// Server-side helpers for calling the Jump backend (FastAPI, `uvicorn jump_api.main:app`).
+// One endpoint serves all four engines: POST {JUMP_API_URL}/v1/run with { contract, payload }.
 
 export const AGENTS = {
-  synapse: { port: 8101, title: "Synapse" },
-  ordinal: { port: 8102, title: "Ordinal" },
-  atlas: { port: 8103, title: "Atlas" },
-  nostalgia: { port: 8104, title: "Nostalgia" },
+  synapse: { title: "Synapse" },
+  ordinal: { title: "Ordinal" },
+  atlas: { title: "Atlas" },
+  nostalgia: { title: "Nostalgia" },
 } as const;
 
 export type AgentKey = keyof typeof AGENTS;
@@ -14,37 +14,40 @@ export function isAgentKey(k: string): k is AgentKey {
   return k in AGENTS;
 }
 
-export function agentBaseUrl(agent: AgentKey | "conductor"): string {
-  const envKey = `JUMP_${agent.toUpperCase()}_URL`;
-  const fromEnv = process.env[envKey];
-  if (fromEnv) return fromEnv.replace(/\/$/, "");
-  const port = agent === "conductor" ? 8100 : AGENTS[agent].port;
-  return `http://127.0.0.1:${port}`;
+export function apiBaseUrl(): string {
+  return (process.env.JUMP_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 }
 
 export type AgentResponse<T = unknown> = {
   request_id: string;
   contract: string;
   ok: boolean;
-  experience_id?: string | null;
   payload: T;
   error?: string | null;
   is_mock: boolean;
+  /** HTTP status the backend answered with (200 on success, 4xx for bad input, 5xx for engine errors). */
+  status?: number;
 };
 
-export async function callAgent<T = unknown>(
-  agent: AgentKey,
+/** Run one engine contract. Error answers from the backend come back as JSON (ok: false); network failures throw.
+ * Pass the visitor's IP (see client-ip.ts) so the backend's rate limits count each visitor separately. */
+export async function runContract<T = unknown>(
   contract: string,
   payload: unknown,
-  timeoutMs = 120_000,
+  { timeoutMs = 120_000, clientIp }: { timeoutMs?: number; clientIp?: string } = {},
 ): Promise<AgentResponse<T>> {
-  const res = await fetch(`${agentBaseUrl(agent)}/${agent}/run`, {
+  const res = await fetch(`${apiBaseUrl()}/v1/run`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...(clientIp ? { "x-forwarded-for": clientIp } : {}) },
     body: JSON.stringify({ request_id: crypto.randomUUID(), contract, payload }),
     signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`${agent} HTTP ${res.status}`);
-  return (await res.json()) as AgentResponse<T>;
+  let body: AgentResponse<T>;
+  try {
+    body = (await res.json()) as AgentResponse<T>;
+  } catch {
+    throw new Error(`backend HTTP ${res.status} (not JSON)`);
+  }
+  return { ...body, status: res.status };
 }

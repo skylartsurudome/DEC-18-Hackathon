@@ -1,63 +1,51 @@
-# Synapse by Jump
+# Synapse: what the group actually wants
 
-![tag:jump](https://img.shields.io/badge/jump-FF5A36)
-![tag:group-decision](https://img.shields.io/badge/group--decision-FF5A36)
-![tag:consensus](https://img.shields.io/badge/consensus-FF5A36)
-![tag:social](https://img.shields.io/badge/social-FF5A36)
-![tag:travel](https://img.shields.io/badge/travel-FF5A36)
-![tag:recommendation](https://img.shields.io/badge/recommendation-FF5A36)
-![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
+**Turn messy group conversations and conflicting individual preferences into one actionable recommendation that
+balances everyone's needs.**
 
-**Turn messy group conversations and conflicting individual preferences into one actionable recommendation that balances everyone's needs.**
+Synapse is one of Jump's four engines (see the [root README](../../README.md)). It reads a group chat plus what
+people say they like and produces an `ExperienceBrief`: the plan idea, ranked destinations, each person's
+preferences and budget, and a consensus that explains how everyone is included.
 
-Synapse is one of the four agents behind [Jump](../../README.md) ("make it out of the group chat"), and it is
-fully usable on its own. Built on Fetch.ai uAgents with the Agent Chat Protocol, so you can talk to it from
-ASI:One or call it from your own agent.
+## What it does
 
-## Try it in 30 seconds
+Paste a group chat (or send structured messages, shared TikTok/YouTube/Instagram links and profiles) and Synapse:
 
-Send it any message (e.g. "hi") and it runs on a sample friend group (fictional data) so you see what it does.
-Then send your own data as a `SynapseInput` JSON object.
+1. **Reads the chat like a friend would**: proposals, destinations, slang ("I'm down if it's not expensive",
+   "lowkey I'd rather do a cabin than ski"), jokes vs. real plans, commitments vs. reactions (a 👍 is never a
+   commitment), soft vs. hard budgets ("ideally under 200, 240 is my absolute max"), blockers ("midterm the 19th",
+   "I work fridays till 2"), car offers ("outback fits 5").
+2. **Builds a preference profile per person** with evidence for every signal. People can correct it; corrections win.
+3. **Searches experience bundles** (core + optional parts, e.g. "cozy cabin + photo spots, optional skiing") and
+   scores them for average happiness, the least-happy person, enthusiasm, dissent and turn-taking fairness.
+   Nobody is ever forced into something they strongly dislike.
+4. **Explains how each person is included**, flags forgotten plans ("Yosemite has come up 7 times since Sep 18"),
+   asks the open questions (who drives the second car?) and hands a `SchedulingRequest` (public reasons only)
+   to a scheduler.
 
-Example prompts:
-- "My friends keep saying we should go somewhere this winter. Here's our chat: ... What should we actually do?"
-- "Six of us want different things: skiing, a cozy cabin, photography. One person has a $200 budget. What plan works for everyone?"
-- "Which plans has my group talked about the most but never done?"
+## Entry points (`src/jump_synapse/core.py`)
 
-## Use it from your agent
+- `run(SynapseInput) -> ExperienceBrief` and `run_payload(dict)`: the brief for Ordinal and Atlas.
+- `run_analysis(SynapseInput) -> SynapseAnalysis` and `analyze_payload(dict)`: per-person signals with evidence
+  (used by the demo UI).
+- `parsing.parse_chat(text) -> (GroupProfile, messages)`: WhatsApp/iMessage-style pasted chats.
+- `apply_feedback(profiles, ExperienceFeedback)`: approved post-trip feedback updates preferences.
+- `demo_input()`, `summarize(brief)`, `handle_chat(text)`: the labeled Tahoe sample and a text interface.
 
-```python
-from jump_shared.envelope import AgentRequest, AgentResponse   # or copy the two models below
-# AgentRequest(request_id: str, contract: str, payload: dict, experience_id: str | None)
-# AgentResponse(request_id, contract, ok: bool, payload: dict, error: str | None, is_mock: bool)
-reply, status = await ctx.send_and_receive(
-    "<SYNAPSE_AGENT_ADDRESS>",
-    AgentRequest(request_id="r1", contract="SynapseInput", payload=my_input_dict),
-    response_type=AgentResponse, timeout=60)
-```
+Over HTTP, the backend serves this engine through `POST /v1/run` with the contracts `SynapseInput`, `SynapseAnalyze`, `ExperienceFeedback` (see
+`docs/ARCHITECTURE.md`).
 
-Or over HTTP when running locally: `POST http://127.0.0.1:8101/synapse/run` with the same JSON body.
-Input/output JSON Schemas: `shared/contracts/SynapseInput.schema.json` -> `shared/contracts/ExperienceBrief.schema.json`.
-Sample payloads: `shared/events/`.
+## Code map (`src/jump_synapse/`)
 
-Good for: group trip planning, team offsites, survey consensus, group purchasing, community event discovery, collaborative recommendations.
+`lexicon.py` (slang, intent, budgets, blockers, gazetteer) · `extract.py` (signals, optional batched LLM pass) ·
+`utility.py` (member x option matrix) · `consensus.py` (bundles, priorities, fairness) · `forgotten.py` ·
+`brief.py` (assembles `ExperienceBrief` + UI analysis) · `parsing.py` (pasted chats) · `profiles.py` (corrections,
+feedback) · `store.py` (approved feedback preferences) · `connectors/` (oEmbed for shared links) · `baseline.py`
+(old heuristic, kept for reference only).
 
-## Status
+## Tests
 
-| Capability | State |
-|---|---|
-| uAgent + chat protocol + structured protocol + REST | working |
-| Engine | **baseline heuristic** (being replaced by the full engine) |
-| Agentverse mailbox / ASI:One | not yet verified |
+`bash scripts/test-all.sh` from the repo root (or `cd agents/synapse && python -m pytest -q tests`). Everything is
+deterministic with no API key; the optional LLM pass uses `jump_shared.llm.get_llm()` and falls back to rules.
 
-_Data honesty: every response says whether it used live data or sample data (`provenance.mode`)._
-
-## Developer notes
-
-- Owner: Skylar · branch `skylar/synapse` · port 8101 · master prompt `prompts/SKYLAR_SYNAPSE.md`
-- Run: `bash scripts/run-agent.sh synapse` · Test: `bash scripts/test-all.sh synapse` · Chat: `python scripts/chat_test.py synapse "hi"`
-- Code: `agent.py` (entry), `src/jump_synapse/core.py` (entry points), `src/jump_synapse/baseline.py` (day-one heuristic)
-
-## Handoff notes
-
-_(The owning session appends what was built, what is mocked, and how to demo it.)_
+_Data honesty: every output says whether it used live or sample data (`provenance.mode`)._

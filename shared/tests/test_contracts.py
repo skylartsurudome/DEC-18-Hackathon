@@ -1,4 +1,4 @@
-"""Shared foundation tests: fixtures validate, IDs are stable, envelopes round-trip."""
+"""Shared foundation tests: fixtures validate, IDs are stable, contracts round-trip as JSON."""
 
 import json
 from pathlib import Path
@@ -6,8 +6,7 @@ from pathlib import Path
 import pytest
 
 from jump_shared import fixtures as fx
-from jump_shared.contracts import CONTRACTS, ExperienceBrief, SchedulingRequest
-from jump_shared.envelope import AgentResponse, pack_request, pack_response, unpack
+from jump_shared.contracts import CONTRACTS, ExperienceBrief, to_payload
 from jump_shared.ids import stable_id
 
 EVENTS = Path(__file__).resolve().parents[1] / "events"
@@ -52,19 +51,11 @@ def test_experience_id_survives_every_handoff():
     assert ids == {fx.EXPERIENCE_ID}
 
 
-def test_envelope_round_trip():
+def test_to_payload_round_trip():
     brief = ExperienceBrief.model_validate(json.loads((EVENTS / "03_synapse_to_atlas.ExperienceBrief.json").read_text()))
-    req = pack_request("ExperienceBrief", brief)
-    assert req.experience_id == brief.experience_id
-    resp = pack_response(req.request_id, brief, is_mock=True)
-    again = unpack(AgentResponse.parse_raw(resp.json()), ExperienceBrief)
-    assert again == brief
-
-
-def test_error_response_raises():
-    resp = AgentResponse(request_id="r", contract="X", ok=False, error="boom")
-    with pytest.raises(RuntimeError):
-        unpack(resp, SchedulingRequest)
+    data = to_payload(brief)
+    assert isinstance(data, dict) and isinstance(data["participants"], list)
+    assert ExperienceBrief.model_validate(data) == brief
 
 
 def test_stable_ids_are_deterministic():

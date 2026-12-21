@@ -25,7 +25,7 @@ from jump_shared import fixtures as fx  # noqa: E402
 from jump_shared.contracts import (  # noqa: E402
     AtlasInput, AvailabilityRevisionRequest, ExperienceFeedback, NostalgiaInput, OrdinalInput, SynapseInput,
 )
-from jump_shared.envelope import to_payload  # noqa: E402
+from jump_shared.contracts import to_payload  # noqa: E402
 
 
 def engine(agent: str):

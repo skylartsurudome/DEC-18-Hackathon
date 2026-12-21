@@ -42,3 +42,9 @@ out/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Local backend data (dev key-value store, SQLite, media)
+.jump-data/
+
+# Vercel project link (vercel link)
+.vercel/

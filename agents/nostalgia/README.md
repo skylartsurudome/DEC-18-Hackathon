@@ -1,63 +1,57 @@
-# Nostalgia by Jump
+# Nostalgia: the trip, remembered
 
-![tag:jump](https://img.shields.io/badge/jump-FF5A36)
-![tag:memories](https://img.shields.io/badge/memories-FF5A36)
-![tag:recap](https://img.shields.io/badge/recap-FF5A36)
-![tag:photos](https://img.shields.io/badge/photos-FF5A36)
-![tag:storytelling](https://img.shields.io/badge/storytelling-FF5A36)
-![tag:social](https://img.shields.io/badge/social-FF5A36)
-![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
+**Turn photos, videos, conversations and shared experiences into a personalized, emotionally engaging recap
+people actually want to share.**
 
-**Transform photos, videos, conversations and shared experiences into a personalized, emotionally engaging recap people actually want to share.**
+Give Nostalgia what a group chose to share about a trip, a hackathon, a season or a wedding weekend: photos and
+clips, the group chat, approved quotes, the plan and what actually happened. It returns a story-style recap
+(11 kinds of slides) where **every number, award and joke is backed by evidence from your data**:
 
-Nostalgia is one of the four agents behind [Jump](../../README.md) ("make it out of the group chat"), and it is
-fully usable on its own. Built on Fetch.ai uAgents with the Agent Chat Protocol, so you can talk to it from
-ASI:One or call it from your own agent.
+- **How it started → You made it out of the group chat**: the original "are we ever actually going?" message
+  and the days from first idea to the real thing (computed from timestamps).
+- **The numbers**: days, miles, photos, activities, reactions, group spend; each with `derived_from`.
+- **Funniest moment**: ranked by reactions, laughing emoji, linked photos and plan-vs-reality, with a
+  documented tie-break. Example from the sample: *"Four weeks of planning. Six alarms. Zero people awake for
+  sunrise."*, generated only because the itinerary and a 5-😂 message support every part of it.
+- **Quote of the trip, group awards** (Designated Photographer, Head Chef, Most Optimistic Planner, Plan B
+  Champion...; each with a threshold and receipts; never negative), **expectations vs reality** (planned vs
+  actual itinerary: happened / changed / skipped / bonus), **highlight reel** (near-duplicates grouped, best
+  shot kept: a blurry photo of everyone laughing beats a perfect landscape), **friendship**, and
+  **"Where are we going next?"**.
 
-## Try it in 30 seconds
+Private by default: only media with `approved_for_recap` and quotes with `approved` are used, people are known
+only by explicit tags (no face recognition), and slides start unapproved until a participant approves them.
 
-Send it any message (e.g. "hi") and it runs on a sample friend group (fictional data) so you see what it does.
-Then send your own data as a `NostalgiaInput` JSON object.
+Nostalgia is one of Jump's four engines (see the [root README](../../README.md)).
 
-Example prompts:
-- "Make a recap of our Tahoe trip from these photos and our group chat."
-- "What was the funniest moment of our trip, based on the chat reactions?"
-- "Create group awards for our hackathon team from our messages and photos."
+## Entry points (`src/jump_nostalgia/core.py`)
 
-## Use it from your agent
+- `run(NostalgiaInput) -> ExperienceRecap` and `run_payload(dict)`: the recap for an `ExperienceMemory`.
+- `run_pasted(text)` / `run_paste_payload(dict)`: a recap built only from a pasted group chat (WhatsApp, iMessage
+  or `Name: message` lines); dates and durations are claimed only when the text has timestamps.
+- `demo_input(viewer_user_id=None)`, `summarize(recap)`, `handle_chat(text)`: the labeled samples and a text
+  interface.
 
-```python
-from jump_shared.envelope import AgentRequest, AgentResponse   # or copy the two models below
-# AgentRequest(request_id: str, contract: str, payload: dict, experience_id: str | None)
-# AgentResponse(request_id, contract, ok: bool, payload: dict, error: str | None, is_mock: bool)
-reply, status = await ctx.send_and_receive(
-    "<NOSTALGIA_AGENT_ADDRESS>",
-    AgentRequest(request_id="r1", contract="NostalgiaInput", payload=my_input_dict),
-    response_type=AgentResponse, timeout=60)
-```
+Over HTTP, the backend serves this engine through `POST /v1/run` with the contracts `NostalgiaInput`, `NostalgiaChatPaste` (see
+`docs/ARCHITECTURE.md`).
 
-Or over HTTP when running locally: `POST http://127.0.0.1:8104/nostalgia/run` with the same JSON body.
-Input/output JSON Schemas: `shared/contracts/NostalgiaInput.schema.json` -> `shared/contracts/ExperienceRecap.schema.json`.
-Sample payloads: `shared/events/`.
+## Code map (`src/jump_nostalgia/`)
 
-Good for: travel apps, event platforms, weddings, sports teams, universities, festivals, family photo apps, hackathon organizers.
+`core.py` entry points · `engine.py` pipeline · `ingest.py` media (EXIF, dHash, palettes, ffprobe) · `dedupe.py` ·
+`vision.py` (optional Claude captions) · `moments.py` · `humor.py` · `reality.py` · `stats.py` · `awards.py` ·
+`story.py` · `palette.py` · `approvals.py` · `paste.py` · `chat.py` · `export/` (PNG cards, story video) ·
+`models.py` · `samples.py`. `baseline.py` is kept as the day-one reference.
 
-## Status
+- Exports: `python agents/nostalgia/scripts/export_recap.py [--sample hackathon] [--viewer usr_leo] [--approve-all]`
+  writes to `agents/nostalgia/output/<recap_id>/` (gitignored).
+- The demo UI's offline cache is rebuilt with `python agents/nostalgia/scripts/build_ui_cache.py`.
+- Env knobs: `NOSTALGIA_VISION=false`, `NOSTALGIA_VISION_MAX=8`, `NOSTALGIA_FETCH_REMOTE=true` (download http(s)
+  media for analysis), `NOSTALGIA_MEDIA_ROOTS=/path/a:/path/b` (extra local folders it may read),
+  `NOSTALGIA_LLM=off` (skip the optional AI-written intro line).
 
-| Capability | State |
-|---|---|
-| uAgent + chat protocol + structured protocol + REST | working |
-| Engine | **baseline heuristic** (being replaced by the full engine) |
-| Agentverse mailbox / ASI:One | not yet verified |
+## Tests
 
-_Data honesty: every response says whether it used live data or sample data (`provenance.mode`)._
+`bash scripts/test-all.sh` from the repo root (or `cd agents/nostalgia && python -m pytest -q tests`).
 
-## Developer notes
-
-- Owner: Jared · branch `jared/nostalgia` · port 8104 · master prompt `prompts/JARED_NOSTALGIA.md`
-- Run: `bash scripts/run-agent.sh nostalgia` · Test: `bash scripts/test-all.sh nostalgia` · Chat: `python scripts/chat_test.py nostalgia "hi"`
-- Code: `agent.py` (entry), `src/jump_nostalgia/core.py` (entry points), `src/jump_nostalgia/baseline.py` (day-one heuristic)
-
-## Handoff notes
-
-_(The owning session appends what was built, what is mocked, and how to demo it.)_
+_Data honesty: every response says whether it used live or sample data (`provenance.mode`); sample media is
+badged in the UI._

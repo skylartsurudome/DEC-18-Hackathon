@@ -1,10 +1,10 @@
 """Contract tests for atlas. Keep these green: they guarantee the other three agents can integrate."""
 
+import json
 import asyncio
 
 from jump_shared import fixtures as fx
-from jump_shared.contracts import AtlasInput, AtlasPlan
-from jump_shared.envelope import pack_request, unpack
+from jump_shared.contracts import AtlasPlan
 from jump_atlas import core
 
 
@@ -24,10 +24,9 @@ def test_demo_input_produces_valid_contract():
             assert cap is None or share <= cap + 1e-6, f"{uid} pays {share} > cap {cap}"
 
 
-def test_envelope_round_trip():
+def test_json_round_trip():
     inp = core.demo_input()
-    req = pack_request("AtlasInput", inp)
-    out = core.run_payload(req.payload)
+    out = core.run_payload(json.loads(inp.model_dump_json()))
     assert out.experience_id == fx.EXPERIENCE_ID
 
 

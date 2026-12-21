@@ -11,10 +11,9 @@ Provider selection (``JUMP_LLM_PROVIDER``):
   * ``anthropic`` - Claude via the official Anthropic SDK (default model claude-opus-5-5,
                     override with ``JUMP_ANTHROPIC_MODEL``). Credentials: ANTHROPIC_API_KEY
                     or an ``ant auth login`` profile.
-  * ``asi1``      - ASI:One (OpenAI-compatible endpoint https://api.asi1.ai/v1), key ASI_ONE_API_KEY.
   * ``mock``      - no network. ``structured`` returns None and ``text`` returns a labeled
                     placeholder, so callers MUST keep a deterministic fallback path.
-  * ``auto``      - (default) anthropic if credentials exist, else asi1 if key exists, else mock.
+  * ``auto``      - (default) anthropic if credentials exist, else mock.
 
 Design rule: use LLMs for language (extraction, ideas, explanations). Use code for
 numbers, constraints, costs and optimization.
@@ -27,7 +26,6 @@ import logging
 import os
 from typing import Optional, TypeVar
 
-import httpx
 from pydantic import BaseModel, ValidationError
 
 from .config import load_env
@@ -106,34 +104,12 @@ class AnthropicLLM(LLM):
             return None
 
 
-class ASI1LLM(LLM):
-    """ASI:One chat completions (OpenAI-compatible REST)."""
-
-    name = "asi1"
-
-    def __init__(self) -> None:
-        self.key = os.environ["ASI_ONE_API_KEY"]
-        self.model = os.getenv("JUMP_ASI1_MODEL", "asi1")
-        self.base = os.getenv("JUMP_ASI1_BASE_URL", "https://api.asi1.ai/v1")
-
-    def text(self, system: str, user: str, max_tokens: int = 4000) -> str:
-        r = httpx.post(
-            f"{self.base}/chat/completions",
-            headers={"Authorization": f"Bearer {self.key}"},
-            json={"model": self.model, "max_tokens": max_tokens,
-                  "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
-            timeout=float(os.getenv("JUMP_LLM_TIMEOUT", "90")),
-        )
-        r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"] or ""
-
-
 class MockLLM(LLM):
     name = "mock"
     is_mock = True
 
     def text(self, system: str, user: str, max_tokens: int = 4000) -> str:
-        return "[mock LLM: set ANTHROPIC_API_KEY or ASI_ONE_API_KEY for generated text]"
+        return "[mock LLM: set ANTHROPIC_API_KEY for generated text]"
 
     def structured(self, system: str, user: str, schema: type[T], max_tokens: int = 8000) -> Optional[T]:
         return None
@@ -158,8 +134,6 @@ def get_llm(force: Optional[str] = None) -> LLM:
     try:
         if choice == "anthropic" or (choice == "auto" and _has_anthropic_credentials()):
             llm = AnthropicLLM()
-        elif choice == "asi1" or (choice == "auto" and os.getenv("ASI_ONE_API_KEY")):
-            llm = ASI1LLM()
         else:
             llm = MockLLM()
     except Exception as exc:  # missing SDK or key -> never block the demo

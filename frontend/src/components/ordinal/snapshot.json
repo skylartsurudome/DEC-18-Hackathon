@@ -1,0 +1,1317 @@
+{
+ "_note": "Recorded in-process run of the Ordinal engine on the fictional Tahoe sample; shown only when the backend is offline.",
+ "request": {
+  "experience_id": "exp_tahoe_winter_2027",
+  "group_id": "grp_the_group_chat",
+  "participants": [
+   "usr_maya",
+   "usr_theo",
+   "usr_priya",
+   "usr_jordan",
+   "usr_sam",
+   "usr_leo"
+  ],
+  "activity_type": "ski_trip",
+  "location_hint": "Lake Tahoe",
+  "duration": {
+   "min_hours": null,
+   "max_hours": null,
+   "min_nights": 1,
+   "max_nights": 3,
+   "preferred_nights": 2
+  },
+  "search_range": {
+   "start": "2027-01-08",
+   "end": "2027-01-24"
+  },
+  "min_participants": 5,
+  "travel_minutes_each_way": 210,
+  "constraints": [],
+  "preferred_days": [
+   "fri",
+   "sat",
+   "sun"
+  ]
+ },
+ "result": {
+  "experience_id": "exp_tahoe_winter_2027",
+  "windows": [
+   {
+    "window_id": "win_4fd6462706e2",
+    "start": "2027-01-15T16:00:00-08:00",
+    "end": "2027-01-17T15:00:00-08:00",
+    "rank": 1,
+    "participants_available": [
+     "usr_maya",
+     "usr_theo",
+     "usr_priya",
+     "usr_jordan",
+     "usr_sam",
+     "usr_leo"
+    ],
+    "participants_unavailable": [],
+    "feasibility_score": 0.976,
+    "confidence": 0.8,
+    "protected_time_respected": [
+     "Re-planned study time still fits before every deadline (1 person)",
+     "No protected study time, sleep or exam-eve overlaps for anyone who is available"
+    ],
+    "travel_buffer_minutes": 210,
+    "explanation": "Strongest option: Fri Jan 15, 4:00 PM to Sun Jan 17, 3:00 PM. All 6 are free, no one's protected study time is touched, study time for Jordan still fits before their deadlines, 2 nights, about 43.5 h on site, everyone home by 6:30 PM, Maya would skip a flexible commitment."
+   },
+   {
+    "window_id": "win_516dd3d8488f",
+    "start": "2027-01-09T18:00:00-08:00",
+    "end": "2027-01-10T13:00:00-08:00",
+    "rank": 2,
+    "participants_available": [
+     "usr_maya",
+     "usr_theo",
+     "usr_priya",
+     "usr_jordan",
+     "usr_sam",
+     "usr_leo"
+    ],
+    "participants_unavailable": [],
+    "feasibility_score": 0.958,
+    "confidence": 0.92,
+    "protected_time_respected": [
+     "No protected study time, sleep or exam-eve overlaps for anyone who is available"
+    ],
+    "travel_buffer_minutes": 210,
+    "explanation": "Option: Sat Jan 9, 6:00 PM to Sun Jan 10, 1:00 PM. All 6 are free, no one's protected study time is touched, 1 night, about 15.5 h on site, everyone home by 4:30 PM."
+   },
+   {
+    "window_id": "win_df149a3f4e04",
+    "start": "2027-01-16T16:00:00-08:00",
+    "end": "2027-01-18T18:00:00-08:00",
+    "rank": 3,
+    "participants_available": [
+     "usr_maya",
+     "usr_theo",
+     "usr_priya",
+     "usr_sam",
+     "usr_leo"
+    ],
+    "participants_unavailable": [
+     {
+      "user_id": "usr_jordan",
+      "public_reason": "protected study time"
+     }
+    ],
+    "feasibility_score": 0.89,
+    "confidence": 0.89,
+    "protected_time_respected": [
+     "Protected study time was not overridden: affected people are listed as unavailable"
+    ],
+    "travel_buffer_minutes": 210,
+    "explanation": "Option: Sat Jan 16, 4:00 PM to Mon Jan 18, 6:00 PM. 5 of 6 can come, 2 nights, about 46.5 h on site, everyone home by 9:30 PM. Missing: Jordan: protected study time."
+   }
+  ],
+  "suggested_modifications": [
+   "Sat Jan 16 trip: come back Sun Jan 17, 3:00 PM instead of Mon Jan 18, 3:00 PM and Jordan can come (protected study time); 6 of 6 in total."
+  ],
+  "negotiation_log": [
+   {
+    "round": 1,
+    "actor": "ordinal",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "Proposed 159 candidate windows across 12 date ranges from public templates; each personal agent evaluates them privately."
+   },
+   {
+    "round": 1,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_9955383edad4",
+    "public_reason": "Fri Jan 8, 2:00 PM to Sun Jan 10, 3:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_d3163004737b",
+    "public_reason": "Fri Jan 15, 2:00 PM to Sun Jan 17, 3:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_6fb6b5e3cbd6",
+    "public_reason": "Sat Jan 16, 8:00 AM to Mon Jan 18, 3:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_0ce05c70daea",
+    "public_reason": "Fri Jan 22, 2:00 PM to Sun Jan 24, 3:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_maya",
+    "action": "reject",
+    "window_id": "win_0ce05c70daea",
+    "public_reason": "prior commitment"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_maya",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 124 of 159 proposed windows"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_theo",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 159 of 159 proposed windows"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_priya",
+    "action": "counter",
+    "window_id": "win_d3163004737b",
+    "public_reason": "class: could do it if we leave at 4:00 PM instead of 2:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_priya",
+    "action": "counter",
+    "window_id": "win_0ce05c70daea",
+    "public_reason": "class: could do it if we leave at 4:00 PM instead of 2:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_priya",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 129 of 159 proposed windows"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_jordan",
+    "action": "counter",
+    "window_id": "win_6fb6b5e3cbd6",
+    "public_reason": "protected study time: could do it if we come back Sun Jan 17, 3:00 PM instead of Mon Jan 18, 3:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_jordan",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 90 of 159 proposed windows"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_sam",
+    "action": "counter",
+    "window_id": "win_9955383edad4",
+    "public_reason": "work shift: could do it if we leave Sat Jan 9, 4:00 PM instead of Fri Jan 8, 2:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_sam",
+    "action": "reject",
+    "window_id": "win_0ce05c70daea",
+    "public_reason": "work shift"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_sam",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 87 of 159 proposed windows"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_leo",
+    "action": "counter",
+    "window_id": "win_9955383edad4",
+    "public_reason": "work shift: could do it if we leave at 3:00 PM instead of 2:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_leo",
+    "action": "counter",
+    "window_id": "win_d3163004737b",
+    "public_reason": "work shift: could do it if we leave at 3:00 PM instead of 2:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_leo",
+    "action": "counter",
+    "window_id": "win_0ce05c70daea",
+    "public_reason": "work shift: could do it if we leave at 3:00 PM instead of 2:00 PM"
+   },
+   {
+    "round": 1,
+    "actor": "personal-agent:usr_leo",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 117 of 159 proposed windows"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_085de2e1bf10",
+    "public_reason": "Counter: Sat Jan 9, 4:00 PM to Sun Jan 10, 3:00 PM (leave Sat Jan 9, 4:00 PM instead of Fri Jan 8, 2:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_ae7ebc1821e2",
+    "public_reason": "Counter: Fri Jan 8, 3:00 PM to Sun Jan 10, 3:00 PM (leave at 3:00 PM instead of 2:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "Counter: Fri Jan 15, 4:00 PM to Sun Jan 17, 3:00 PM (leave at 4:00 PM instead of 2:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_71d1083a8ae6",
+    "public_reason": "Counter: Fri Jan 15, 3:00 PM to Sun Jan 17, 3:00 PM (leave at 3:00 PM instead of 2:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_2d850993e270",
+    "public_reason": "Counter: Sat Jan 16, 8:00 AM to Sun Jan 17, 3:00 PM (come back Sun Jan 17, 3:00 PM instead of Mon Jan 18, 3:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_d8f10259cff1",
+    "public_reason": "Counter: Fri Jan 22, 4:00 PM to Sun Jan 24, 3:00 PM (leave at 4:00 PM instead of 2:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "ordinal",
+    "action": "propose",
+    "window_id": "win_cc8ac73c241e",
+    "public_reason": "Counter: Fri Jan 22, 3:00 PM to Sun Jan 24, 3:00 PM (leave at 3:00 PM instead of 2:00 PM)"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_maya",
+    "action": "reject",
+    "window_id": "win_d8f10259cff1",
+    "public_reason": "prior commitment"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_maya",
+    "action": "reject",
+    "window_id": "win_cc8ac73c241e",
+    "public_reason": "prior commitment"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_maya",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 5 of 7 proposed windows"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_theo",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 7 of 7 proposed windows"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_priya",
+    "action": "counter",
+    "window_id": "win_71d1083a8ae6",
+    "public_reason": "class: could do it if we leave at 4:00 PM instead of 3:00 PM"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_priya",
+    "action": "counter",
+    "window_id": "win_cc8ac73c241e",
+    "public_reason": "class: could do it if we leave at 4:00 PM instead of 3:00 PM"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_priya",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 5 of 7 proposed windows"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_jordan",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 7 of 7 proposed windows"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_sam",
+    "action": "counter",
+    "window_id": "win_ae7ebc1821e2",
+    "public_reason": "work shift: could do it if we leave Sat Jan 9, 5:00 PM instead of Fri Jan 8, 3:00 PM"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_sam",
+    "action": "reject",
+    "window_id": "win_d8f10259cff1",
+    "public_reason": "work shift"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_sam",
+    "action": "reject",
+    "window_id": "win_cc8ac73c241e",
+    "public_reason": "work shift"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_sam",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 4 of 7 proposed windows"
+   },
+   {
+    "round": 2,
+    "actor": "personal-agent:usr_leo",
+    "action": "info",
+    "window_id": null,
+    "public_reason": "accepts 7 of 7 proposed windows"
+   },
+   {
+    "round": 3,
+    "actor": "ordinal",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "Converged on Fri Jan 15, 4:00 PM to Sun Jan 17, 3:00 PM: 6 of 6 accept."
+   },
+   {
+    "round": 3,
+    "actor": "personal-agent:usr_maya",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "free"
+   },
+   {
+    "round": 3,
+    "actor": "personal-agent:usr_theo",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "free"
+   },
+   {
+    "round": 3,
+    "actor": "personal-agent:usr_priya",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "free"
+   },
+   {
+    "round": 3,
+    "actor": "personal-agent:usr_jordan",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "free"
+   },
+   {
+    "round": 3,
+    "actor": "personal-agent:usr_sam",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "free"
+   },
+   {
+    "round": 3,
+    "actor": "personal-agent:usr_leo",
+    "action": "accept",
+    "window_id": "win_4fd6462706e2",
+    "public_reason": "free"
+   }
+  ],
+  "hidden_workload_hours": {
+   "usr_priya": 3.8,
+   "usr_jordan": 17.0
+  },
+  "confidence": 0.8,
+  "provenance": {
+   "mode": "mock",
+   "sources": [
+    {
+     "name": "tahoe sample fixture",
+     "kind": "fixture",
+     "url": null,
+     "creator": null,
+     "agent_address": null,
+     "retrieved_at": null,
+     "is_mock": true
+    },
+    {
+     "name": "workload estimator (heuristic + user/history blend)",
+     "kind": "computed",
+     "url": null,
+     "creator": null,
+     "agent_address": null,
+     "retrieved_at": null,
+     "is_mock": true
+    }
+   ],
+   "generated_by": "ordinal@0.1.0",
+   "generated_at": "2026-12-19T22:23:23.278283Z",
+   "contract_version": "1.0.0",
+   "notes": [
+    "Sample data: fictional people and calendars (Tahoe fixture).",
+    "Negotiation: 2 round(s) between 6 personal agents (in-process), 72 ms."
+   ]
+  }
+ },
+ "insights": {
+  "experience_id": null,
+  "insights": {
+   "first": "2027-01-15",
+   "last": "2027-01-18",
+   "timezone": "America/Los_Angeles",
+   "people": [
+    {
+     "user_id": "usr_maya",
+     "has_data": true,
+     "hidden_workload_hours": 0.0,
+     "timeline": [
+      {
+       "start": "2027-01-15T00:00:00-08:00",
+       "end": "2027-01-15T00:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T00:30:00-08:00",
+       "end": "2027-01-15T08:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T08:30:00-08:00",
+       "end": "2027-01-16T00:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T00:30:00-08:00",
+       "end": "2027-01-16T08:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T08:30:00-08:00",
+       "end": "2027-01-16T09:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T09:00:00-08:00",
+       "end": "2027-01-16T10:00:00-08:00",
+       "status": "flexible",
+       "label": "flexible commitment"
+      },
+      {
+       "start": "2027-01-16T10:00:00-08:00",
+       "end": "2027-01-17T00:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T00:30:00-08:00",
+       "end": "2027-01-17T08:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T08:30:00-08:00",
+       "end": "2027-01-18T00:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T00:30:00-08:00",
+       "end": "2027-01-18T08:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T08:30:00-08:00",
+       "end": "2027-01-19T00:00:00-08:00",
+       "status": "free",
+       "label": ""
+      }
+     ],
+     "workloads": [],
+     "days": [
+      {
+       "date": "2027-01-15",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-16",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-17",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-18",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_theo",
+     "has_data": true,
+     "hidden_workload_hours": 0.0,
+     "timeline": [
+      {
+       "start": "2027-01-15T00:00:00-08:00",
+       "end": "2027-01-15T01:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T01:30:00-08:00",
+       "end": "2027-01-15T09:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T09:30:00-08:00",
+       "end": "2027-01-16T01:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T01:30:00-08:00",
+       "end": "2027-01-16T09:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T09:30:00-08:00",
+       "end": "2027-01-17T01:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T01:30:00-08:00",
+       "end": "2027-01-17T09:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T09:30:00-08:00",
+       "end": "2027-01-18T01:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T01:30:00-08:00",
+       "end": "2027-01-18T09:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T09:30:00-08:00",
+       "end": "2027-01-19T00:00:00-08:00",
+       "status": "free",
+       "label": ""
+      }
+     ],
+     "workloads": [],
+     "days": [
+      {
+       "date": "2027-01-15",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-16",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-17",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-18",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_priya",
+     "has_data": true,
+     "hidden_workload_hours": 3.75,
+     "timeline": [
+      {
+       "start": "2027-01-15T00:00:00-08:00",
+       "end": "2027-01-15T07:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T07:30:00-08:00",
+       "end": "2027-01-15T13:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T13:00:00-08:00",
+       "end": "2027-01-15T15:30:00-08:00",
+       "status": "busy",
+       "label": "class"
+      },
+      {
+       "start": "2027-01-15T15:30:00-08:00",
+       "end": "2027-01-15T23:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T23:30:00-08:00",
+       "end": "2027-01-16T07:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T07:30:00-08:00",
+       "end": "2027-01-16T23:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T23:30:00-08:00",
+       "end": "2027-01-17T07:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T07:30:00-08:00",
+       "end": "2027-01-17T23:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T23:30:00-08:00",
+       "end": "2027-01-18T07:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T07:30:00-08:00",
+       "end": "2027-01-18T23:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T23:30:00-08:00",
+       "end": "2027-01-19T00:00:00-08:00",
+       "status": "sleep",
+       "label": ""
+      }
+     ],
+     "workloads": [
+      {
+       "workload_id": "wl_priya_bio_essay",
+       "label": "writing",
+       "hours": 3.82,
+       "base_hours": 3.0,
+       "buffer": 0.275,
+       "confirmed": false,
+       "status": "estimated",
+       "due_at": "2027-01-20T23:59:00-08:00",
+       "unplaced_hours": 0.0
+      }
+     ],
+     "days": [
+      {
+       "date": "2027-01-15",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 5.5,
+       "genuinely_free_hours": 5.5,
+       "breakdown": [
+        {
+         "label": "class",
+         "hours": 2.5
+        }
+       ],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-16",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-17",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-18",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_jordan",
+     "has_data": true,
+     "hidden_workload_hours": 17.0,
+     "timeline": [
+      {
+       "start": "2027-01-15T00:00:00-08:00",
+       "end": "2027-01-15T01:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T01:00:00-08:00",
+       "end": "2027-01-15T09:00:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T09:00:00-08:00",
+       "end": "2027-01-15T10:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T10:00:00-08:00",
+       "end": "2027-01-15T11:00:00-08:00",
+       "status": "busy",
+       "label": "class"
+      },
+      {
+       "start": "2027-01-15T11:00:00-08:00",
+       "end": "2027-01-16T01:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T01:00:00-08:00",
+       "end": "2027-01-16T09:00:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T09:00:00-08:00",
+       "end": "2027-01-16T23:30:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T23:30:00-08:00",
+       "end": "2027-01-17T00:00:00-08:00",
+       "status": "reserved",
+       "label": "assignments"
+      },
+      {
+       "start": "2027-01-17T00:00:00-08:00",
+       "end": "2027-01-17T01:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T01:00:00-08:00",
+       "end": "2027-01-17T09:00:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T09:00:00-08:00",
+       "end": "2027-01-17T12:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T12:00:00-08:00",
+       "end": "2027-01-17T16:30:00-08:00",
+       "status": "reserved",
+       "label": "assignments"
+      },
+      {
+       "start": "2027-01-17T16:30:00-08:00",
+       "end": "2027-01-18T00:00:00-08:00",
+       "status": "reserved",
+       "label": "exam prep"
+      },
+      {
+       "start": "2027-01-18T00:00:00-08:00",
+       "end": "2027-01-19T00:00:00-08:00",
+       "status": "protected",
+       "label": "protected study time"
+      }
+     ],
+     "workloads": [
+      {
+       "workload_id": "wl_jordan_data8_hw02",
+       "label": "assignments",
+       "hours": 3.31,
+       "base_hours": 3.0,
+       "buffer": 0.225,
+       "confirmed": false,
+       "status": "estimated",
+       "due_at": "2027-01-18T23:59:00-08:00",
+       "unplaced_hours": 0.0
+      },
+      {
+       "workload_id": "wl_jordan_data8_lab02",
+       "label": "assignments",
+       "hours": 1.84,
+       "base_hours": 1.5,
+       "buffer": 0.225,
+       "confirmed": false,
+       "status": "estimated",
+       "due_at": "2027-01-18T23:59:00-08:00",
+       "unplaced_hours": 0.0
+      },
+      {
+       "workload_id": "wl_jordan_chem_mt1",
+       "label": "exam prep",
+       "hours": 7.5,
+       "base_hours": 6.0,
+       "buffer": 0.25,
+       "confirmed": false,
+       "status": "estimated",
+       "due_at": "2027-01-19T12:00:00-08:00",
+       "unplaced_hours": 0.0
+      },
+      {
+       "workload_id": "wl_jordan_ugba_proj",
+       "label": "project work",
+       "hours": 4.4,
+       "base_hours": 4.0,
+       "buffer": 0.1,
+       "confirmed": true,
+       "status": "confirmed",
+       "due_at": "2027-01-22T17:00:00-08:00",
+       "unplaced_hours": 0.0
+      }
+     ],
+     "days": [
+      {
+       "date": "2027-01-15",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 7.0,
+       "genuinely_free_hours": 7.0,
+       "breakdown": [
+        {
+         "label": "class",
+         "hours": 1.0
+        }
+       ],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-16",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.5
+      },
+      {
+       "date": "2027-01-17",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 2.0,
+       "breakdown": [
+        {
+         "label": "assignments",
+         "hours": 4.5
+        },
+        {
+         "label": "exam prep",
+         "hours": 1.5
+        }
+       ],
+       "reserved_today_hours": 12.0
+      },
+      {
+       "date": "2027-01-18",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 0.0,
+       "breakdown": [
+        {
+         "label": "protected study time",
+         "hours": 8.0
+        }
+       ],
+       "reserved_today_hours": 0.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_sam",
+     "has_data": true,
+     "hidden_workload_hours": 0.0,
+     "timeline": [
+      {
+       "start": "2027-01-15T00:00:00-08:00",
+       "end": "2027-01-15T06:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T06:30:00-08:00",
+       "end": "2027-01-15T23:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T23:00:00-08:00",
+       "end": "2027-01-16T06:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T06:30:00-08:00",
+       "end": "2027-01-16T23:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T23:00:00-08:00",
+       "end": "2027-01-17T06:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T06:30:00-08:00",
+       "end": "2027-01-17T23:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T23:00:00-08:00",
+       "end": "2027-01-18T06:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T06:30:00-08:00",
+       "end": "2027-01-18T23:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T23:00:00-08:00",
+       "end": "2027-01-19T00:00:00-08:00",
+       "status": "sleep",
+       "label": ""
+      }
+     ],
+     "workloads": [],
+     "days": [
+      {
+       "date": "2027-01-15",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-16",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-17",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-18",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      }
+     ]
+    },
+    {
+     "user_id": "usr_leo",
+     "has_data": true,
+     "hidden_workload_hours": 0.0,
+     "timeline": [
+      {
+       "start": "2027-01-15T00:00:00-08:00",
+       "end": "2027-01-15T05:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T05:30:00-08:00",
+       "end": "2027-01-15T08:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-15T08:00:00-08:00",
+       "end": "2027-01-15T14:00:00-08:00",
+       "status": "busy",
+       "label": "work shift"
+      },
+      {
+       "start": "2027-01-15T14:00:00-08:00",
+       "end": "2027-01-16T00:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T00:00:00-08:00",
+       "end": "2027-01-16T05:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-16T05:30:00-08:00",
+       "end": "2027-01-17T00:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T00:00:00-08:00",
+       "end": "2027-01-17T05:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-17T05:30:00-08:00",
+       "end": "2027-01-18T00:00:00-08:00",
+       "status": "free",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T00:00:00-08:00",
+       "end": "2027-01-18T05:30:00-08:00",
+       "status": "sleep",
+       "label": ""
+      },
+      {
+       "start": "2027-01-18T05:30:00-08:00",
+       "end": "2027-01-19T00:00:00-08:00",
+       "status": "free",
+       "label": ""
+      }
+     ],
+     "workloads": [],
+     "days": [
+      {
+       "date": "2027-01-15",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 4.0,
+       "genuinely_free_hours": 4.0,
+       "breakdown": [
+        {
+         "label": "work shift",
+         "hours": 4.0
+        }
+       ],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-16",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-17",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      },
+      {
+       "date": "2027-01-18",
+       "frame": [
+        "10:00",
+        "18:00"
+       ],
+       "looked_free_hours": 8.0,
+       "genuinely_free_hours": 8.0,
+       "breakdown": [],
+       "reserved_today_hours": 0.0
+      }
+     ]
+    }
+   ],
+   "reveal": {
+    "user_id": "usr_jordan",
+    "date": "2027-01-17",
+    "frame": [
+     "10:00",
+     "18:00"
+    ],
+    "looked_free_hours": 8.0,
+    "genuinely_free_hours": 2.0,
+    "breakdown": [
+     {
+      "label": "assignments",
+      "hours": 4.5
+     },
+     {
+      "label": "exam prep",
+      "hours": 1.5
+     }
+    ],
+    "reserved_today_hours": 12.0
+   },
+   "provenance_mode": "mock"
+  },
+  "provenance": {
+   "mode": "mock",
+   "sources": [],
+   "generated_by": "ordinal@0.1.0",
+   "generated_at": "2026-12-19T22:23:23.296382Z",
+   "contract_version": "1.0.0",
+   "notes": [
+    "Public labels only: no titles, courses or reasons."
+   ]
+  }
+ }
+}

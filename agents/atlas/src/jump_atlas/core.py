@@ -1,7 +1,6 @@
-"""Atlas core: the entry points used by agent.py, the REST API and tests.
+"""Atlas core: the entry points used by the backend API, the offline pipeline and tests.
 
-``run`` is the engine. It currently delegates to ``baseline.run``; replace that
-with the full engine while keeping the signature and the output contract.
+``run`` is the full simulation engine (``planner``). ``baseline.py`` is kept only as a reference.
 """
 
 from __future__ import annotations
@@ -9,16 +8,19 @@ from __future__ import annotations
 import json
 
 from jump_shared import fixtures as fx
-from jump_shared.contracts import AtlasInput, AtlasPlan
+from jump_shared.contracts import (
+    RSVP, AtlasInput, AtlasPlan, ConfirmedEvent, EventProposal, ExperienceBrief, SchedulingResult,
+)
 
-from .baseline import run as _baseline_run
+from . import chat, commit, planner
+from .search import run_search
 
 
 def run(inp: AtlasInput, catalog: dict | None = None) -> AtlasPlan:
     """Plan an experience. Catalog precedence: explicit arg > inp.options_catalog > shared sample catalog."""
     if catalog is None:
-        catalog = inp.options_catalog if inp.options_catalog is not None else fx.catalog()
-    return _baseline_run(inp, catalog)
+        catalog = inp.options_catalog
+    return planner.run(inp, catalog)
 
 
 def run_payload(payload: dict) -> AtlasPlan:
@@ -26,48 +28,72 @@ def run_payload(payload: dict) -> AtlasPlan:
     return run(inp)
 
 
-def demo_input() -> AtlasInput:
-    """The shared Tahoe sample input (fictional people, illustrative prices)."""
-    return AtlasInput(brief=_demo_brief())
+def _search_and_plan(inp: AtlasInput):
+    res = run_search(inp, inp.options_catalog)
+    return res, planner.build_plan(inp, res)
 
 
-def _demo_brief():
+def demo_input(with_schedule: bool = True) -> AtlasInput:
+    """The shared Tahoe sample input (fictional people, illustrative prices), with Ordinal's example windows."""
+    schedule = _demo_schedule() if with_schedule else None
+    return AtlasInput(brief=_demo_brief(), schedule=schedule)
+
+
+def _demo_brief() -> ExperienceBrief:
     """Load the example ExperienceBrief produced by Synapse (shared/events)."""
-    import json
     from jump_shared.config import SHARED_DIR
-    from jump_shared.contracts import ExperienceBrief
     path = SHARED_DIR / "events" / "03_synapse_to_atlas.ExperienceBrief.json"
     return ExperienceBrief.model_validate(json.loads(path.read_text()))
 
 
+def _demo_schedule() -> SchedulingResult | None:
+    from jump_shared.config import SHARED_DIR
+    path = SHARED_DIR / "events" / "05_ordinal_to_atlas.SchedulingResult.json"
+    try:
+        return SchedulingResult.model_validate(json.loads(path.read_text()))
+    except (OSError, ValueError):
+        return None
+
+
 def summarize(result: AtlasPlan) -> str:
-    p = result
-    s = p.simulation
-    lines = [f"Evaluated {s.generated} configurations: {s.rejected} rejected, {s.feasible} feasible, {s.shortlisted} shortlisted."]
-    for r in p.recommendations:
-        c = r.candidate
-        lines.append(f"**{r.label.replace('_', ' ').title()}**: {c.accommodation.name if c.accommodation else c.destination.name}, "
-                     f"{c.start:%a %b %d} -> {c.end:%a %b %d}, ${c.expenses.per_person:.0f}/person avg. {r.why_selected}")
-        lines += [f"  - {x}" for x in r.computed_comparisons]
-    if result.provenance.mode != "live":
-        lines.append(f"_Data mode: {result.provenance.mode} ({'; '.join(result.provenance.notes) or 'sample data'})_")
-    return "\n".join(lines)
+    return chat.summarize(result)
 
 
 async def handle_chat(text: str) -> str:
-    """ASI:One chat entry point.
+    """Text chat entry point.
 
     * a JSON object matching AtlasInput -> run on it
-    * anything else -> run the labeled Tahoe sample so people see value in 30 seconds
+    * anything else -> run the labeled Tahoe sample (with tweaks read from the text) so people see value fast
     """
-    stripped = text.strip()
-    if stripped.startswith("{"):
-        try:
-            result = run_payload(json.loads(stripped))
-            return summarize(result)
-        except Exception as exc:  # validation errors become a helpful reply
-            return f"I couldn't read that as AtlasInput: {str(exc)[:400]}"
-    inp = demo_input()
-    result = run(inp)
-    return "Here's what I do, on a sample friend group (fictional data):\n\n" + summarize(result) + (
-        "\n\nSend me a AtlasInput JSON object to run on your own data.")
+    return await chat.handle(text, demo_input, _search_and_plan)
+
+
+# ------------------------------------------------------------------------------------------- commitment
+
+
+def propose_payload(payload: dict) -> EventProposal:
+    """{"plan": AtlasPlan} or {"input": AtlasInput}, plus optional "label", "group_id", "title"."""
+    if "plan" in payload:
+        plan = AtlasPlan.model_validate(payload["plan"])
+    elif "input" in payload:
+        plan = run_payload(payload["input"])
+    else:
+        plan = run(demo_input())
+    return commit.propose(plan, payload.get("label", "best_overall"),
+                          group_id=payload.get("group_id") or fx.GROUP_ID, title=payload.get("title"))
+
+
+def rsvp_payload(payload: dict, proposal: EventProposal | None = None) -> tuple[EventProposal, dict]:
+    """RSVP fields (event_id, user_id, status) plus optional "proposal" (used when no stored state exists)."""
+    rsvp = RSVP.model_validate(payload.get("rsvp", payload))
+    if proposal is None:
+        if "proposal" not in payload:
+            raise ValueError("Unknown event: include the EventProposal as `proposal`.")
+        proposal = EventProposal.model_validate(payload["proposal"])
+    return commit.apply_rsvp(proposal, rsvp)
+
+
+def confirm_payload(payload: dict, proposal: EventProposal | None = None) -> ConfirmedEvent:
+    if proposal is None:
+        proposal = EventProposal.model_validate(payload["proposal"])
+    return commit.confirm(proposal)
