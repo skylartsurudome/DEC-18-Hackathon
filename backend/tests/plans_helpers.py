@@ -34,3 +34,33 @@ def add_place(client, plan_id, token, **over):
     r = client.post(f"/v1/plans/{plan_id}/places", json={**PLACE, **over}, headers=auth(token))
     assert r.status_code == 201, r.text
     return r.json()
+
+
+def seed_plan(client, people, places=(), activities=(), rentals=(), gas_price=None, **plan_over):
+    """people: [(name, budget or None (= joined, not answered), interests, extra answer fields)], the first is the
+    organizer. Returns {"plan_id", "tokens": {name: token}, "ids": {name: participant_id}}."""
+    (org_name, *_), rest = people[0], people[1:]
+    org = create_plan(client, organizer_name=org_name, **plan_over)
+    pid = org["plan_id"]
+    tokens, ids = {org_name: org["token"]}, {org_name: org["participant_id"]}
+    for name, *_ in rest:
+        j = join(client, pid, name)
+        tokens[name], ids[name] = j["token"], j["participant_id"]
+    for name, budget, interests, *extra in people:
+        if budget is not None:
+            answer(client, pid, tokens[name], budget_max=budget, interests=interests, **(extra[0] if extra else {}))
+    head = auth(tokens[org_name])
+    for body in places:
+        add_place(client, pid, tokens[org_name], **body)
+    for body in activities:
+        assert client.post(f"/v1/plans/{pid}/activities", json=body, headers=head).status_code == 201
+    for body in rentals:
+        assert client.post(f"/v1/plans/{pid}/rentals", json=body, headers=head).status_code == 201
+    if gas_price is not None:
+        assert client.patch(f"/v1/plans/{pid}", json={"gas_price": gas_price}, headers=head).status_code == 200
+    return {"plan_id": pid, "tokens": tokens, "ids": ids}
+
+
+def run_planning(client, seeded, as_name=None):
+    name = as_name or next(iter(seeded["tokens"]))
+    return client.post(f"/v1/plans/{seeded['plan_id']}/plan", headers=auth(seeded["tokens"][name]))

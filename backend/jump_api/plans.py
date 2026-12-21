@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from jump_shared.contracts import SynapseInput
 
+from . import orchestrate
 from .db import get_session
 from .models import Activity, Participant, Place, Plan, Rental
 from .schemas import (Answers, CreatePlan, JoinPlan, NewActivity, NewPlace, NewRental, PatchPlan, check_dates,
@@ -185,3 +186,13 @@ def delete_item(kind: str, item_id: str, plan: Plan = Depends(get_plan), _: Part
     getattr(plan, kind).remove(item)
     mark_stale(plan)
     return Response(status_code=204)
+
+
+@router.post("/plans/{plan_id}/plan")
+def make_options(plan: Plan = Depends(get_plan), me: Participant = Depends(require_organizer)) -> dict:
+    """Run Synapse, Ordinal and Atlas on everyone's answers (a few seconds) and return the plan with its options."""
+    try:
+        orchestrate.run_planning(plan)
+    except orchestrate.PlanningBlocked as exc:
+        raise HTTPException(409, str(exc))
+    return plan_view(plan, me)

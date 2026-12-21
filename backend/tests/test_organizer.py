@@ -65,7 +65,7 @@ def test_changes_clear_stale_options(client, session):
 
     def make_planned():
         plan = session.get(Plan, pid)
-        plan.results, plan.status = {"recommendations": []}, "planned"
+        plan.results, plan.status = {"computed_at": "2027-01-01T00:00:00+00:00", "included": [], "plan": None}, "planned"
         session.commit()
 
     def is_cleared():

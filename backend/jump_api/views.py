@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any, Optional
 
 from .models import Activity, Participant, Place, Plan, Rental
 from .schemas import INTEREST_KEYS
+
+SIMULATION_FIELDS = ("generated", "rejected", "feasible", "shortlisted", "rejection_reasons", "duration_ms", "weights")
 
 
 def _first(name: str) -> str:
@@ -39,6 +42,36 @@ def me_view(plan: Plan, p: Participant) -> dict[str, Any]:
             "answered": p.answered_at is not None, "suggested_interests": suggested_interests(plan, p)}
 
 
+def _aware(dt: datetime) -> datetime:
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def options_view(plan: Plan) -> Optional[dict[str, Any]]:
+    """The three options as the group sees them. Built from stored results, which never hold anyone's budget."""
+    r = plan.results
+    if not r:
+        return None
+    atlas = r.get("plan") or {}
+    names = {p.id: p.name for p in plan.participants}
+    included = r.get("included", [])
+    computed = datetime.fromisoformat(r["computed_at"]) if r.get("computed_at") else None
+    recs = atlas.get("recommendations", [])
+    changed = [p.name for p in plan.participants
+               if computed and p.answered_at and _aware(p.answered_at) > computed]
+    return {
+        "computed_at": r.get("computed_at"), "recommendations": recs,
+        "simulation": {k: (atlas.get("simulation") or {}).get(k) for k in SIMULATION_FIELDS},
+        "points": r.get("points", []), "reasons": r.get("reasons", []), "picks": r.get("picks", {}),
+        "hidden_points": r.get("hidden_points", 0),
+        "unanswered": [p.name for p in plan.participants if p.id not in included and p.answered_at is None],
+        # answered people a given option can't include (they said they can't do those dates)
+        "left_out": {rec["label"]: [names[u] for u in included if u in names
+                                    and u not in rec["candidate"]["participants"]] for rec in recs},
+        "blocker": r.get("blocker"), "notes": r.get("notes", []),
+        "out_of_date": bool(changed), "changed_since": changed,
+    }
+
+
 def plan_view(plan: Plan, viewer: Optional[Participant]) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": plan.id, "title": plan.title, "idea": plan.idea, "date_start": plan.date_start.isoformat(),
@@ -55,6 +88,6 @@ def plan_view(plan: Plan, viewer: Optional[Participant]) -> dict[str, Any]:
         "places": [place_view(x) for x in plan.places],
         "activities": [activity_view(a) for a in plan.activities],
         "rentals": [rental_view(r) for r in plan.rentals],
-        "options": None, "event": None, "recap_ready": plan.recap is not None,
+        "options": options_view(plan), "event": None, "recap_ready": plan.recap is not None,
     })
     return out

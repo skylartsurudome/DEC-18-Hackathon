@@ -15,6 +15,7 @@ from typing import Any, Optional
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import Engine
@@ -95,6 +96,7 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
     app.state.engine = engine
     app.state.sessions = session_factory(engine)
     app.add_middleware(BodyLimit, max_body=max_body)
+    app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)   # option lists can be large
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(request: Request, exc: StarletteHTTPException):
