@@ -24,9 +24,11 @@ def _use_vision() -> bool:
     return os.getenv("NOSTALGIA_VISION", "auto").lower() not in {"0", "false", "no", "off"}
 
 
-def build(inp: NostalgiaInput) -> tuple[NostalgiaRecap, Analysis]:
+def build(inp: NostalgiaInput, use_vision: Optional[bool] = None) -> tuple[NostalgiaRecap, Analysis]:
+    """``use_vision``: None = the NOSTALGIA_VISION environment default; False never sends photos to a model."""
     approvals = getattr(inp, "approvals", None)
-    a = analyze(inp.memory, viewer=inp.viewer_user_id, approvals=approvals, use_vision=_use_vision())
+    a = analyze(inp.memory, viewer=inp.viewer_user_id, approvals=approvals,
+                use_vision=_use_vision() if use_vision is None else use_vision)
     slides, slide_report = plan(a, inp.max_slides)
     m = inp.memory
     colors = person_colors(a)
@@ -82,8 +84,8 @@ def build(inp: NostalgiaInput) -> tuple[NostalgiaRecap, Analysis]:
     return recap, a
 
 
-def run(inp: NostalgiaInput) -> ExperienceRecap:
-    return build(inp)[0]
+def run(inp: NostalgiaInput, use_vision: Optional[bool] = None) -> ExperienceRecap:
+    return build(inp, use_vision)[0]
 
 
 def run_payload(payload: dict) -> ExperienceRecap:

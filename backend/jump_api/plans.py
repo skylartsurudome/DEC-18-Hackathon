@@ -12,6 +12,8 @@ from jump_shared.contracts import SynapseInput
 
 from . import events, orchestrate
 from .db import get_session
+from .media import MediaStore
+from .memories import delete_media, get_media
 from .models import Activity, Participant, Place, Plan, Rental
 from .schemas import (Answers, ChooseOption, CreatePlan, JoinPlan, NewActivity, NewPlace, NewRental, PatchPlan,
                       RsvpBody, check_dates, interests_list)
@@ -164,13 +166,18 @@ def add_rental(body: NewRental, plan: Plan = Depends(get_plan), _: Participant =
 
 @router.delete("/plans/{plan_id}/participants/{participant_id}", status_code=204)
 def remove_participant(participant_id: str, plan: Plan = Depends(get_plan),
-                       me: Participant = Depends(require_organizer), session: Session = Depends(get_session)):
+                       me: Participant = Depends(require_organizer), session: Session = Depends(get_session),
+                       store: MediaStore = Depends(get_media)):
     """For removing a stale duplicate (someone who joined again on a new phone). Their answers go with them."""
     person = session.get(Participant, participant_id)
     if person is None or person.plan_id != plan.id:
         raise HTTPException(404, "That person isn't in this plan.")
     if person.id == me.id:
         raise HTTPException(409, "You're the organizer, so you can't remove yourself.")
+    theirs = [m for m in plan.memories if m.participant_id == person.id]
+    delete_media(store, theirs)          # their photos go with them
+    for m in theirs:
+        plan.memories.remove(m)
     plan.participants.remove(person)
     events.drop_person(plan, person.id)
     mark_stale(plan)

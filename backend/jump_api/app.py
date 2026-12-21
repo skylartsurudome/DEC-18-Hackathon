@@ -27,11 +27,16 @@ from jump_shared.ids import new_id
 from . import __version__
 from .db import init_db, make_engine, session_factory
 from .kv import JsonFileStore, KeyValueStore
+from .media import MediaStore
+from .media import from_env as media_from_env
+from .memories import router as memories_router
 from .plans import router as plans_router
 from .registry import HANDLERS, accepted
 
 log = logging.getLogger("jump.api")
-DEFAULT_MAX_BODY = 5_000_000
+DEFAULT_MAX_BODY = 5_000_000            # /v1/run (engine payloads)
+PHOTO_BODY = 11 * 1024 * 1024           # /v1/plans/{id}/memories: one photo up to 10 MB plus form overhead
+JSON_BODY = 1024 * 1024                 # everything else
 
 
 class RunRequest(BaseModel):
@@ -41,7 +46,17 @@ class RunRequest(BaseModel):
 
 
 class BodyTooLarge(Exception):
-    pass
+    def __init__(self, limit: int):
+        super().__init__(limit)
+        self.limit = limit
+
+
+def body_limit_for(path: str, run_max: int = DEFAULT_MAX_BODY) -> int:
+    if path.startswith("/v1/plans/") and path.rstrip("/").endswith("/memories"):
+        return PHOTO_BODY
+    if path.rstrip("/") == "/v1/run":
+        return run_max
+    return JSON_BODY
 
 
 def _error(status: int, error: str, contract: str = "", request_id: Optional[str] = None) -> JSONResponse:
@@ -51,19 +66,21 @@ def _error(status: int, error: str, contract: str = "", request_id: Optional[str
 
 
 class BodyLimit:
-    """Reject request bodies over ``max_body`` bytes: by Content-Length up front, or while streaming."""
+    """Reject request bodies over the path's cap (photos 11 MB, /v1/run 5 MB, else 1 MB): by Content-Length up
+    front, or while streaming."""
 
-    def __init__(self, app, max_body: int):
+    def __init__(self, app, run_max: int = DEFAULT_MAX_BODY):
         self.app = app
-        self.max_body = max_body
+        self.run_max = run_max
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
+        limit = body_limit_for(scope.get("path", ""), self.run_max)
         length = dict(scope.get("headers") or []).get(b"content-length")
-        if length is not None and length.isdigit() and int(length) > self.max_body:
-            await _error(413, f"Request body is over {self.max_body:,} bytes.")(scope, receive, send)
+        if length is not None and length.isdigit() and int(length) > limit:
+            await _error(413, f"Request body is over {limit:,} bytes.")(scope, receive, send)
             return
         seen = 0
 
@@ -72,8 +89,8 @@ class BodyLimit:
             message = await receive()
             if message["type"] == "http.request":
                 seen += len(message.get("body", b""))
-                if seen > self.max_body:
-                    raise BodyTooLarge()
+                if seen > limit:
+                    raise BodyTooLarge(limit)
             return message
 
         await self.app(scope, limited, send)
@@ -84,9 +101,10 @@ def default_store() -> KeyValueStore:
     return JsonFileStore(root / "kv.json")
 
 
-def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] = None) -> FastAPI:
+def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] = None,
+               media: Optional[MediaStore] = None) -> FastAPI:
     """``store`` keeps demo event state; ``engine`` is the plan database (SQLite tables are created here; on Postgres
-    run ``python -m jump_api.db init`` once)."""
+    run ``python -m jump_api.db init`` once); ``media`` stores photos (default: ``media.from_env()``)."""
     kv = store if store is not None else default_store()
     engine = engine if engine is not None else make_engine()
     if engine.url.get_backend_name() == "sqlite":
@@ -95,7 +113,8 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
     app = FastAPI(title="Jump API", version=__version__)
     app.state.engine = engine
     app.state.sessions = session_factory(engine)
-    app.add_middleware(BodyLimit, max_body=max_body)
+    app.state.media = media if media is not None else media_from_env()
+    app.add_middleware(BodyLimit, run_max=max_body)
     app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)   # option lists can be large
 
     @app.exception_handler(StarletteHTTPException)
@@ -111,7 +130,7 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
 
     @app.exception_handler(BodyTooLarge)
     async def _too_large(request: Request, exc: BodyTooLarge):
-        return _error(413, f"Request body is over {max_body:,} bytes.")
+        return _error(413, f"Request body is over {exc.limit:,} bytes.")
 
     @app.get("/health")
     def health() -> dict:
@@ -135,5 +154,6 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
         return {"request_id": rid, "contract": type(result).__name__, "ok": True, "payload": to_payload(result),
                 "error": None, "is_mock": bool(prov and prov.mode != "live")}
 
+    app.include_router(memories_router)   # before plans: its /memories/{id} routes must win over /{kind}/{id}
     app.include_router(plans_router)
     return app

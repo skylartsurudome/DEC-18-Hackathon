@@ -249,7 +249,7 @@ def plan(a: Analysis, max_slides: int = 12) -> tuple[list[NostalgiaSlide], list[
     # 7. Awards
     chosen = awards_mod.select(a.awards)
     if chosen:
-        sub = f"{len(chosen)} awards, all backed by receipts."
+        sub = f"{len(chosen)} award{'s' * (len(chosen) != 1)}, all backed by receipts."
         if a.viewer:
             mine = [w.title for w in chosen if w.recipient_id == a.viewer]
             if mine:
