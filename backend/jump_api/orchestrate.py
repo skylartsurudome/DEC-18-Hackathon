@@ -226,11 +226,11 @@ def run_planning(plan: Plan) -> dict:
     brief = synapse.run(build_synapse_input(plan, people))
     span_days = (plan.date_end - plan.date_start).days + 1
     any_day = span_days <= SHORT_RANGE_DAYS
-    schedule = ordinal.run(build_ordinal_input(plan, people, brief, any_day), tz=plan.tz)
+    schedule = ordinal.run(build_ordinal_input(plan, people, brief, any_day), remember=False, tz=plan.tz)
     notes: list[str] = []
     if not schedule.windows and not any_day:
         any_day = True
-        schedule = ordinal.run(build_ordinal_input(plan, people, brief, any_day), tz=plan.tz)
+        schedule = ordinal.run(build_ordinal_input(plan, people, brief, any_day), remember=False, tz=plan.tz)
         if schedule.windows:
             notes.append(f"Weekends alone don't fit a {plan.nights_min}-night trip, so these dates include weekdays.")
 

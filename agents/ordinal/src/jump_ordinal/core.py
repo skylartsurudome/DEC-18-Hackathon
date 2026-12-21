@@ -40,9 +40,12 @@ def _remember(inp: OrdinalInput) -> None:
 # ---------------------------------------------------------------------------
 
 
-def run(inp: OrdinalInput, **kw: Any) -> SchedulingResult:
-    """OrdinalInput -> SchedulingResult using in-process personal agents (deterministic, no network)."""
-    _remember(inp)
+def run(inp: OrdinalInput, remember: bool = True, **kw: Any) -> SchedulingResult:
+    """OrdinalInput -> SchedulingResult using in-process personal agents (deterministic, no network).
+    ``remember`` keeps the input for a later AvailabilityRevisionRequest (the demos); real plans pass False, so
+    nobody's schedule outlives the run."""
+    if remember:
+        _remember(inp)
     return engine.solve_sync(inp, **kw)
 
 

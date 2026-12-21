@@ -12,6 +12,7 @@ from jump_shared.contracts import Preference, SynapseInput
 from . import profiles as pf
 
 KEY = "synapse:feedback_prefs"
+MAX_USERS = 500   # the oldest people's preferences are dropped first (anyone can send feedback to the demos)
 
 
 def load(storage: Any) -> dict[str, list[dict]]:
@@ -25,9 +26,11 @@ def load(storage: Any) -> dict[str, list[dict]]:
 def save_prefs(storage: Any, prefs: list[Preference]) -> None:
     data = load(storage)
     for p in prefs:
-        rows = [r for r in data.get(p.user_id, []) if r.get("value") != p.value]
+        rows = [r for r in data.pop(p.user_id, []) if r.get("value") != p.value]
         rows.append(p.model_dump(mode="json"))
         data[p.user_id] = rows[-50:]
+    while len(data) > MAX_USERS:
+        data.pop(next(iter(data)))
     storage.set(KEY, data)
 
 

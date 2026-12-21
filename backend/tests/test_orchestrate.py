@@ -116,6 +116,14 @@ def test_a_drivers_car_stays_home_with_them(client):
     assert "car" in opts["blocker"] and "rental" in opts["blocker"], opts["blocker"]
 
 
+def test_busy_dates_are_not_kept_after_the_run(client):
+    from jump_ordinal import core as ordinal_core
+    s = seed_plan(client, TRIO, PLACES, ACTIVITIES)
+    before = dict(ordinal_core._LAST_INPUTS)
+    _options(client, s)
+    assert ordinal_core._LAST_INPUTS == before, "Ordinal's demo cache must not hold a real group's schedules"
+
+
 def test_late_answers_mark_options_out_of_date(client):
     s = seed_plan(client, [*TRIO, ("Leo", None, {})], PLACES, ACTIVITIES)
     assert _options(client, s)["out_of_date"] is False

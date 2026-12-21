@@ -23,21 +23,23 @@ from jump_shared.contracts import PersonalSchedulingPrefs
 from .models import OrdinalFeedback
 
 _LOCK = threading.Lock()
+MAX_USERS = 500   # the oldest people's nudges are dropped first
 
 
 def _path() -> Path:
-    p = Path(os.getenv("ORDINAL_STORE", Path(__file__).resolve().parents[2] / "agent_data" / "ordinal_learned.json"))
-    p.parent.mkdir(parents=True, exist_ok=True)
-    return p
+    return Path(os.getenv("ORDINAL_STORE") or
+                Path(__file__).resolve().parents[2] / "agent_data" / "ordinal_learned.json")
 
 
 def load() -> dict[str, dict[str, Any]]:
-    p = _path()
-    if not p.is_file():
-        return {}
+    """Learned nudges, or nothing if the file is missing or unreadable (scheduling never fails over this)."""
     try:
-        return json.loads(p.read_text())
-    except (OSError, json.JSONDecodeError):
+        p = _path()
+        if not p.is_file():
+            return {}
+        data = json.loads(p.read_text())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
         return {}
 
 
@@ -51,7 +53,10 @@ def record(fb: OrdinalFeedback) -> dict[str, Any]:
         return {}
     with _LOCK:
         data = load()
-        cur = data.setdefault(fb.user_id, {})
+        cur = data.pop(fb.user_id, {})
+        data[fb.user_id] = cur          # the newest stays; the oldest go past MAX_USERS
+        while len(data) > MAX_USERS:
+            data.pop(next(iter(data)))
         if fb.reason == "too_early":
             cur["earliest_social_start"] = _shift(cur.get("earliest_social_start"), 60, "09:00")
         elif fb.reason == "too_late":
@@ -63,7 +68,11 @@ def record(fb: OrdinalFeedback) -> dict[str, Any]:
         elif fb.reason == "prefers_weekends":
             cur["prefers_weekend_trips"] = True
         cur["feedback_count"] = cur.get("feedback_count", 0) + 1
-        _path().write_text(json.dumps(data, indent=2))
+        try:
+            _path().parent.mkdir(parents=True, exist_ok=True)
+            _path().write_text(json.dumps(data, indent=2))
+        except OSError:   # a read-only disk: nothing is learned, nothing breaks
+            return {}
         return dict(cur)
 
 

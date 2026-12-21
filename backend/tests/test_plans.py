@@ -116,3 +116,15 @@ def test_validation_errors_read_like_sentences(client):
     assert r.json()["error"] == "Name can't be empty."
     r = client.post("/v1/plans", json={k: v for k, v in PLAN.items() if k != "idea"})
     assert r.json()["error"] == "Plan idea is required."
+
+
+def test_duplicate_long_names_still_fit():
+    from types import SimpleNamespace
+
+    from jump_api.plans import NAME_MAX, unique_name
+    long = "A" * NAME_MAX
+    plan = SimpleNamespace(participants=[SimpleNamespace(name=long)])
+    second = unique_name(plan, long)
+    assert second.endswith(" 2") and len(second) <= NAME_MAX
+    plan.participants.append(SimpleNamespace(name=second))
+    assert unique_name(plan, long).endswith(" 3")

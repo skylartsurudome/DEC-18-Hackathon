@@ -55,12 +55,17 @@ def chat_suggestions(chat_text: str) -> dict:
     return out
 
 
+NAME_MAX = 60   # the column's size
+
+
 def unique_name(plan: Plan, name: str) -> str:
+    """The name, or "Name 2", "Name 3"... if someone in the plan already has it (always within the column's size)."""
     taken = {p.name.lower() for p in plan.participants}
-    base, n = name.strip(), 2
+    base, n = name.strip()[:NAME_MAX], 2
     candidate = base
     while candidate.lower() in taken:
-        candidate = f"{base} {n}"
+        suffix = f" {n}"
+        candidate = base[:NAME_MAX - len(suffix)].rstrip() + suffix
         n += 1
     return candidate
 

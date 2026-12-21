@@ -145,6 +145,8 @@ def create_app(store: Optional[KeyValueStore] = None, engine: Optional[Engine] =
                media: Optional[MediaStore] = None) -> FastAPI:
     """``store`` keeps demo event state; ``engine`` is the plan database (SQLite tables are created here; on Postgres
     run ``python -m jump_api.db init`` once); ``media`` stores photos (default: ``media.from_env()``)."""
+    # Ordinal's consented scheduling nudges (demos only) go in the writable data folder, not next to the code.
+    os.environ.setdefault("ORDINAL_STORE", str(Path(os.getenv("JUMP_DATA_DIR", ".jump-data")) / "ordinal_learned.json"))
     kv = store if store is not None else default_store()
     engine = engine if engine is not None else make_engine()
     if engine.url.get_backend_name() == "sqlite":
