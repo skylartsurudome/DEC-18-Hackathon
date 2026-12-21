@@ -17,14 +17,19 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/
 const base = (args.base || "http://localhost:3100").replace(/\/$/, "");
 const shots = args.shots;
 const ORGANIZER_BUDGET = "444.44";
+// Protected Vercel previews: set VERCEL_AUTOMATION_BYPASS_SECRET (the project's Protection Bypass for Automation).
+const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+const extraHTTPHeaders = bypass
+  ? { "x-vercel-protection-bypass": bypass, "x-vercel-set-bypass-cookie": "true", "x-vercel-skip-toolbar": "1" }
+  : undefined;
 
 const failures = [];
 const check = (ok, msg) => { if (ok) console.log(`ok   ${msg}`); else { failures.push(msg); console.log(`FAIL ${msg}`); } };
 const day = (offset) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
 
 const browser = await chromium.launch();
-const organizerCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-const friendCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const organizerCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders });
+const friendCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, extraHTTPHeaders });
 const ana = await organizerCtx.newPage();
 const sam = await friendCtx.newPage();
 const errors = [];

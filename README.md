@@ -86,7 +86,9 @@ skiing + cozy cabin night · no major academic conflicts
   engine at `/demo` on clearly labeled sample data.
 - **Privacy and terms pages** (`/privacy`, `/terms`) that describe exactly what the code does. They are drafts
   that need a lawyer's review before a public launch.
-- **Not done yet:** hosting. See `docs/superpowers/plans/2026-12-19-jump-plan-2-real-groups.md`.
+- **Hosting, configured but not deployed:** `vercel.json` (the website public, the API private behind it) and
+  [`docs/DEPLOY.md`](docs/DEPLOY.md), the steps to put Jump online with Vercel and Supabase. Verified locally with
+  `vercel dev --local`; nothing is deployed yet.
 
 ## Quick start
 
@@ -130,7 +132,8 @@ shared/contracts/    exported JSON Schemas        shared/events/  example payloa
 shared/fixtures/     the fictional Tahoe sample group
 frontend/            Next.js 16 website
 scripts/             setup · dev · test-all · smoke_demo · pipeline_offline · build_fixtures · export_schemas
-docs/                ARCHITECTURE.md · superpowers/ (design and plans)
+docs/                ARCHITECTURE.md · DEPLOY.md · superpowers/ (design and plans)
+vercel.json          hosting: the website and the API as two services (api_entry.py starts the API)
 ```
 
 More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).

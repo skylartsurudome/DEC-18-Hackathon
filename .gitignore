@@ -45,3 +45,6 @@ out/
 
 # Local backend data (dev key-value store, SQLite, media)
 .jump-data/
+
+# Vercel project link (vercel link)
+.vercel/

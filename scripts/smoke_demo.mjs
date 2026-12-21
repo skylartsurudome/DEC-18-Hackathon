@@ -13,6 +13,11 @@ const { chromium } = require("playwright");
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
 const base = (args.base || "http://localhost:3100").replace(/\/$/, "");
 const expect = args.expect || "offline";
+// Protected Vercel previews: set VERCEL_AUTOMATION_BYPASS_SECRET (the project's Protection Bypass for Automation).
+const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+const extraHTTPHeaders = bypass
+  ? { "x-vercel-protection-bypass": bypass, "x-vercel-set-bypass-cookie": "true", "x-vercel-skip-toolbar": "1" }
+  : undefined;
 
 const PAGES = [
   { path: "/demo/synapse", offline: "offline snapshot", live: "● live" },
@@ -26,7 +31,7 @@ const fail = (msg) => { failures.push(msg); console.log(`FAIL ${msg}`); };
 
 const browser = await chromium.launch();
 for (const p of PAGES) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => {
@@ -52,12 +57,12 @@ for (const p of PAGES) {
 await browser.close();
 
 for (const old of ["/synapse", "/ordinal", "/atlas", "/nostalgia"]) {
-  const r = await fetch(base + old, { redirect: "manual" });
+  const r = await fetch(base + old, { redirect: "manual", headers: extraHTTPHeaders });
   const loc = r.headers.get("location") || "";
   if (![301, 307, 308].includes(r.status) || !loc.endsWith(`/demo${old}`)) fail(`${old}: expected a redirect to /demo${old}, got ${r.status} ${loc}`);
   else console.log(`ok   ${old} -> ${loc}`);
 }
-const asset = await fetch(base + "/demo/nostalgia/assets/hackathon.sample.json");
+const asset = await fetch(base + "/demo/nostalgia/assets/hackathon.sample.json", { headers: extraHTTPHeaders });
 if (asset.status !== 200) fail(`/demo/nostalgia/assets/hackathon.sample.json: HTTP ${asset.status}`);
 else console.log("ok   /demo/nostalgia/assets/hackathon.sample.json");
 

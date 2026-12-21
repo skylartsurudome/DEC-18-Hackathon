@@ -103,3 +103,11 @@ def test_synapse_feedback_is_remembered(client):
     fb = {"experience_id": "exp_tahoe_winter_2027", "user_id": "usr_leo", "loved": ["hiking"], "approved_by_user": True}
     assert run(client, "ExperienceFeedback", fb).status_code == 200
     assert leo_hiking() > before + 0.2
+
+
+def test_hosting_entry_point_loads_the_app():
+    # vercel.json's api service starts from api_entry.py at the repo root (see docs/DEPLOY.md)
+    import runpy
+    from pathlib import Path
+    module = runpy.run_path(str(Path(__file__).resolve().parents[2] / "api_entry.py"))
+    assert module["app"].title == "Jump API"

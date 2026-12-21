@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "frontend",
+      "bindings": [{ "type": "service", "service": "api", "format": "url", "env": "JUMP_API_URL" }]
+    },
+    "api": {
+      "root": ".",
+      "entrypoint": "api_entry:app"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": { "service": "web" } }]
+}
